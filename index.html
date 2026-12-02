@@ -1455,90 +1455,9 @@
       color: #A0A0A0;
       margin: 10px 0 16px 0;
     }
-    .lab-tags {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      width: 100%;
-      margin-top: 12px;
-      margin-bottom: 18px;
-    }
-    .lab-tag-pill {
-      font-family: var(--font-family);
-      background: rgba(14, 14, 14, 0.92);
-      border: 1px solid rgba(255, 0, 0, 0.35);
-      padding: 8px 10px;
-      border-radius: 2px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 60px;
-      text-align: left;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.22s ease;
-      text-transform: uppercase;
-    }
-    .lab-tag-pill:hover {
-      border-color: var(--primary);
-      background: rgba(255, 0, 0, 0.08);
-      box-shadow: 0 0 14px rgba(255, 0, 0, 0.22);
-    }
-    .lab-tag-pill.active {
-      border-color: #FF0000 !important;
-      background: rgba(255, 0, 0, 0.14) !important;
-      box-shadow: 0 0 18px rgba(255, 0, 0, 0.4) !important;
-    }
-    .lab-tag-pill .pill-num {
-      color: var(--primary);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 3px;
-      display: block;
-    }
-    .lab-tag-pill .pill-name {
-      color: #D1D5DB;
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: 0.015em;
-      display: block;
-    }
-    .lab-tag-pill.active .pill-name {
-      color: #FFFFFF;
-    }
-    .lab-tag-pill .pill-arrow {
-      color: var(--primary);
-      font-size: 10px;
-      opacity: 0.55;
-      position: absolute;
-      bottom: 5px;
-      right: 7px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .lab-tag-pill:hover .pill-arrow,
-    .lab-tag-pill.active .pill-arrow {
-      opacity: 1;
-      transform: translate(2px, -2px);
-    }
-    @media (max-width: 1024px) {
-      .lab-tags {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-    @media (max-width: 640px) {
-      .lab-tags {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .lab-section {
-        min-height: auto;
-        padding: 50px 0;
-      }
-    }
     .lab-cards-stage {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 26px;
       position: relative;
       overflow: visible;
     }
@@ -1549,6 +1468,23 @@
       background: transparent;
       border: none;
       box-shadow: none;
+    }
+    @media (max-width: 640px) {
+      .lab-section {
+        min-height: auto;
+        padding: 50px 0;
+      }
+      .lab-section .cert-heading {
+        font-size: 16vw;
+        white-space: nowrap;
+      }
+      .lab-section .cert-heading + .title-rule,
+      .lab-section .cert-heading ~ .lab-desc {
+        margin-top: 0;
+      }
+      .lab-section .cert-heading ~ .lab-desc {
+        padding-top: 84px;
+      }
     }
 
     /* ==========================================================
@@ -3420,7 +3356,7 @@
   [data-chapter="02"]::before, [data-chapter="03"]::before { top: 70px; right: 4vw; font-size: 25vw; }
   .digital-section[data-chapter="04"]::before { top: 10px; right: 4vw; font-size: 21vw; }
   [data-chapter="05"]::before { top: 152px; right: 4vw; font-size: 25vw; }
-  [data-chapter="06"]::before { top: 199px; right: 4vw; font-size: 22vw; }
+  [data-chapter="06"]::before { top: 128px; right: 4vw; font-size: 22vw; }
   [data-chapter="07"]::before { top: 124px; right: 4vw; font-size: 25vw; }
   #hero::before { top: 56px; right: 4vw; font-size: 22vw; -webkit-text-stroke: 1.2px rgba(255, 70, 70, 0.72); filter: drop-shadow(0 0 6px rgba(255, 0, 0, 0.35)); transform: translate3d(0, calc(var(--py, 0) * 0.5px), 0); }
 }
@@ -4238,50 +4174,12 @@
         
         <div class="lab-header reveal-item">
           <div class="lab-tag-lead">// CH.06 — THE PROOF: EXPERIENCE AND CERTIFICATION</div>
-          <h2 class="lab-huge-title">
+          <h2 class="lab-huge-title cert-heading">
             CERTIFICATES<span class="text-red">.</span>
           </h2>
           <p class="lab-desc">
             Practical industrial experience in high-voltage apparatus and transformer systems, hands-on engineering in Generative AI architectures, national technical symposium victories, and foundational IT distinction.
           </p>
-
-          <div class="lab-tags">
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">01 //</span>
-              <span class="pill-name">[PURSUIT '25 - WINNER]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">02 //</span>
-              <span class="pill-name">[PROJECT XPO 2K25]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">03 //</span>
-              <span class="pill-name">[FABLAB - WEB DEV]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">04 //</span>
-              <span class="pill-name">[JAGDAMBA ELECTRICALS]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">05 //</span>
-              <span class="pill-name">[NXT WAVE - GEN AI MODEL]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">06 //</span>
-              <span class="pill-name">[HACKTOBERFEST '24]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">07 //</span>
-              <span class="pill-name">[MS-CIT - 93% GRADE]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-          </div>
         </div>
 
         <div class="lab-cards-stage reveal-media">
@@ -5459,7 +5357,7 @@
       }, { passive: true });
 
       document.addEventListener('mouseover', (e) => {
-        if (e.target && e.target.closest('a, button, input, .display-card, .work-item, .intern-card')) {
+        if (e.target && e.target.closest('a, button, input, .cert-stage, .work-item, .intern-card')) {
           cursor.classList.add('active');
         } else {
           cursor.classList.remove('active');
