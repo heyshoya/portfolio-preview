@@ -1,5 +1,5 @@
 // Certificates, "The Desk" (chapter 06).
-// All seven certificates are small pinned cards on a board. Visitors can drag
+// All six certificates are small pinned cards on a board. Visitors can drag
 // them with mouse or touch, tap one to read a bit more, and tidy or shuffle the lot.
 import "./certificates-desk.css";
 
@@ -45,15 +45,6 @@ const CARDS = [
     image: "./certificates/cert-nxtwave-genai.jpg",
   },
   {
-    short: "Hacktoberfest '24",
-    title: "Hacktoberfest '24",
-    description: "Global Open Source Contribution — DigitalOcean & GitHub Community",
-    date: "Oct 2024",
-    tag: "OPEN SOURCE",
-    image: "./certificates/cert-hacktoberfest.svg",
-    pending: true,
-  },
-  {
     short: "MS-CIT 93%",
     title: "MS-CIT // 93% Distinction",
     description: "Maharashtra State Certificate in Information Technology (Score: 93/100)",
@@ -64,8 +55,6 @@ const CARDS = [
 ];
 
 const N = CARDS.length;
-const PENDING = CARDS.filter((c) => c.pending).length;
-const VERIFIED = N - PENDING;
 const PAD = 14;
 
 const el = (tag, cls, text) => {
@@ -79,7 +68,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // ---- red dither ------------------------------------------------------------
 // Each certificate is turned once into a coarse, red-on-black ordered dither
-// (4x4 Bayer). The result is cached per image, so the seven cards cost one
+// (4x4 Bayer). The result is cached per image, so the six cards cost one
 // small pass each and the photo itself is only shown on hover or tap.
 const DITHER_W = 120; // dither cells across; the card frame is 4:3
 const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -173,11 +162,7 @@ function initDesk(root) {
   // Toolbar above the board
   const toolbar = el("div", "cdesk-toolbar");
   const hint = el("span", "cdesk-hint", "DRAG TO EXPLORE");
-  const count = el(
-    "span",
-    "cdesk-count",
-    PENDING ? `${pad2(VERIFIED)} VERIFIED · ${pad2(PENDING)} PENDING` : `${pad2(N)} VERIFIED`
-  );
+  const count = el("span", "cdesk-count", `${pad2(N)} VERIFIED`);
   const tools = el("div", "cdesk-tools");
   const shuffleBtn = el("button", "cdesk-btn", "SHUFFLE");
   shuffleBtn.type = "button";
@@ -323,10 +308,13 @@ function initDesk(root) {
     slots.forEach((slot, i) => {
       const col = slot % M.cols;
       const row = Math.floor(slot / M.cols);
+      // A short last row (e.g. 2 cards under 4 columns) is centred, not left hanging
+      const rowCount = Math.min(M.cols, N - row * M.cols);
+      const shift = (M.cols - rowCount) / 2;
       const s = state[i];
       const jx = loose ? (rnd() - 0.5) * spreadX : 0;
       const jy = loose ? (rnd() - 0.5) * spreadY : 0;
-      s.x = PAD + col * M.cellW + freeX / 2 + jx;
+      s.x = PAD + (col + shift) * M.cellW + freeX / 2 + jx;
       s.y = PAD + row * M.cellH + freeY / 2 + jy;
       s.r = loose ? (rnd() - 0.5) * (mode === "shuffle" ? 12 : 10) : (rnd() - 0.5) * 1.2;
       s.tilt = 0;
@@ -424,7 +412,7 @@ function initDesk(root) {
     sNum.textContent = `NO. ${pad2(i + 1)} / ${pad2(N)}`;
     sTitle.textContent = c.title;
     sDesc.textContent = c.description;
-    sMeta.textContent = `${c.date}  //  ${c.tag}${c.pending ? "  //  PENDING" : ""}`;
+    sMeta.textContent = `${c.date}  //  ${c.tag}`;
     sheet.classList.add("is-open");
     openIdx = i;
     openedAt = performance.now();
