@@ -150,7 +150,7 @@
 .cdesk-shot {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: #111;
+  background: #000;
   overflow: hidden;
 }
 .cdesk-shot img {
@@ -209,6 +209,84 @@
 }
 .cdesk-card:focus-visible .cdesk-tilt {
   box-shadow: 0 0 0 2px var(--primary), 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* ---- red dither and the real photo ------------------------------------ */
+/* The dither is the default look. The real photo fades in on hover (mouse)
+   or when the card is locked by a tap or click. */
+.cdesk-shot .cdesk-dither {
+  z-index: 1;
+  opacity: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.cdesk-card.has-dither .cdesk-dither {
+  opacity: 1;
+}
+.cdesk-shot .cdesk-real {
+  z-index: 2;
+  opacity: 0;
+}
+.cdesk-card.is-real .cdesk-real,
+.cdesk-card.no-dither .cdesk-real {
+  opacity: 1;
+}
+.cdesk-card.is-locked .cdesk-tilt {
+  box-shadow: 0 0 0 1px var(--primary), 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* glitch in: noisy red slices that settle into the photo */
+.cdesk-card.is-real .cdesk-real {
+  animation: cdeskGlitchIn 0.42s steps(8, end) both;
+}
+/* glitch out: the dither flickers back in */
+.cdesk-card.has-dither:not(.is-real) .cdesk-dither {
+  animation: cdeskDitherIn 0.34s steps(5, end) both;
+}
+@keyframes cdeskGlitchIn {
+  0% {
+    opacity: 1;
+    clip-path: inset(30% 0 55% 0);
+    transform: translateX(-7px);
+    filter: sepia(1) saturate(7) hue-rotate(-45deg) contrast(1.6);
+  }
+  25% {
+    clip-path: inset(8% 0 70% 0);
+    transform: translateX(5px);
+  }
+  45% {
+    clip-path: inset(62% 0 12% 0);
+    transform: translateX(-3px);
+    filter: sepia(1) saturate(5) hue-rotate(-45deg) contrast(1.3) brightness(1.2);
+  }
+  65% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(2px);
+    filter: contrast(1.15) brightness(0.9);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes cdeskDitherIn {
+  0% {
+    opacity: 0.2;
+    clip-path: inset(0 0 40% 0);
+    transform: translateX(5px);
+  }
+  50% {
+    opacity: 1;
+    clip-path: inset(20% 0 0 0);
+    transform: translateX(-3px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
 }
 
 /* ---- expanded view inside the board ---------------------------------- */
@@ -308,5 +386,10 @@
   .cdesk-board.is-ready .cdesk-card,
   .cdesk-tilt {
     transition: none !important;
+  }
+  /* no glitch: the swap between dither and photo is instant */
+  .cdesk-card.is-real .cdesk-real,
+  .cdesk-card.has-dither:not(.is-real) .cdesk-dither {
+    animation: none;
   }
 }

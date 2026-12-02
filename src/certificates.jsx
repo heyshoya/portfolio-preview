@@ -74,6 +74,84 @@ const el = (tag, cls, text) => {
 const pad2 = (n) => String(n).padStart(2, "0");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+// ---- red dither ------------------------------------------------------------
+// Each certificate is turned once into a coarse, red-on-black ordered dither
+// (4x4 Bayer). The result is cached per image, so the seven cards cost one
+// small pass each and the photo itself is only shown on hover or tap.
+const DITHER_W = 120; // dither cells across; the card frame is 4:3
+const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const ditherCache = new Map();
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("image failed"));
+    img.src = src;
+  });
+}
+
+function renderDither(img) {
+  const W = DITHER_W;
+  const H = Math.round(W * 0.75);
+  const sw = img.naturalWidth || 800;
+  const sh = img.naturalHeight || 600;
+  const s = Math.max(W / sw, H / sh); // cover-crop, same as the card frame
+  const dw = sw * s;
+  const dh = sh * s;
+
+  const scan = document.createElement("canvas");
+  scan.width = W;
+  scan.height = H;
+  const sctx = scan.getContext("2d", { willReadFrequently: true });
+  sctx.fillStyle = "#000";
+  sctx.fillRect(0, 0, W, H);
+  sctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  const px = sctx.getImageData(0, 0, W, H).data;
+
+  // Luminance, lifted a little so dark photos still read
+  const L = new Float32Array(W * H);
+  for (let k = 0; k < W * H; k++) {
+    const p = k * 4;
+    const lum = (0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]) / 255;
+    L[k] = Math.pow(lum, 0.8);
+  }
+
+  const out = document.createElement("canvas");
+  out.width = W;
+  out.height = H;
+  const octx = out.getContext("2d");
+  const id = octx.createImageData(W, H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const k = y * W + x;
+      const xl = x > 0 ? k - 1 : k;
+      const xr = x < W - 1 ? k + 1 : k;
+      const yu = y > 0 ? k - W : k;
+      const yd = y < H - 1 ? k + W : k;
+      // Edges of the photo get pushed up so they read as red noise
+      const edge = Math.abs(L[xr] - L[xl]) + Math.abs(L[yd] - L[yu]);
+      const v = clamp((L[k] + edge * 0.9 - 0.5) * 1.3 + 0.5, 0, 1);
+      const t = (BAYER4[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+      const q = k * 4;
+      id.data[q] = v > t ? 255 : 0; // #ff0000 on black
+      id.data[q + 1] = 0;
+      id.data[q + 2] = 0;
+      id.data[q + 3] = 255;
+    }
+  }
+  octx.putImageData(id, 0, 0);
+  return out.toDataURL("image/png");
+}
+
+function ditherImage(src) {
+  if (!ditherCache.has(src)) {
+    ditherCache.set(src, loadImage(src).then(renderDither));
+  }
+  return ditherCache.get(src);
+}
+
 // Small seeded PRNG so the first scatter is the same on every visit.
 function mulberry32(seed) {
   let a = seed;
@@ -106,6 +184,7 @@ function initDesk(root) {
   board.setAttribute("role", "region");
   board.setAttribute("aria-label", "Certificates board. Drag the cards to move them, press a card to read more.");
 
+  const pieces = [];
   const cards = CARDS.map((c, i) => {
     const card = el("div", "cdesk-card");
     card.tabIndex = 0;
@@ -117,13 +196,18 @@ function initDesk(root) {
 
     const pin = el("span", "cdesk-pin");
     const shot = el("div", "cdesk-shot");
-    const img = el("img");
+    // Red dither sits on top of the real photo until the card is hovered or locked
+    const dith = el("img", "cdesk-dither");
+    dith.alt = "";
+    dith.draggable = false;
+    dith.setAttribute("aria-hidden", "true");
+    const img = el("img", "cdesk-real");
     img.src = c.image;
     img.alt = "";
     img.draggable = false;
     img.loading = "lazy";
     img.decoding = "async";
-    shot.append(img);
+    shot.append(dith, img);
 
     const cap = el("div", "cdesk-cap");
     cap.append(el("span", "cdesk-num", pad2(i + 1)), el("span", "cdesk-name", c.short));
@@ -131,6 +215,7 @@ function initDesk(root) {
     tilt.append(pin, shot, cap);
     card.append(tilt);
     board.append(card);
+    pieces.push({ card, dith, src: c.image });
     return card;
   });
 
@@ -166,6 +251,21 @@ function initDesk(root) {
   let openIdx = -1;
   let openedAt = 0;
   let booted = false;
+
+  // Which cards show the real photo: hovered with a mouse, or locked by a click or tap.
+  // Only one card can be locked at a time; clicking elsewhere on the board unlocks it.
+  const hoverOn = CARDS.map(() => false);
+  let lockedIdx = -1;
+  function paint(i) {
+    cards[i].classList.toggle("is-real", hoverOn[i] || lockedIdx === i);
+    cards[i].classList.toggle("is-locked", lockedIdx === i);
+  }
+  function lockOn(i) {
+    const prev = lockedIdx;
+    lockedIdx = i;
+    if (prev >= 0) paint(prev);
+    if (i >= 0) paint(i);
+  }
 
   function metrics() {
     const W = board.clientWidth;
@@ -244,6 +344,30 @@ function initDesk(root) {
     board.classList.add("is-in");
   }
 
+  // ---- dither each certificate once, when the board nears the screen -----
+  const startDither = () =>
+    pieces.forEach(({ card, dith, src }) => {
+      ditherImage(src)
+        .then((url) => {
+          dith.src = url;
+          card.classList.add("has-dither");
+        })
+        .catch(() => card.classList.add("no-dither"));
+    });
+  if ("IntersectionObserver" in window) {
+    const ioDither = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        ioDither.disconnect();
+        startDither();
+      },
+      { rootMargin: "400px 0px" }
+    );
+    ioDither.observe(board);
+  } else {
+    startDither();
+  }
+
   // ---- layout on first size and on resize -------------------------------
   let lastW = 0;
   const ro = new ResizeObserver(() => {
@@ -318,7 +442,16 @@ function initDesk(root) {
     if (e.target === sheet && performance.now() - openedAt > 450) closeSheet();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeSheet();
+    if (e.key !== "Escape") return;
+    if (openIdx >= 0) closeSheet();
+    else lockOn(-1);
+  });
+
+  // A press on empty board space returns the locked card to the dither
+  board.addEventListener("pointerdown", (e) => {
+    if (openIdx >= 0 || lockedIdx < 0) return;
+    if (e.target.closest && e.target.closest(".cdesk-card")) return;
+    lockOn(-1);
   });
 
   // ---- drag, tap and keyboard per card -----------------------------------
@@ -377,10 +510,29 @@ function initDesk(root) {
       } catch (_) {
         /* already released */
       }
-      if (!cancelled && !d.moved && e.timeStamp - d.t0 < 400) openSheet(i);
+      // Re-read hover once the drag is over, so the card settles where the pointer is
+      if (e.pointerType === "mouse") hoverOn[i] = card.matches(":hover");
+      paint(i);
+      // A tap or click reveals the real photo; a second one opens the full view
+      if (!cancelled && !d.moved && e.timeStamp - d.t0 < 400) {
+        if (lockedIdx === i) openSheet(i);
+        else lockOn(i);
+      }
     };
     card.addEventListener("pointerup", (e) => finish(e, false));
     card.addEventListener("pointercancel", (e) => finish(e, true));
+
+    // Hover reveals the real photo for mouse only; touch has no hover
+    card.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse" || (drag && drag.i === i)) return;
+      hoverOn[i] = true;
+      paint(i);
+    });
+    card.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse" || (drag && drag.i === i)) return;
+      hoverOn[i] = false;
+      paint(i);
+    });
 
     card.addEventListener("dblclick", () => openSheet(i));
 
