@@ -162,14 +162,13 @@ function initDesk(root) {
   // Toolbar above the board
   const toolbar = el("div", "cdesk-toolbar");
   const hint = el("span", "cdesk-hint", "DRAG TO EXPLORE");
-  const count = el("span", "cdesk-count", `${pad2(N)} VERIFIED`);
   const tools = el("div", "cdesk-tools");
   const shuffleBtn = el("button", "cdesk-btn", "SHUFFLE");
   shuffleBtn.type = "button";
   const tidyBtn = el("button", "cdesk-btn", "TIDY");
   tidyBtn.type = "button";
   tools.append(shuffleBtn, tidyBtn);
-  toolbar.append(hint, count, tools);
+  toolbar.append(hint, tools);
 
   // Board
   const board = el("div", "cdesk-board");
