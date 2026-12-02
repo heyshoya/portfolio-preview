@@ -90,6 +90,10 @@
   outline: none;
   -webkit-user-drag: none;
 }
+.cdesk-card:focus-visible {
+  outline: 2px solid var(--primary, #ff0000);
+  outline-offset: 4px;
+}
 .cdesk-board.is-ready .cdesk-card {
   transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
 }

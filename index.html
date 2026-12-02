@@ -3694,8 +3694,53 @@
       .prize-core { cursor: default !important; }
     }
   </style>
+  <style>
+    /* Accessibility: visible keyboard focus, skip link, screen-reader-only labels */
+    :focus-visible {
+      outline: 2px solid var(--primary, #ff0000);
+      outline-offset: 3px;
+    }
+    .site-input:focus-visible,
+    .site-textarea:focus-visible {
+      outline: 2px solid var(--primary, #ff0000);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100000;
+      padding: 10px 14px;
+      background: #000;
+      color: #fff;
+      border: 2px solid var(--primary, #ff0000);
+      font-family: var(--font-family, monospace);
+      font-size: 14px;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+    #main:focus {
+      outline: none;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
 </head>
 <body class="intro-active">
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Cyberpunk Scroll Progress Indicator -->
   <div class="scroll-progress-bar" id="scrollProgressBar"></div>
@@ -3837,7 +3882,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- ==========================================================
        2. HERO / ABOUT LANDING SECTION ("HEY, I'M YASH")
        ========================================================== -->
@@ -4007,7 +4052,7 @@
               </div>
               <div class="font-mono text-red intern-tag">// INDUSTRIAL TRAINEE</div>
               <h3 class="intern-title">TRANSFORMER REPAIR &amp; MAINTENANCE</h3>
-              <p class="intern-company">JAGADAMBA ELECTRONICS (SHIVAJI INDUSTRIES)</p>
+              <p class="intern-company">JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)</p>
               <p class="intern-desc">
                 Intensive industrial training in transformer repair and maintenance, gaining direct practical exposure to real high-voltage equipment.
               </p>
@@ -4135,7 +4180,7 @@
       <div class="intern-morph-body" id="internMorphBody">
         <div class="font-mono text-red intern-tag" id="internMorphTag">// INDUSTRIAL TRAINEE</div>
         <h3 class="intern-title intern-morph-title" id="internMorphTitle">TRANSFORMER REPAIR &amp; MAINTENANCE</h3>
-        <p class="intern-company intern-morph-company" id="internMorphCompany">JAGADAMBA ELECTRONICS (SHIVAJI INDUSTRIES)</p>
+        <p class="intern-company intern-morph-company" id="internMorphCompany">JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)</p>
         <p class="intern-desc intern-morph-desc" id="internMorphDesc"></p>
 
         <!-- Staggered Expanded Details -->
@@ -4519,6 +4564,7 @@
           <div id="contactStep1" class="contact-step-block">
             <div class="font-mono text-red" style="font-size: 13px; margin-bottom: 8px;">&gt; STEP 01: SENDER IDENTIFICATION</div>
             <form id="emailForm" onsubmit="handleEmailStep(event)" class="contact-form-grid">
+              <label for="userEmail" class="sr-only">Your email address</label>
               <input 
                 type="email" 
                 required
@@ -4537,7 +4583,7 @@
           <div id="contactStep2" class="contact-step-block" style="display: none; margin-top: 10px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
               <div class="font-mono text-red" style="font-size: 13px;">
-                &gt; STEP 02: COMPOSE MESSAGE DIRECTLY TO <span class="text-white">yashnemane28@gmail.com</span>
+                &gt; STEP 02: COMPOSE MESSAGE DIRECTLY TO <span class="text-white">yashnemane2005@gmail.com</span>
               </div>
               <div class="font-mono" style="font-size: 12px; color: #FFFFFF; background: rgba(255,0,0,0.15); border: 1px solid var(--primary); padding: 3px 8px;">
                 FROM: <span id="confirmedEmailBadge" class="text-red"></span> 
@@ -4546,6 +4592,7 @@
             </div>
 
             <form id="messageForm" onsubmit="handleFinalSend(event)">
+              <label for="userMessage" class="sr-only">Your message</label>
               <textarea 
                 id="userMessage" 
                 required 
@@ -4555,14 +4602,14 @@
               ></textarea>
               <div style="display: flex; justify-content: flex-start; align-items: center; margin-top: 14px; flex-wrap: wrap; gap: 12px;">
                 <button type="submit" class="btn-boxed" style="font-size: 16px;">
-                  [SEND MESSAGE TO EMAIL]
+                  [OPEN MAIL APP &gt;]
                 </button>
               </div>
             </form>
           </div>
 
           <div class="send-status font-mono" id="sendStatus">
-            &gt; TRANSMISSION DIRECTED TO yashnemane28@gmail.com! EMAIL BUFFER DISPATCHED.
+            &gt; OPENING YOUR MAIL APP... PRESS SEND THERE. NOTHING IS SENT UNTIL YOU PRESS SEND.
           </div>
         </div>
 
@@ -4614,8 +4661,8 @@
         <div class="footer-links">
           <a href="mailto:yashnemane28@gmail.com" class="footer-link">email</a>
           <a href="tel:+918087189936" class="footer-link">phone</a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-link">github</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-link">linkedin</a>
+          <a href="https://github.com/heyshoya" target="_blank" rel="noopener noreferrer" class="footer-link">github</a>
+          <a href="https://www.linkedin.com/in/yash-nemane-98709b450" target="_blank" rel="noopener noreferrer" class="footer-link">linkedin</a>
         </div>
       </div>
 
@@ -4639,7 +4686,7 @@
     </div>
     <div class="terminal-logs" id="terminalLogs">
       <div><strong>[EDUCATION]</strong> B.E. Electrical (3rd Year Pursuing) — Shri Sant Gajanan Maharaj College of Engineering, Shegaon (CGPA: 7.09)</div>
-      <div><strong>[TRAINING]</strong> Transformer Repair &amp; Maintenance Trainee (Jagadamba Electronics / Shivaji Industries)</div>
+      <div><strong>[TRAINING]</strong> Transformer Repair &amp; Maintenance Trainee (Jagdamba Electricals / Shivaji Industries)</div>
       <div><strong>[INTERNSHIPS]</strong> Shubham Electronics (3 Mos - Electrical Circuits) • Yash Industries (2 Mos - MIDC Machine Operations)</div>
       <div><strong>[CORE PROJECTS]</strong> Solar UV Agri System (Future of Agriculture) • Remote Farm Automation (ESP32/IoT)</div>
       <div><strong>[TOOLKIT]</strong> Arduino, ESP32, Python, MATLAB, Simulink, AutoCAD, Fusion 360, Web Dev, EV Basics</div>
@@ -5726,7 +5773,7 @@
       const messageVal = messageInput.value.trim();
       if (!messageVal) return;
 
-      const targetEmail = 'yashnemane28@gmail.com';
+      const targetEmail = 'yashnemane2005@gmail.com';
       const subject = encodeURIComponent(`Portfolio Inquiry from ${currentSenderEmail}`);
       const body = encodeURIComponent(`From: ${currentSenderEmail}\n\nMessage:\n${messageVal}\n\n---\nSent via Yash Suresh Nemane Portfolio`);
 
@@ -5735,9 +5782,9 @@
 
       const status = document.getElementById('sendStatus');
       status.style.display = 'block';
-      status.innerHTML = `&gt; TRANSMISSION DIRECTED TO ${targetEmail}! SENDER: [${currentSenderEmail}].`;
+      status.innerHTML = `&gt; OPENING YOUR MAIL APP TO ${targetEmail}... PRESS SEND THERE. NOTHING IS SENT UNTIL YOU PRESS SEND. IF NO MAIL APP OPENS, WRITE TO ${targetEmail} DIRECTLY.`;
 
-      logTerminal(`[DISPATCH] Message sent to ${targetEmail} from ${currentSenderEmail}`);
+      logTerminal(`[MAIL] Opened mail app for ${targetEmail} from ${currentSenderEmail}`);
       try { window.dispatchEvent(new CustomEvent('portfolio-sent')); } catch (_) {}
     }
 
@@ -5761,7 +5808,7 @@
         badge: "SPEC // INT-01",
         tag: "// INDUSTRIAL TRAINEE",
         title: "TRANSFORMER REPAIR & MAINTENANCE",
-        company: "JAGADAMBA ELECTRONICS (SHIVAJI INDUSTRIES)",
+        company: "JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)",
         image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
         desc: "Intensive industrial training in high-voltage transformer repair and maintenance, gaining direct practical exposure to real power distribution equipment, core construction, and electrical fault diagnostics.",
         bullets: [
@@ -5771,7 +5818,7 @@
         ],
         specs: [
           { k: "ROLE", v: "Industrial Trainee" },
-          { k: "ORGANIZATION", v: "Jagadamba Electronics" },
+          { k: "ORGANIZATION", v: "Jagdamba Electricals" },
           { k: "DOMAIN", v: "High-Voltage Power Equipment" },
           { k: "STATUS", v: "Vocational Certified" }
         ]

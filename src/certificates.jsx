@@ -51,6 +51,7 @@ const CARDS = [
     date: "Oct 2024",
     tag: "OPEN SOURCE",
     image: "./certificates/cert-hacktoberfest.svg",
+    pending: true,
   },
   {
     short: "MS-CIT 93%",
@@ -58,11 +59,13 @@ const CARDS = [
     description: "Maharashtra State Certificate in Information Technology (Score: 93/100)",
     date: "June 2022",
     tag: "MS-CIT 93%",
-    image: "./certificates/cert-mscit-blank.svg",
+    image: "./certificates/cert-mscit-93.jpg",
   },
 ];
 
 const N = CARDS.length;
+const PENDING = CARDS.filter((c) => c.pending).length;
+const VERIFIED = N - PENDING;
 const PAD = 14;
 
 const el = (tag, cls, text) => {
@@ -170,7 +173,11 @@ function initDesk(root) {
   // Toolbar above the board
   const toolbar = el("div", "cdesk-toolbar");
   const hint = el("span", "cdesk-hint", "DRAG TO EXPLORE");
-  const count = el("span", "cdesk-count", `${pad2(N)} PINNED`);
+  const count = el(
+    "span",
+    "cdesk-count",
+    PENDING ? `${pad2(VERIFIED)} VERIFIED · ${pad2(PENDING)} PENDING` : `${pad2(N)} VERIFIED`
+  );
   const tools = el("div", "cdesk-tools");
   const shuffleBtn = el("button", "cdesk-btn", "SHUFFLE");
   shuffleBtn.type = "button";
@@ -417,7 +424,7 @@ function initDesk(root) {
     sNum.textContent = `NO. ${pad2(i + 1)} / ${pad2(N)}`;
     sTitle.textContent = c.title;
     sDesc.textContent = c.description;
-    sMeta.textContent = `${c.date}  //  ${c.tag}`;
+    sMeta.textContent = `${c.date}  //  ${c.tag}${c.pending ? "  //  PENDING" : ""}`;
     sheet.classList.add("is-open");
     openIdx = i;
     openedAt = performance.now();
