@@ -3064,65 +3064,155 @@
       .cx-idx { font-size: 70px; top: calc(22px + var(--imgh) - 44px); }
     }
 
-    /* ---------- project cards: minimal front, 3D flip to details (replaces the laser wipe) ---------- */
-    .intern-card.project-card { display: block; padding: 0; min-height: 0; perspective: 1400px; clip-path: none; }
+    /* ---------- training & internship cards: poster strips (design 3) ---------- */
+    .internships-section .internships-grid { display: flex; flex-direction: column; gap: 36px; }
+    .internships-section .internships-grid .intern-card,
+    .internships-section .internships-grid .intern-card:nth-child(2) {
+      position: relative; display: grid; align-items: center;
+      grid-template-columns: 150px minmax(0, 1fr) auto 50px;
+      height: 132px; min-height: 0; margin: 0; padding: 0 40px 0 34px; box-sizing: border-box;
+      background: #060606 !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 0;
+      box-shadow: none !important; clip-path: none !important;
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1), filter 1.2s ease, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .internships-section .internships-grid .intern-card.reveal-item.revealed,
+    .internships-section .internships-grid .intern-card.reveal-item.settled { clip-path: none !important; }
+    .internships-section .internships-grid .intern-card::before,
+    .internships-section .internships-grid .intern-card::after,
+    .internships-section .internships-grid .card-scan,
+    .internships-section .internships-grid .intern-card-shine,
+    .internships-section .internships-grid .intern-card-img-box,
+    .internships-section .internships-grid .intern-company,
+    .internships-section .internships-grid .intern-desc,
+    .internships-section .internships-grid .intern-view-label,
+    .internships-section .internships-grid .cx-sig { display: none; }
+    .internships-section .internships-grid .intern-card-top,
+    .internships-section .internships-grid .intern-card-footer { display: contents; }
+    .internships-section .internships-grid .cx-idx {
+      grid-column: 1; grid-row: 1; position: static; display: block; margin: 0; right: auto; top: auto;
+      font-family: var(--display); font-size: 96px; line-height: 0.9; color: #fff; -webkit-text-stroke: 0; transform: none;
+    }
+    .internships-section .internships-grid .intern-title {
+      grid-column: 2; grid-row: 1; min-width: 0; margin: 0; padding-right: 36px;
+      font-family: var(--second-family); font-weight: 900; font-size: clamp(26px, 2.8vw, 40px); line-height: 1;
+      text-transform: uppercase; letter-spacing: 0; color: #fff;
+    }
+    .internships-section .internships-grid .intern-tag {
+      grid-column: 3; grid-row: 1; justify-self: end; margin: 0 28px 0 0; white-space: nowrap;
+      font-family: var(--font-family); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55) !important;
+    }
+    .internships-section .internships-grid .intern-expand-btn {
+      grid-column: 4; grid-row: 1; justify-self: end; width: 50px; height: 50px; padding: 0; margin: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 0; background: transparent; color: #fff; box-shadow: none; clip-path: none;
+    }
+    .internships-section .internships-grid .intern-expand-btn::before { content: none; }
+    .internships-section .internships-grid .intern-btn-icon { font-size: 0; line-height: 0; color: inherit; }
+    .internships-section .internships-grid .intern-btn-icon::after { content: "\2192"; font-size: 20px; line-height: 1; color: inherit; }
+    .internships-section .internships-grid .intern-card:hover,
+    .internships-section .internships-grid .intern-card:focus-visible {
+      transform: none !important; background: var(--primary) !important; border-color: var(--primary) !important;
+      box-shadow: 0 0 0 1px #ff0000, 0 0 46px rgba(255, 0, 0, 0.55) !important; outline: none;
+    }
+    .internships-section .internships-grid .intern-card:hover .cx-idx,
+    .internships-section .internships-grid .intern-card:focus-visible .cx-idx { color: #000; transform: none; }
+    .internships-section .internships-grid .intern-card:hover .intern-title,
+    .internships-section .internships-grid .intern-card:focus-visible .intern-title { color: #000; }
+    .internships-section .internships-grid .intern-card:hover .intern-tag,
+    .internships-section .internships-grid .intern-card:focus-visible .intern-tag { color: rgba(0, 0, 0, 0.7) !important; }
+    .internships-section .internships-grid .intern-card:hover .intern-expand-btn,
+    .internships-section .internships-grid .intern-card:focus-visible .intern-expand-btn { background: #000; border-color: #000; color: var(--primary); }
+    .internships-section .internships-grid .intern-card:hover .intern-expand-btn:hover { background: #000; }
+    @media (max-width: 768px) {
+      .internships-section .internships-grid { gap: 22px; }
+      .internships-section .internships-grid .intern-card,
+      .internships-section .internships-grid .intern-card:nth-child(2) {
+        grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto;
+        height: auto; row-gap: 12px; padding: 20px 18px;
+      }
+      .internships-section .internships-grid .cx-idx { grid-column: 1; grid-row: 1; font-size: 64px; }
+      .internships-section .internships-grid .intern-expand-btn { grid-column: 2; grid-row: 1; width: 44px; height: 44px; margin: 0; }
+      .internships-section .internships-grid .intern-title { grid-column: 1 / -1; grid-row: 2; padding-right: 0; font-size: 26px; }
+      .internships-section .internships-grid .intern-tag { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 0; font-size: 12px; }
+    }
+
+    /* ---------- project cards: glass panel, 3D flip to details (design 4) ---------- */
+    .intern-card.project-card {
+      display: block; position: relative; padding: 0; min-height: 0; perspective: 1400px; clip-path: none;
+      background: none !important; border: 0 !important; box-shadow: none !important;
+    }
     .intern-card.project-card.reveal-item,
     .intern-card.project-card.reveal-item.revealed,
     .intern-card.project-card.reveal-item.settled { clip-path: none; }
-    .intern-card.project-card::before, .intern-card.project-card::after { display: none; }
+    .intern-card.project-card::after { display: none; }
+    .intern-card.project-card::before {
+      content: ""; display: block; position: absolute; inset: -28px; z-index: -1; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(255, 0, 0, 0.55), rgba(255, 0, 0, 0.16) 58%, transparent);
+      filter: blur(22px); opacity: 0.75; clip-path: none; transition: opacity 0.5s;
+    }
+    .intern-card.project-card:hover::before { opacity: 1; }
     .intern-card.project-card .pc-flipper {
-      display: grid; transform-style: preserve-3d;
+      display: grid; height: 100%; transform-style: preserve-3d;
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .intern-card.project-card.is-flipped .pc-flipper { transform: rotateY(180deg); }
     .intern-card.project-card .pc-face {
-      grid-area: 1 / 1; position: relative; isolation: isolate;
+      grid-area: 1 / 1; position: relative; isolation: isolate; overflow: hidden;
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      display: flex; flex-direction: column; align-items: flex-start;
-      padding: 28px 28px 26px;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; box-sizing: border-box;
+      min-height: 420px; padding: 28px 28px 26px; border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 255, 255, 0.34);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 45%, rgba(0, 0, 0, 0.35));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.6);
     }
+    .intern-card.project-card .pc-face > :not(.cx-idx) { position: relative; z-index: 1; }
     .intern-card.project-card .pc-back { transform: rotateY(180deg); }
-    .intern-card.project-card .pc-face::before {
-      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: linear-gradient(125deg, #ff2a2a 0%, rgba(255, 0, 0, 0.3) 34%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 0, 0, 0.3) 66%, #ff2a2a 100%);
-      background-size: 260% 260%; background-position: 0% 0%;
-      clip-path: var(--poly);
-      transition: background-position 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    .intern-card.project-card .cx-idx {
+      position: absolute; right: 16px; top: 14px; left: auto; z-index: 0; display: block; margin: 0; pointer-events: none;
+      font-family: var(--display); font-size: 260px; line-height: 0.8; color: rgba(255, 255, 255, 0.08);
+      -webkit-text-stroke: 0; transform: none;
     }
-    .intern-card.project-card .pc-face::after {
-      content: ""; position: absolute; inset: 1px; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(120% 60% at 0% 0%, rgba(255, 0, 0, 0.16), transparent 60%),
-        linear-gradient(rgba(255, 0, 0, 0.05) 1px, transparent 1px) 0 0 / 26px 26px,
-        linear-gradient(90deg, rgba(255, 0, 0, 0.05) 1px, transparent 1px) 0 0 / 26px 26px,
-        #070707;
-      clip-path: var(--poly2);
+    .intern-card.project-card:hover .cx-idx { color: rgba(255, 255, 255, 0.12); transform: none; }
+    .intern-card.project-card .pc-front .intern-title {
+      margin: 0; max-width: 92%; color: #fff;
+      font-family: var(--second-family); font-weight: 900; font-size: clamp(30px, 3vw, 36px); line-height: 1; text-transform: uppercase; letter-spacing: 0;
     }
-    .intern-card.project-card:hover .pc-face::before { background-position: 100% 100%; }
-    .intern-card.project-card .cx-idx { position: static; display: block; font-size: 72px; line-height: 1; margin: 0 0 16px; }
-    .intern-card.project-card .pc-front .intern-title { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.02; margin: 0; }
-    .intern-card.project-card .pc-year { margin: 12px 0 24px; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.1em; color: var(--text-muted); }
+    .intern-card.project-card .pc-year {
+      margin: 14px 0 0; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6);
+    }
     .intern-card.project-card .pc-btn {
-      display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; margin: 0;
-      border: 0; border-radius: 0; cursor: pointer;
-      font-family: var(--font-family); font-size: 13px; letter-spacing: 0.08em; color: #000;
-      background: var(--primary);
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-      transition: background 0.2s, color 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 40px; padding: 0 16px; margin: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; cursor: pointer;
+      background: rgba(255, 255, 255, 0.08); color: #fff;
+      font-family: var(--font-family); font-size: 12px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
-    .intern-card.project-card .pc-btn:hover, .intern-card.project-card .pc-btn:focus-visible { background: #fff; color: #000; outline: none; }
-    .intern-card.project-card .pc-btn-ghost { background: #1a1a1a; color: #fff; }
-    .intern-card.project-card .pc-btn-ghost:hover, .intern-card.project-card .pc-btn-ghost:focus-visible { background: var(--primary); color: #000; }
-    .intern-card.project-card .pc-more { margin-top: auto; }
+    .intern-card.project-card .pc-more { margin-top: 22px; }
+    .intern-card.project-card .pc-more::after { content: "\2192"; color: var(--primary); font-size: 16px; line-height: 1; }
+    .intern-card.project-card .pc-btn:hover, .intern-card.project-card .pc-btn:focus-visible {
+      background: var(--primary); border-color: var(--primary); color: #000; outline: none;
+    }
+    .intern-card.project-card .pc-more:hover::after, .intern-card.project-card .pc-more:focus-visible::after { color: #000; }
+    .intern-card.project-card .pc-btn:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
+    .intern-card.project-card .pc-open { background: var(--primary); border-color: var(--primary); color: #000; }
+    .intern-card.project-card .pc-open:hover, .intern-card.project-card .pc-open:focus-visible { background: #fff; border-color: #fff; color: #000; }
+    .intern-card.project-card .pc-btn-ghost:hover, .intern-card.project-card .pc-btn-ghost:focus-visible { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
     .intern-card.project-card .pc-back-title {
-      font-family: var(--display); font-weight: 400; text-transform: uppercase;
-      font-size: clamp(20px, 2vw, 28px); line-height: 1.05; color: #fff; margin: 0 0 12px;
+      font-family: var(--second-family); font-weight: 900; text-transform: uppercase;
+      font-size: clamp(26px, 2.6vw, 32px); line-height: 1; color: #fff; margin: 0 0 14px; max-width: 92%;
     }
-    .intern-card.project-card .pc-back .intern-desc { font-size: 15px; line-height: 1.55; margin: 0; }
-    .intern-card.project-card .pc-actions { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .intern-card.project-card .pc-back .intern-desc { font-size: 15px; line-height: 1.55; margin: 0; color: rgba(255, 255, 255, 0.78); }
+    .intern-card.project-card .pc-actions { padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .intern-card.project-card:hover {
+        transform: perspective(1200px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      }
+    }
     @media (max-width: 768px) {
-      .intern-card.project-card .pc-face { padding: 22px 18px 20px; }
-      .intern-card.project-card .cx-idx { font-size: 56px; margin-bottom: 12px; }
+      .intern-card.project-card::before { inset: -14px; filter: blur(16px); }
+      .intern-card.project-card .pc-face { min-height: 360px; padding: 22px 20px 20px; }
+      .intern-card.project-card .cx-idx { font-size: 180px; right: 10px; top: 10px; }
+      .intern-card.project-card .pc-front .intern-title { font-size: 30px; }
       .intern-card.project-card .pc-back .intern-desc { font-size: 14px; line-height: 1.5; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -5981,66 +6071,16 @@
     }
 
     // 4. Interactive 3D Parallax Tilt for Grid Cards (Fine Pointer / Desktop Only)
-    function setupCardParallax(card, index) {
-      const img = card.querySelector('.intern-card-img');
-      const shine = card.querySelector('.intern-card-shine');
-      let rafId = null;
-
-      if (hasFinePointer) {
-        card.addEventListener('mousemove', (e) => {
-          if (card.classList.contains('is-active-source')) return;
-
-          if (rafId) cancelAnimationFrame(rafId);
-          rafId = requestAnimationFrame(() => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            // Parallax tilt angles (-7.5deg to +7.5deg)
-            const rotateX = ((y - centerY) / centerY) * -7;
-            const rotateY = ((x - centerX) / centerX) * 7;
-
-            // Image inverse translation (parallax depth)
-            const imgX = ((x - centerX) / centerX) * -10;
-            const imgY = ((y - centerY) / centerY) * -10;
-
-            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(8px)`;
-
-            if (img) {
-              img.style.transform = `scale(1.08) translate3d(${imgX.toFixed(1)}px, ${imgY.toFixed(1)}px, 0)`;
-            }
-
-            if (shine) {
-              const xPct = ((x / rect.width) * 100).toFixed(1);
-              const yPct = ((y / rect.height) * 100).toFixed(1);
-              shine.style.opacity = '1';
-              shine.style.background = `radial-gradient(circle at ${xPct}% ${yPct}%, rgba(255, 0, 0, 0.22), transparent 60%)`;
-            }
-          });
-        }, { passive: true });
-
-        card.addEventListener('mouseleave', () => {
-          if (rafId) cancelAnimationFrame(rafId);
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0)';
-          if (img) img.style.transform = 'scale(1) translate3d(0, 0, 0)';
-          if (shine) shine.style.opacity = '0';
-        });
-
-        card.addEventListener('mouseenter', () => {
-          if (window.soundFX && window.soundFX.cardHover) {
-            window.soundFX.cardHover();
-          } else if (window.soundFX && window.soundFX.btnHover) {
-            window.soundFX.btnHover();
-          }
-        });
-      }
-
-    }
-
-    internCards.forEach((card, idx) => {
-      setupCardParallax(card, idx);
+    // Training and internship cards are flat poster strips: no tilt, only the hover sound
+    internCards.forEach((card) => {
+      if (!hasFinePointer) return;
+      card.addEventListener('mouseenter', () => {
+        if (window.soundFX && window.soundFX.cardHover) {
+          window.soundFX.cardHover();
+        } else if (window.soundFX && window.soundFX.btnHover) {
+          window.soundFX.btnHover();
+        }
+      });
     });
 
     // 5. Interactive Parallax on the Morph Card Visuals when Expanded
@@ -6416,6 +6456,23 @@
         });
       }
     });
+
+    // Project glass cards: a slight tilt that follows the pointer (fine pointer and motion allowed only)
+    if (hasFinePointer && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      projectCards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.setProperty('--tilt-x', (y * -6).toFixed(2) + 'deg');
+          card.style.setProperty('--tilt-y', (x * 8).toFixed(2) + 'deg');
+        }, { passive: true });
+        card.addEventListener('mouseleave', () => {
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+        });
+      });
+    }
 
     // 5. Interactive Parallax on Project Morph Card Visuals when Expanded
     if (hasFinePointer) {
