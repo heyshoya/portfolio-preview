@@ -1423,7 +1423,9 @@
       overflow: visible;
       min-height: calc(100vh - 60px);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
     }
     .lab-header {
       width: 100%;
@@ -3460,15 +3462,6 @@
 .id-fields dd { margin: 0.28em 0 0; color: #f2f2f2; font-size: 1em; }
 .id-dot { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; background: #ff2a2a; box-shadow: 0 0 0.9em #f00; margin-right: 0.6em; animation: idBlink 1.4s ease-in-out infinite; }
 @keyframes idBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-.id-foot { display: flex; align-items: flex-end; gap: 0.9em; opacity: clamp(0, calc((var(--fp) - 0.4) * 3), 1); }
-.id-barcode { position: relative; overflow: hidden; display: block; flex: 1; min-width: 0; height: 3em; opacity: 0.92;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 7px, #120b0b 7px 9px, transparent 9px 23px, #120b0b 23px 24px, transparent 24px 29px),
-    repeating-linear-gradient(90deg, #f2f2f2 0 2px, transparent 2px 4px, #f2f2f2 4px 5px, transparent 5px 8px, #f2f2f2 8px 11px, transparent 11px 12px, #f2f2f2 12px 13px, transparent 13px 17px); }
-.id-barcode::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255, 30, 30, 0.9), transparent); transform: translateX(-120%); }
-.id-scene.id-on .id-barcode::after { animation: idSweep 3.4s linear infinite; }
-@keyframes idSweep { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(380%); } }
-.id-foot em { font-style: normal; color: var(--text-muted); font-size: 0.8em; letter-spacing: 0.2em; white-space: nowrap; }
 .id-photo { position: absolute; left: 0; top: 0; z-index: 2; transform-origin: 0 0; will-change: transform, opacity; pointer-events: auto; user-select: none; -webkit-user-drag: none; }
 .id-ph-in { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); }
 .id-ph-in img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 1.5px rgba(255, 80, 80, 0.95)) drop-shadow(-12px 0 22px rgba(255, 0, 0, 0.3)); }
@@ -3484,26 +3477,30 @@
   .id-scene.id-flow { overflow: hidden; }
   .id-card { --bo: 4px; }
   .id-inner { font-size: clamp(9px, 2.85cqw, 12px); top: 4.2cqw; bottom: 3.4cqw; gap: 1.2cqw; }
+  .id-fields { gap: 0.3em; }
+  .id-fields dd { margin-top: 0.12em; }
   .id-head b { font-size: 1.35em; }
-  .id-barcode { height: 2.2em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .id-ph-in { clip-path: none; animation: none !important; }
   .id-ph-in img { animation: none !important; }
   .id-scanline { display: none; }
   .id-dot { animation: none; }
-  .id-barcode::after { display: none; }
 }
 
     /* ==========================================================
-       CH.07 AWARDS: hanging medal on a verlet lanyard. Only
+       AWARDS: hanging medal on a verlet lanyard, shown as a block
+       under the certificates board (chapter 06). Only
        transform/opacity animate; the rope runs in rAF only while
-       the section is on screen. No SVG filters.
+       the block is on screen. No SVG filters.
        ========================================================== */
     .prize-section {
       position: relative;
-      padding: 64px 0 0;
-      border-bottom: 1px solid var(--border-red);
+      width: 100%;
+      flex: 0 0 auto;
+      margin-top: clamp(56px, 8vw, 112px);
+      padding-top: clamp(28px, 4vw, 48px);
+      border-top: 1px solid var(--border-red);
       overflow-x: clip;
     }
     .prize-canvas {
@@ -3513,15 +3510,6 @@
       height: 100%;
       pointer-events: none;
       z-index: 4;
-    }
-    .prize-head { position: relative; z-index: 1; }
-    .prize-title {
-      font-family: var(--second-family);
-      font-size: clamp(48px, 9vw, 112px);
-      line-height: 0.9;
-      color: #FFFFFF;
-      text-transform: uppercase;
-      margin: 0;
     }
     .prize-stage {
       position: relative;
@@ -3633,20 +3621,13 @@
       font-size: 13px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--primary);
+      color: #FFFFFF;
       opacity: 0;
       transform: translate3d(-16px, 0, 0);
       transition: opacity 0.9s ease 1.1s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s;
     }
     .prize-section.is-in .prize-by { opacity: 1; transform: none; }
     .prize-by b { font-weight: 700; }
-    .prize-note {
-      margin: 8px 0 0;
-      font-family: var(--font-serif);
-      font-size: 17.5px;
-      line-height: 1.48;
-      color: #A0A0A0;
-    }
 
     /* ribbon marquee */
     .prize-ribbon {
@@ -3691,8 +3672,7 @@
     }
 
     @media (max-width: 768px) {
-      .prize-section { padding-top: 40px; }
-      .prize-title { font-size: 16vw; white-space: nowrap; }
+      .prize-section { margin-top: 56px; padding-top: 28px; }
       .prize-stage { grid-template-columns: 1fr; gap: 26px; margin-top: 30px; }
       .prize-medal { width: 272px; justify-self: start; }
       .prize-big { font-size: 15.5vw; }
@@ -3837,7 +3817,6 @@
         <a href="#skills" class="btn-ghost">skills</a>
         <a href="#internships" class="btn-ghost">training</a>
         <a href="#works" class="btn-ghost">projects</a>
-        <a href="#awards" class="btn-ghost">awards</a>
         <a href="#contact" class="btn-ghost">contact</a>
       </div>
 
@@ -3877,7 +3856,6 @@
               <div style="--i:2"><dt>Focus</dt><dd>Power systems &bull; Embedded IoT &bull; Simulations</dd></div>
               <div style="--i:3"><dt>Status</dt><dd><i class="id-dot"></i>Open for internships &amp; collaborations</dd></div>
             </dl>
-            <div class="id-foot"><span class="id-barcode" aria-hidden="true"></span><em>01 / ABOUT</em></div>
           </div>
         </div>
         <div class="id-photo" id="idPhoto"><div class="id-ph-in"><img src="./yash-photo.webp" alt="Yash Nemane" width="1100" height="2034" decoding="async" fetchpriority="high" draggable="false"></div><i class="id-scanline" aria-hidden="true"></i></div>
@@ -4405,112 +4383,111 @@
         </div>
 
       </div>
-    </section>
 
-    <!-- ==========================================================
-       CH.07 AWARDS: competition win (Best Portfolio Award by Arise)
-       ========================================================== -->
-    <section class="prize-section" id="awards">
-      <canvas class="prize-canvas" aria-hidden="true"></canvas>
+      <!-- AWARDS: medal block, part of chapter 06, directly below the certificates board
+         ========================================================== -->
+      <div class="prize-section">
+        <canvas class="prize-canvas" aria-hidden="true"></canvas>
 
-      <div class="site-container">
-        <div class="prize-head">
-          <div class="lab-tag-lead">// CH.07 — THE WIN: PORTFOLIO COMPETITION</div>
-          <h2 class="prize-title">AWARDS<span class="text-red">.</span></h2>
-        </div>
-
-        <div class="prize-stage">
-          <div class="prize-medal">
-            <div class="prize-core" id="prizeCore">
-              <div class="prize-glow prize-anim"></div>
-              <div class="prize-pulse prize-anim"></div>
-              <div class="prize-pulse p2 prize-anim"></div>
-              <svg class="prize-svg" id="prizeSvg" viewBox="-220 -12 440 552" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="prizeRed" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#ff8a8a"/>
-                    <stop offset=".3" stop-color="#d40000"/>
-                    <stop offset=".55" stop-color="#5c0000"/>
-                    <stop offset=".78" stop-color="#ff2b2b"/>
-                    <stop offset="1" stop-color="#6e0000"/>
-                  </linearGradient>
-                  <linearGradient id="prizeMetal" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#fff"/>
-                    <stop offset=".5" stop-color="#999"/>
-                    <stop offset="1" stop-color="#444"/>
-                  </linearGradient>
-                  <radialGradient id="prizeDisc" cx="50%" cy="35%" r="70%">
-                    <stop offset="0" stop-color="#262626"/>
-                    <stop offset="1" stop-color="#030303"/>
-                  </radialGradient>
-                  <linearGradient id="prizeGloss" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
-                    <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
-                  </linearGradient>
-                  <linearGradient id="prizeSweep" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-                    <stop offset=".5" stop-color="#fff" stop-opacity=".75"/>
-                    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                  </linearGradient>
-                  <clipPath id="prizeClip"><circle cx="200" cy="190" r="150"/></clipPath>
-                </defs>
-                <path id="prizeRopeA" d="M0 6 L0 196" fill="none" stroke="#2a0000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-                <path id="prizeRopeB" d="M0 6 L0 196" fill="none" stroke="#b01010" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
-                <rect x="-16" y="0" width="32" height="12" rx="3" fill="url(#prizeMetal)" stroke="#ffb3b3" stroke-width="1"/>
-                <g id="prizeMedal" transform="translate(0 196) rotate(0) translate(0 126)">
-                  <g transform="scale(0.75) translate(-200 -190)">
-                    <path d="M142,296 L180,296 L162,420 L122,406 Z" fill="url(#prizeRed)"/>
-                    <path d="M258,296 L220,296 L238,420 L278,406 Z" fill="url(#prizeRed)"/>
-                    <rect x="186" y="22" width="28" height="22" rx="4" fill="url(#prizeMetal)" stroke="#ffb3b3" stroke-width="1"/>
-                    <circle cx="200" cy="190" r="150" fill="url(#prizeRed)"/>
-                    <circle cx="200" cy="190" r="150" fill="none" stroke="#2e0000" stroke-width="4"/>
-                    <circle cx="200" cy="190" r="134" fill="none" stroke="#ffb3b3" stroke-width="2.5" opacity=".45"/>
-                    <circle cx="200" cy="190" r="120" fill="url(#prizeDisc)"/>
-                    <circle cx="200" cy="190" r="100" fill="none" stroke="#ff2a2a" stroke-width="3.5" stroke-dasharray="9 8"/>
-                    <g>
-                      <polygon points="200,190 200,110 220,162.5" fill="#ff3a3a"/>
-                      <polygon points="200,190 220,162.5 276.1,165.3" fill="#c40000"/>
-                      <polygon points="200,190 276.1,165.3 232.3,200.5" fill="#ff1f1f"/>
-                      <polygon points="200,190 232.3,200.5 247,254.7" fill="#7a0000"/>
-                      <polygon points="200,190 247,254.7 200,224" fill="#e60000"/>
-                      <polygon points="200,190 200,224 153,254.7" fill="#ff5c5c"/>
-                      <polygon points="200,190 153,254.7 167.7,200.5" fill="#940000"/>
-                      <polygon points="200,190 167.7,200.5 123.9,165.3" fill="#ff2a2a"/>
-                      <polygon points="200,190 123.9,165.3 180,162.5" fill="#b80000"/>
-                      <polygon points="200,190 180,162.5 200,110" fill="#ff8080"/>
-                    </g>
-                    <circle cx="200" cy="190" r="150" fill="url(#prizeGloss)"/>
-                    <g clip-path="url(#prizeClip)">
-                      <g transform="rotate(26 200 190)">
-                        <rect class="prize-shine-rect prize-anim" x="110" y="-70" width="60" height="540" fill="url(#prizeSweep)"/>
+        <div class="site-container">
+          <div class="prize-stage">
+            <div class="prize-medal">
+              <div class="prize-core" id="prizeCore">
+                <div class="prize-glow prize-anim"></div>
+                <div class="prize-pulse prize-anim"></div>
+                <div class="prize-pulse p2 prize-anim"></div>
+                <svg class="prize-svg" id="prizeSvg" viewBox="-220 -12 440 552" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="prizeRed" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ff8a8a"/>
+                      <stop offset=".3" stop-color="#d40000"/>
+                      <stop offset=".55" stop-color="#5c0000"/>
+                      <stop offset=".78" stop-color="#ff2b2b"/>
+                      <stop offset="1" stop-color="#6e0000"/>
+                    </linearGradient>
+                    <linearGradient id="prizeMetal" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fff"/>
+                      <stop offset=".5" stop-color="#999"/>
+                      <stop offset="1" stop-color="#444"/>
+                    </linearGradient>
+                    <radialGradient id="prizeDisc" cx="50%" cy="35%" r="70%">
+                      <stop offset="0" stop-color="#262626"/>
+                      <stop offset="1" stop-color="#030303"/>
+                    </radialGradient>
+                    <linearGradient id="prizeGloss" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+                      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="prizeSweep" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                      <stop offset=".5" stop-color="#fff" stop-opacity=".75"/>
+                      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                    </linearGradient>
+                    <clipPath id="prizeClip"><circle cx="200" cy="190" r="150"/></clipPath>
+                  </defs>
+                  <!-- STRING: the whole rope is this group. The physics only reads the node list,
+                       so another string style can replace this group and drawString() alone. -->
+                  <g class="prize-string" id="prizeString">
+                  <path id="prizeLA" d="M-11 6 L0 196" fill="none" stroke="#2a0000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path id="prizeLB" d="M-11 6 L0 196" fill="none" stroke="#b01010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+                  <path id="prizeRA" d="M11 6 L0 196" fill="none" stroke="#2a0000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path id="prizeRB" d="M11 6 L0 196" fill="none" stroke="#b01010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+                  </g>
+                  <rect x="-16" y="0" width="32" height="12" rx="3" fill="url(#prizeMetal)" stroke="#ffb3b3" stroke-width="1"/>
+                  <g id="prizeMedal" transform="translate(0 196) rotate(0) translate(0 126)">
+                    <g transform="scale(0.75) translate(-200 -190)">
+                      <path d="M142,296 L180,296 L162,420 L122,406 Z" fill="url(#prizeRed)"/>
+                      <path d="M258,296 L220,296 L238,420 L278,406 Z" fill="url(#prizeRed)"/>
+                      <rect x="186" y="22" width="28" height="22" rx="4" fill="url(#prizeMetal)" stroke="#ffb3b3" stroke-width="1"/>
+                      <circle cx="200" cy="190" r="150" fill="url(#prizeRed)"/>
+                      <circle cx="200" cy="190" r="150" fill="none" stroke="#2e0000" stroke-width="4"/>
+                      <circle cx="200" cy="190" r="134" fill="none" stroke="#ffb3b3" stroke-width="2.5" opacity=".45"/>
+                      <circle cx="200" cy="190" r="120" fill="url(#prizeDisc)"/>
+                      <circle cx="200" cy="190" r="100" fill="none" stroke="#ff2a2a" stroke-width="3.5" stroke-dasharray="9 8"/>
+                      <g>
+                        <polygon points="200,190 200,110 220,162.5" fill="#ff3a3a"/>
+                        <polygon points="200,190 220,162.5 276.1,165.3" fill="#c40000"/>
+                        <polygon points="200,190 276.1,165.3 232.3,200.5" fill="#ff1f1f"/>
+                        <polygon points="200,190 232.3,200.5 247,254.7" fill="#7a0000"/>
+                        <polygon points="200,190 247,254.7 200,224" fill="#e60000"/>
+                        <polygon points="200,190 200,224 153,254.7" fill="#ff5c5c"/>
+                        <polygon points="200,190 153,254.7 167.7,200.5" fill="#940000"/>
+                        <polygon points="200,190 167.7,200.5 123.9,165.3" fill="#ff2a2a"/>
+                        <polygon points="200,190 123.9,165.3 180,162.5" fill="#b80000"/>
+                        <polygon points="200,190 180,162.5 200,110" fill="#ff8080"/>
+                      </g>
+                      <circle cx="200" cy="190" r="150" fill="url(#prizeGloss)"/>
+                      <g clip-path="url(#prizeClip)">
+                        <g transform="rotate(26 200 190)">
+                          <rect class="prize-shine-rect prize-anim" x="110" y="-70" width="60" height="540" fill="url(#prizeSweep)"/>
+                        </g>
                       </g>
                     </g>
                   </g>
-                </g>
-              </svg>
+                </svg>
+              </div>
+            </div>
+
+            <div class="prize-copy">
+              <span class="prize-stamp">WINNER</span>
+              <h3 class="prize-big">
+                <span class="prize-line l1"><span style="--d: 0.25s">BEST</span></span>
+                <span class="prize-line l2"><span style="--d: 0.4s">PORTFOLIO</span></span>
+                <span class="prize-line l3"><span style="--d: 0.55s">AWARD</span></span>
+              </h3>
+              <p class="prize-by">Best Portfolio Award &middot; by <b>Arise</b></p>
             </div>
           </div>
-
-          <div class="prize-copy">
-            <span class="prize-stamp">WINNER</span>
-            <h3 class="prize-big">
-              <span class="prize-line l1"><span style="--d: 0.25s">BEST</span></span>
-              <span class="prize-line l2"><span style="--d: 0.4s">PORTFOLIO</span></span>
-              <span class="prize-line l3"><span style="--d: 0.55s">AWARD</span></span>
-            </h3>
-            <p class="prize-by">Best Portfolio Award &middot; by <b>Arise</b></p>
-            <p class="prize-note">Won at the Portfolio Competition.</p>
-          </div>
         </div>
-      </div>
 
-      <div class="prize-ribbon" aria-hidden="true">
-        <div class="prize-ribbon-track prize-anim">
-          <div class="prize-ribbon-grp">
-            <span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span>
-          </div>
-          <div class="prize-ribbon-grp">
-            <span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span>
+        <div class="prize-ribbon" aria-hidden="true">
+          <div class="prize-ribbon-track prize-anim">
+            <div class="prize-ribbon-grp">
+              <span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span>
+            </div>
+            <div class="prize-ribbon-grp">
+              <span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span>
+            </div>
           </div>
         </div>
       </div>
@@ -4521,9 +4498,9 @@
        ========================================================== -->
     <section class="contact-section" id="contact">
       <div class="site-container">
-
+        
         <div class="font-mono text-red" style="font-size: 14px; letter-spacing: 0.08em; margin-bottom: 12px;">
-          // CH.08 — INITIATE CONTACT
+          // CH.07 — INITIATE CONTACT
         </div>
 
         <h2 class="contact-title reveal-item" aria-label="Contact">
@@ -8016,7 +7993,6 @@
       { sel: '.digital-section', name: 'OVERRIDE' },
       { id: 'works', name: 'BUILDS' },
       { sel: '.lab-section', name: 'PROOF' },
-      { sel: '.prize-section', name: 'AWARDS' },
       { id: 'contact', name: 'YOUR MOVE' }
     ].map((c, i) => {
       const el = c.id ? document.getElementById(c.id) : $(c.sel);
@@ -8782,22 +8758,26 @@
   </script>
 
   <script>
-    /* CH.07 AWARDS: starts the loops only while on screen, one confetti burst on first view.
+    /* AWARDS: confetti. Runs only while the block is on screen. One volley of bursts
+       from several points on first view; a smaller burst when the medal is released hard.
        Reduced motion: everything shows static, no canvas. */
     (function () {
-      const section = document.querySelector('.prize-section');
+      var section = document.querySelector('.prize-section');
       if (!section) return;
-      const canvas = section.querySelector('.prize-canvas');
-      const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce || !('IntersectionObserver' in window) || !ctx) {
+      var core = section.querySelector('#prizeCore');
+      var canvas = section.querySelector('.prize-canvas');
+      var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window) || !ctx || !core) {
         section.classList.add('is-in', 'is-live');
         return;
       }
-      const COLORS = ['#FF0000', '#FFFFFF', '#FF3B3B', '#9E0000'];
-      const LIFE = 2.6;
-      let particles = [];
-      let raf = 0, live = false, fired = false, w = 0, h = 0, dpr = 1, last = 0;
+      var COLORS = ['#FF0000', '#FF0000', '#FF2A2A', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#B00000'];
+      var GRAVITY = 900, DRAG = 2.0, MAX = 420;
+      var LIFE_MIN = 2.2, LIFE_MAX = 3.4;
+      var particles = [];
+      var raf = 0, live = false, fired = false, w = 0, h = 0, dpr = 1, last = 0;
+      var timers = [];
 
       function size() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -8808,31 +8788,66 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function burst() {
-        size();
-        const sr = section.getBoundingClientRect();
-        const fr = section.querySelector('#prizeCore').getBoundingClientRect();
-        const cx = fr.left - sr.left + fr.width / 2;
-        const cy = fr.top - sr.top + fr.height * 0.6;
-        const n = w < 768 ? 46 : 80;
-        for (let i = 0; i < n; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const s = 260 + Math.random() * 420;
+      // SVG coordinates of the medal artwork -> block coordinates
+      function fromSvg(sx, sy) {
+        var sr = section.getBoundingClientRect();
+        var cr = core.getBoundingClientRect();
+        return {
+          x: cr.left - sr.left + ((sx + 220) / 440) * cr.width,
+          y: cr.top - sr.top + ((sy + 12) / 552) * cr.height
+        };
+      }
+
+      function spawn(x, y, count, speed) {
+        count = Math.min(count, MAX - particles.length);
+        for (var i = 0; i < count; i++) {
+          var a = Math.random() * Math.PI * 2;
+          var s = speed * (0.45 + Math.random() * 0.75);
+          var spark = Math.random() < 0.3;
           particles.push({
-            x: cx, y: cy,
+            x: x, y: y,
             vx: Math.cos(a) * s,
-            vy: Math.sin(a) * s - 180,
-            g: 900 + Math.random() * 200,
+            vy: Math.sin(a) * s - speed * 0.35,
             rot: Math.random() * 6.28,
-            vr: (Math.random() - 0.5) * 12,
-            wd: 6 + Math.random() * 6,
-            ht: 8 + Math.random() * 8,
-            c: COLORS[i % COLORS.length],
-            life: 0
+            vr: (Math.random() - 0.5) * 14,
+            flip: Math.random() * 6.28,
+            vf: 6 + Math.random() * 8,
+            wd: spark ? 2.5 + Math.random() * 1.5 : 5 + Math.random() * 5,
+            ht: spark ? 7 + Math.random() * 6 : 8 + Math.random() * 7,
+            c: COLORS[(Math.random() * COLORS.length) | 0],
+            life: 0,
+            max: LIFE_MIN + Math.random() * (LIFE_MAX - LIFE_MIN)
           });
         }
         start();
       }
+
+      function volley() {
+        size();
+        var m = fromSvg(0, 300);
+        var k = w < 768 ? 0.6 : 1;
+        var bursts = [
+          { x: m.x, y: m.y, n: 90, speed: 620, at: 0 },
+          { x: w * 0.1, y: h * 0.12, n: 40, speed: 520, at: 160 },
+          { x: w * 0.9, y: h * 0.14, n: 40, speed: 520, at: 300 },
+          { x: w * 0.08, y: h * 0.86, n: 34, speed: 480, at: 460 },
+          { x: w * 0.92, y: h * 0.84, n: 34, speed: 480, at: 600 },
+          { x: m.x, y: m.y, n: 60, speed: 760, at: 900 }
+        ];
+        bursts.forEach(function (b) {
+          timers.push(setTimeout(function () {
+            spawn(b.x, b.y, Math.round(b.n * k), b.speed);
+          }, b.at));
+        });
+      }
+
+      // medal released hard: a small puff from the medal itself
+      section.addEventListener('prize-release', function (e) {
+        if (!fired) return;
+        var d = e.detail;
+        var p = fromSvg(d.x, d.y);
+        spawn(p.x, p.y, Math.round(24 + 40 * d.power), 380 + 260 * d.power);
+      });
 
       function start() {
         if (!raf && live && particles.length) {
@@ -8845,30 +8860,38 @@
         raf = 0;
         if (!live) return;
         if (!last) last = t;
-        const dt = Math.min((t - last) / 1000, 0.05);
+        var dt = Math.min((t - last) / 1000, 0.05);
         last = t;
         ctx.clearRect(0, 0, w, h);
-        particles = particles.filter(function (p) {
+        var keep = 0, i, p, k, a;
+        for (i = 0; i < particles.length; i++) {
+          p = particles[i];
           p.life += dt;
-          p.vy += p.g * dt;
-          p.vx *= 0.99;
+          if (p.life > p.max || p.y > h + 40) continue;
+          p.vy += GRAVITY * dt;
+          k = Math.exp(-DRAG * dt);
+          p.vx *= k;
+          p.vy *= k;
           p.x += p.vx * dt;
           p.y += p.vy * dt;
           p.rot += p.vr * dt;
-          if (p.life > LIFE || p.y > h + 20) return false;
+          p.flip += p.vf * dt;
+          a = p.life > p.max * 0.55 ? Math.max(0, 1 - (p.life - p.max * 0.55) / (p.max * 0.45)) : 1;
           ctx.save();
+          ctx.globalAlpha = a;
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
-          ctx.globalAlpha = Math.max(0, 1 - p.life / LIFE);
+          ctx.scale(1, Math.cos(p.flip));
           ctx.fillStyle = p.c;
           ctx.fillRect(-p.wd / 2, -p.ht / 2, p.wd, p.ht);
           ctx.restore();
-          return true;
-        });
+          particles[keep++] = p;
+        }
+        particles.length = keep;
         if (particles.length) raf = requestAnimationFrame(tick);
       }
 
-      const io = new IntersectionObserver(function (entries) {
+      var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting) {
             live = true;
@@ -8878,7 +8901,7 @@
               section.classList.add('is-in');
               if (!fired) {
                 fired = true;
-                setTimeout(burst, 480);
+                timers.push(setTimeout(volley, 480));
               }
             }
           } else {
@@ -8895,31 +8918,43 @@
     })();
   </script>
   <script>
-  /* CH.07 AWARDS: medal hanging on a verlet lanyard.
-     rAF runs only while the section is on screen and sleeps when still.
+  /* AWARDS: medal hanging on two verlet strands that meet in a small V at the bail.
+     rAF runs only while the block is on screen and sleeps when still.
      Reduced motion keeps the static hang (no loop, no drag). */
   (function () {
     var section = document.querySelector('.prize-section');
     var core = document.getElementById('prizeCore');
     var svg = document.getElementById('prizeSvg');
     var medal = document.getElementById('prizeMedal');
-    var ropeA = document.getElementById('prizeRopeA');
-    var ropeB = document.getElementById('prizeRopeB');
-    if (!section || !core || !svg || !medal || !ropeA || !ropeB) return;
+    var strandEls = [
+      [document.getElementById('prizeLA'), document.getElementById('prizeLB')],
+      [document.getElementById('prizeRA'), document.getElementById('prizeRB')]
+    ];
+    if (!section || !core || !svg || !medal || !strandEls[0][0] || !strandEls[1][0]) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    var PIV_Y = 6, N = 6, L = 190, SEG = L / N, MEDAL_OFF = 126;
-    var G = 2600, DAMP = 0.55, SUB = 1 / 120, ITER = 4;
-    var MEDAL_K = 60, MEDAL_C = 7, W_MEDAL = 0.6;
-    var WIND_K = 0.5, WIND_MAX = 900, KICK = 260, V_MAX = 1800;
+    var PIV_Y = 6, N = 6, L = 190, MEDAL_OFF = 126, SPREAD = 11;
+    var SEG = Math.sqrt(SPREAD * SPREAD + L * L) / N;
+    // calm, heavy hang: light entry nudge (~7 deg), strong damping, scroll only breezes it
+    var G = 2600, DAMP = 2.6, SUB = 1 / 120, ITER = 4;
+    var MEDAL_K = 14, MEDAL_C = 5.5, W_MEDAL = 0.35;
+    var WIND_K = 0.1, WIND_MAX = 160, KICK = 200, V_MAX = 1800;
     var REST_V = 2, REST_ANG = 0.002, REST_FRAMES = 90;
 
-    var nodes = [], i, y0;
-    for (i = 0; i <= N; i++) {
-      y0 = PIV_Y + i * SEG;
-      nodes.push({ x: 0, y: y0, px: 0, py: y0, w: i === 0 ? 0 : (i === N ? W_MEDAL : 1) });
+    // two strands: each runs from a point on the top bar to the shared bail node
+    var last = { x: 0, y: PIV_Y + L, px: 0, py: PIV_Y + L, w: W_MEDAL };
+    var pts = [last], chains = [[], []], c, k, t, node, sx;
+    for (c = 0; c < 2; c++) {
+      sx = c ? SPREAD : -SPREAD;
+      for (k = 0; k <= N; k++) {
+        if (k === N) { chains[c].push(last); continue; }
+        t = k / N;
+        node = { x: sx * (1 - t), y: PIV_Y + t * L, w: k === 0 ? 0 : 1 };
+        node.px = node.x; node.py = node.y;
+        chains[c].push(node);
+        if (node.w) pts.push(node);
+      }
     }
-    var last = nodes[N];
     var ang = 0, angV = 0, windX = 0, scrollV = 0, prevY = 0;
     var acc = 0, lastT = 0, quiet = 0, kickDir = 1;
     var held = false, touching = false, grabDX = 0, grabDY = 0, pendX = 0, pendY = 0;
@@ -8930,10 +8965,10 @@
 
     function stepPhysics(h) {
       var h2 = h * h, d = 1 - DAMP * h;
-      var ax = windX * h2, ay = G * h2, k, p, vx, vy, it, a, b, dx, dy, dist, ws, corr;
-      for (k = 1; k <= N; k++) {
-        p = nodes[k];
-        if (p.w === 0) continue;
+      var ax = windX * h2, ay = G * h2, i, p, vx, vy, it, a, b, dx, dy, dist, ws, corr, cc, k2;
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
+        if (!p.w) continue;
         vx = (p.x - p.px) * d;
         vy = (p.y - p.py) * d;
         p.px = p.x; p.py = p.y;
@@ -8941,19 +8976,21 @@
         p.y += vy + ay;
       }
       for (it = 0; it < ITER; it++) {
-        for (k = 0; k < N; k++) {
-          a = nodes[k]; b = nodes[k + 1];
-          dx = b.x - a.x; dy = b.y - a.y;
-          dist = Math.sqrt(dx * dx + dy * dy) || 1e-9;
-          ws = a.w + b.w;
-          if (ws === 0) continue;
-          corr = (dist - SEG) / dist / ws;
-          if (a.w) { a.x += dx * corr * a.w; a.y += dy * corr * a.w; }
-          if (b.w) { b.x -= dx * corr * b.w; b.y -= dy * corr * b.w; }
+        for (cc = 0; cc < 2; cc++) {
+          for (k2 = 0; k2 < N; k2++) {
+            a = chains[cc][k2]; b = chains[cc][k2 + 1];
+            dx = b.x - a.x; dy = b.y - a.y;
+            dist = Math.sqrt(dx * dx + dy * dy) || 1e-9;
+            ws = a.w + b.w;
+            if (ws === 0) continue;
+            corr = (dist - SEG) / dist / ws;
+            if (a.w) { a.x += dx * corr * a.w; a.y += dy * corr * a.w; }
+            if (b.w) { b.x -= dx * corr * b.w; b.y -= dy * corr * b.w; }
+          }
         }
       }
-      var prev = nodes[N - 1];
-      var target = Math.atan2(-(last.x - prev.x), last.y - prev.y);
+      // the medal turns to follow the mean direction of its two strands
+      var target = Math.atan2(-last.x, last.y - PIV_Y);
       angV += ((target - ang) * MEDAL_K - angV * MEDAL_C) * h;
       ang += angV * h;
     }
@@ -8961,26 +8998,34 @@
     function applyHeld(tx, ty) {
       var dx = tx, dy = ty - PIV_Y;
       if (dx > 170) dx = 170; else if (dx < -170) dx = -170;
-      var r = Math.sqrt(dx * dx + dy * dy), maxR = 0.97 * L;
+      var r = Math.sqrt(dx * dx + dy * dy), maxR = 0.94 * L;
       if (r > maxR) { dx *= maxR / r; dy *= maxR / r; }
       last.x = dx; last.y = PIV_Y + dy;
       last.px = last.x; last.py = last.y;
     }
 
-    function ropeD() {
-      var d = 'M' + f(nodes[0].x) + ' ' + f(nodes[0].y), k, mx, my;
+    function ropeD(ch) {
+      var d = 'M' + f(ch[0].x) + ' ' + f(ch[0].y), k, mx, my;
       for (k = 1; k < N; k++) {
-        mx = (nodes[k].x + nodes[k + 1].x) / 2;
-        my = (nodes[k].y + nodes[k + 1].y) / 2;
-        d += 'Q' + f(nodes[k].x) + ' ' + f(nodes[k].y) + ' ' + f(mx) + ' ' + f(my);
+        mx = (ch[k].x + ch[k + 1].x) / 2;
+        my = (ch[k].y + ch[k + 1].y) / 2;
+        d += 'Q' + f(ch[k].x) + ' ' + f(ch[k].y) + ' ' + f(mx) + ' ' + f(my);
       }
       return d + 'L' + f(last.x) + ' ' + f(last.y);
     }
 
+    // STRING: the only code that draws the strands. Replace this (and the string group in
+    // the markup) to change the string style; the physics only reads the node chains.
+    function drawString() {
+      for (var s = 0; s < 2; s++) {
+        var d = ropeD(chains[s]);
+        strandEls[s][0].setAttribute('d', d);
+        strandEls[s][1].setAttribute('d', d);
+      }
+    }
+
     function render() {
-      var d = ropeD();
-      ropeA.setAttribute('d', d);
-      ropeB.setAttribute('d', d);
+      drawString();
       medal.setAttribute('transform', 'translate(' + f(last.x) + ' ' + f(last.y) +
         ') rotate(' + (ang * 180 / Math.PI).toFixed(2) + ') translate(0 ' + MEDAL_OFF + ')');
     }
@@ -8996,11 +9041,14 @@
       var mx = last.x - Math.sin(ang) * MEDAL_OFF, my = last.y + Math.cos(ang) * MEDAL_OFF;
       var dx = p.x - mx, dy = p.y - my;
       if (dx * dx + dy * dy <= 130 * 130) return true;
-      var a = nodes[N - 1], sx = last.x - a.x, sy = last.y - a.y;
-      var t = ((p.x - a.x) * sx + (p.y - a.y) * sy) / ((sx * sx + sy * sy) || 1);
-      t = Math.max(0, Math.min(1, t));
-      var qx = a.x + sx * t - p.x, qy = a.y + sy * t - p.y;
-      return qx * qx + qy * qy <= 22 * 22;
+      for (var s = 0; s < 2; s++) {
+        var a = chains[s][N - 1], sx = last.x - a.x, sy = last.y - a.y;
+        var t = ((p.x - a.x) * sx + (p.y - a.y) * sy) / ((sx * sx + sy * sy) || 1);
+        t = Math.max(0, Math.min(1, t));
+        var qx = a.x + sx * t - p.x, qy = a.y + sy * t - p.y;
+        if (qx * qx + qy * qy <= 22 * 22) return true;
+      }
+      return false;
     }
 
     function pushSample(now) {
@@ -9037,6 +9085,14 @@
       }
       sp = Math.sqrt(v.x * v.x + v.y * v.y);
       if (sp > V_MAX) { v.x *= V_MAX / sp; v.y *= V_MAX / sp; }
+      if (sp > 700) {
+        // hard release: the confetti listens for this and puffs a little from the medal
+        section.dispatchEvent(new CustomEvent('prize-release', { detail: {
+          x: last.x - Math.sin(ang) * MEDAL_OFF,
+          y: last.y + Math.cos(ang) * MEDAL_OFF,
+          power: Math.min(1, sp / 1600)
+        } }));
+      }
       samples.length = 0;
       last.w = W_MEDAL;
       last.px = last.x - v.x * SUB;
@@ -9047,7 +9103,9 @@
 
     function kick() {
       kickDir = -kickDir;
-      for (var k = 1; k <= N; k++) nodes[k].px -= kickDir * KICK * SUB;
+      for (var i = 0; i < pts.length; i++) {
+        if (pts[i].w) pts[i].px -= kickDir * KICK * SUB;
+      }
       quiet = 0;
       wake();
     }
@@ -9067,7 +9125,7 @@
       var dt = lastT ? Math.min((t - lastT) / 1000, 1 / 20) : SUB;
       lastT = t;
 
-      // scroll speed becomes a sideways wind on the rope
+      // scroll speed becomes a sideways wind on the strands
       var sy = window.scrollY;
       var rawV = dt > 0 ? (sy - prevY) / dt : 0;
       prevY = sy;
@@ -9083,8 +9141,9 @@
       // sleep once everything is still
       if (!held) {
         var moving = false, k, p;
-        for (k = 1; k <= N; k++) {
-          p = nodes[k];
+        for (k = 0; k < pts.length; k++) {
+          p = pts[k];
+          if (!p.w) continue;
           if (Math.abs(p.x - p.px) + Math.abs(p.y - p.py) > REST_V * SUB) { moving = true; break; }
         }
         var still = !moving && Math.abs(angV) < 0.02 && Math.abs(ang) < REST_ANG &&
@@ -9176,4 +9235,3 @@
 <!-- GLITCHFIX_APPLIED -->
 </body>
 </html>
-
