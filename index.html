@@ -2679,10 +2679,6 @@
     footer.site-footer { position: relative; padding: 90px 0 36px; overflow: hidden; isolation: isolate; }
     .pf-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
     .pf-content { z-index: 2; }
-    .pf-eyebrow { display: flex; align-items: center; gap: 12px; font-family: var(--font-family); font-size: 12px; letter-spacing: .22em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 22px; }
-    .pf-eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: #3a0000; box-shadow: 0 0 0 0 rgba(255,0,0,0); transition: background .4s, box-shadow .4s; }
-    .site-footer.is-live .pf-eyebrow i { background: var(--primary); animation: pfLed 1.4s ease-in-out infinite; }
-    @keyframes pfLed { 0%,100% { box-shadow: 0 0 0 0 rgba(255,0,0,.7);} 50% { box-shadow: 0 0 0 9px rgba(255,0,0,0);} }
     .pf-title { font-family: var(--display, "Anton"), Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: .01em; font-size: clamp(52px, 9.6vw, 150px); color: #fff; margin: 0 0 30px; }
     .pf-title .ln { display: block; overflow: hidden; }
     .pf-title .ln > span { display: inline-block; transform: translateY(105%); transition: transform .9s cubic-bezier(.2,.9,.2,1); }
@@ -2718,7 +2714,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .pf-title .ln > span { transform: none; transition: none; }
-      .pf-switch.hint::after, .site-footer.is-live .pf-eyebrow i, .site-footer.is-live .pf-title .neon { animation: none; }
+      .pf-switch.hint::after, .site-footer.is-live .pf-title .neon { animation: none; }
     }
 
     /* ---------- MOBILE / REDUCED MOTION ---------- */
@@ -2869,25 +2865,9 @@
       border-bottom: 1px solid var(--border-red);
       overflow: hidden;
     }
-    .story-bridge .sb-line {
-      position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
-      background: rgba(255,0,0,0.18);
-      transform: translateX(-1px);
-    }
-    .story-bridge .sb-line b {
-      position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--bp, 0) * 100%);
-      background: var(--primary);
-      box-shadow: 0 0 14px rgba(255,0,0,0.8);
-    }
-    .story-bridge .sb-line b::after {
-      content: ''; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px;
-      background: var(--primary); border-radius: 50%; box-shadow: 0 0 18px 4px rgba(255,0,0,0.8);
-      opacity: calc(var(--bp, 0) * 4);
-    }
-    .story-bridge .sb-n, .story-bridge .sb-txt {
+    .story-bridge .sb-txt {
       position: absolute; top: 50%; font-family: var(--font-family); font-size: clamp(10px, 1.1vw, 13px); letter-spacing: 0.14em; white-space: nowrap;
     }
-    .story-bridge .sb-n { right: calc(50% + 22px); transform: translateY(-50%); color: var(--primary); opacity: calc(var(--bp, 0) * 2); }
     .story-bridge .sb-txt { left: calc(50% + 22px); transform: translateY(-50%); color: #fff; min-height: 1em; }
     .story-bridge .sb-txt::after { content: '▌'; color: var(--primary); margin-left: 3px; animation: sbBlink 0.9s steps(2) infinite; }
     @keyframes sbBlink { 50% { opacity: 0; } }
@@ -2936,9 +2916,7 @@
 
     @media (max-width: 760px) {
       .story-bridge { height: 180px; }
-      .story-bridge .sb-n { right: auto; left: 14px; top: 14px; transform: none; }
       .story-bridge .sb-txt { left: 18px; top: auto; bottom: 22px; transform: none; white-space: normal; max-width: 72vw; }
-      .story-bridge .sb-line { left: auto; right: 22px; }
       .award-col-cat .chip { font-size: 11px; padding: 3px 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -2946,7 +2924,6 @@
       .intern-card.reveal-item { clip-path: none; }
       .award-col-cat .chip { opacity: 1; transform: none; transition: none; }
       .digital-giant-text.revealed span, .card-scan { animation: none !important; }
-      .story-bridge .sb-line b { height: 100%; }
     }
 /* ===== CARDS v2 ===== */
     /* =====================================================================
@@ -3412,6 +3389,11 @@
   background: transparent !important; background-image: none !important;
   border-bottom: 0 !important; box-shadow: none !important;
   z-index: 0; pointer-events: none; overflow: visible;
+}
+
+/* ===== DIVIDERS_REMOVED: no partition lines between the sections or story bands (colour only, so no box moves) ===== */
+.hero-section, .skills-section, .internships-section, .digital-section, .works-section, .lab-section, .contact-section, .story-bridge {
+  border-bottom-color: transparent !important;
 }
 
 /* ===== FIT_FIX_APPLIED: section 01 is as tall as it needs to be; the stage rests fully pinned below the nav ===== */
@@ -3913,7 +3895,6 @@
         <!-- Hero Meta Top -->
         <div class="hero-meta-top font-mono reveal-item">
           <div>[STATUS: OPEN FOR INTERNSHIPS &amp; COLLABORATIONS]</div>
-          <div>POWER SYSTEMS • EMBEDDED IOT • SIMULATIONS</div>
           <div>SYSTEM: ACTIVE <span class="cursor-blink"></span></div>
         </div>
 
@@ -4630,8 +4611,6 @@
   <footer class="site-footer" id="pfFooter">
     <canvas class="pf-canvas" id="pfCanvas" aria-hidden="true"></canvas>
     <div class="site-container pf-content">
-
-      <div class="pf-eyebrow"><i></i><span id="pfStatus">grid offline // flip the switch</span></div>
 
       <h2 class="pf-title" aria-label="Let's power something together">
         <span class="ln"><span>Let's <span class="neon">power</span></span></span>
@@ -8143,7 +8122,7 @@
       const b = document.createElement('div');
       b.className = 'story-bridge' + (i === 1 ? ' sb-first' : '');
       b.setAttribute('aria-hidden', 'true');
-      b.innerHTML = '<span class="sb-n">' + String(i).padStart(2, '0') + ' → ' + String(i + 1).padStart(2, '0') + '</span><i class="sb-line"><b></b></i><span class="sb-txt"></span>';
+      b.innerHTML = '<span class="sb-txt"></span>';
       c.el.parentNode.insertBefore(b, c.el);
       bridges.push({ el: b, txt: $('.sb-txt', b), full: bridgeText[i - 1] || '', last: -1 });
     });
@@ -8153,7 +8132,6 @@
         const r = b.el.getBoundingClientRect();
         if (r.bottom < -50 || r.top > vh + 50) return;
         const p = clamp((vh * 0.88 - r.top) / (vh * 0.55));
-        b.el.style.setProperty('--bp', p.toFixed(3));
         const n = Math.round(b.full.length * clamp((p - 0.25) / 0.6));
         if (n !== b.last) { b.last = n; b.txt.textContent = b.full.slice(0, n); }
       });
@@ -8610,10 +8588,20 @@
       if (on) {
         pf.flash = 1;
         const ts = pf.towers;
-        for (let i = 0; i < ts.length - 1; i++) if (ts[i].x > -50 && ts[i].x < pf.W + 50) setTimeout(() => pfArc(ts[i].x, pf.gBot - ts[i].h, ts[i + 1].x, pf.gBot - ts[i + 1].h), i * 120);
+        for (let i = 0; i < ts.length - 1; i++) if (ts[i].x > -50 && ts[i].x < pf.W + 50) setTimeout(() => { if (pf.live) pfArc(ts[i].x, pf.gBot - ts[i].h, ts[i + 1].x, pf.gBot - ts[i + 1].h); }, i * 120);
       }
       if (reduce) { pf.E = pf.target; pfDraw(0); }
       pfKick();
+    }
+
+    // leaving the footer: back to the offline, unlit state (the same state as on first load)
+    function pfPowerDown() {
+      if (pf.live) pfSetLive(false, true);
+      pf.E = 0; pf.flash = 0; pf.arcs = []; pf.sparks = [];
+      if (pfV) pfV.innerHTML = '0<u>kV</u>';
+      if (pfI) pfI.innerHTML = '0<u>A</u>';
+      if (pfF) pfF.innerHTML = '0<u>Hz</u>';
+      pfDraw(0);
     }
 
     function pfDraw(dt) {
@@ -8747,7 +8735,7 @@
       pfDraw(dt);
       pfKick();
     }
-    window.addEventListener('portfolio-sent', () => { if (!pf.live) pfSetLive(true, false); });
+    window.addEventListener('portfolio-sent', () => { if (!pf.live && pf.vis) pfSetLive(true, false); });
     function pfKick() { if (!reduce && !pf.raf && pf.vis) pf.raf = requestAnimationFrame(pfStep); }
 
     if (footer) {
@@ -8763,7 +8751,9 @@
       });
       if ('IntersectionObserver' in window) {
         new IntersectionObserver((es) => es.forEach((en) => {
-          pf.vis = en.isIntersecting; if (en.isIntersecting) { footer.classList.add('pf-in'); if (!pf.touched && !pf.live) { pf.seen = 0; pf.rl = 0; } pfKick(); }
+          pf.vis = en.isIntersecting;
+          if (en.isIntersecting) { footer.classList.add('pf-in'); pf.touched = false; pf.seen = 0; pf.rl = 0; pfKick(); }
+          else pfPowerDown(); // off-screen: unlit, and the animation loop stops (pfStep does not reschedule while pf.vis is false)
         }), { threshold: 0.05 }).observe(footer);
       } else { pf.vis = true; footer.classList.add('pf-in'); pfKick(); }
       if (reduce) { footer.classList.add('pf-in'); pf.vis = true; }
