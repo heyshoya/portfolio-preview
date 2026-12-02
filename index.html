@@ -3498,16 +3498,18 @@
       position: relative;
       width: 100%;
       flex: 0 0 auto;
-      margin-top: clamp(56px, 8vw, 112px);
-      padding-top: clamp(28px, 4vw, 48px);
-      border-top: 1px solid var(--border-red);
+      margin-top: clamp(24px, 3vw, 40px);
+      padding-top: clamp(12px, 1.6vw, 24px);
       overflow-x: clip;
     }
+    /* the confetti canvas reaches UP px above the block so bursts can fly over
+       the certificates board; the JS in the awards script uses the same UP value */
     .prize-canvas {
       position: absolute;
-      inset: 0;
+      left: 0;
+      top: -480px;
       width: 100%;
-      height: 100%;
+      height: calc(100% + 480px);
       pointer-events: none;
       z-index: 4;
     }
@@ -3518,7 +3520,7 @@
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       align-items: center;
       gap: clamp(28px, 5vw, 84px);
-      margin-top: clamp(40px, 6vw, 80px);
+      margin-top: clamp(20px, 3vw, 40px);
       padding-bottom: clamp(48px, 7vw, 96px);
     }
 
@@ -3672,9 +3674,9 @@
     }
 
     @media (max-width: 768px) {
-      .prize-section { margin-top: 56px; padding-top: 28px; }
-      .prize-stage { grid-template-columns: 1fr; gap: 26px; margin-top: 30px; }
-      .prize-medal { width: 272px; justify-self: start; }
+      .prize-section { margin-top: 20px; padding-top: 8px; }
+      .prize-stage { grid-template-columns: 1fr; gap: 26px; margin-top: 20px; }
+      .prize-medal { width: 272px; justify-self: center; }
       .prize-big { font-size: 15.5vw; }
       .prize-ribbon-grp span { font-size: 22px; }
     }
@@ -8776,25 +8778,29 @@
       var GRAVITY = 900, DRAG = 2.0, MAX = 420;
       var LIFE_MIN = 2.2, LIFE_MAX = 3.4;
       var particles = [];
-      var raf = 0, live = false, fired = false, w = 0, h = 0, dpr = 1, last = 0;
+      var raf = 0, live = false, fired = false, w = 0, h = 0, sh = 0, dpr = 1, last = 0;
       var timers = [];
+      // the canvas starts UP px above the block (see .prize-canvas in the CSS), so bursts
+      // can rise over the certificates board; all canvas y values include this offset
+      var UP = 480;
 
       function size() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         w = section.clientWidth;
-        h = section.clientHeight;
+        sh = section.clientHeight;
+        h = sh + UP;
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      // SVG coordinates of the medal artwork -> block coordinates
+      // SVG coordinates of the medal artwork -> canvas coordinates
       function fromSvg(sx, sy) {
         var sr = section.getBoundingClientRect();
         var cr = core.getBoundingClientRect();
         return {
           x: cr.left - sr.left + ((sx + 220) / 440) * cr.width,
-          y: cr.top - sr.top + ((sy + 12) / 552) * cr.height
+          y: UP + cr.top - sr.top + ((sy + 12) / 552) * cr.height
         };
       }
 
@@ -8828,10 +8834,11 @@
         var k = w < 768 ? 0.6 : 1;
         var bursts = [
           { x: m.x, y: m.y, n: 90, speed: 620, at: 0 },
-          { x: w * 0.1, y: h * 0.12, n: 40, speed: 520, at: 160 },
-          { x: w * 0.9, y: h * 0.14, n: 40, speed: 520, at: 300 },
-          { x: w * 0.08, y: h * 0.86, n: 34, speed: 480, at: 460 },
-          { x: w * 0.92, y: h * 0.84, n: 34, speed: 480, at: 600 },
+          { x: w * 0.1, y: UP + sh * 0.12, n: 40, speed: 520, at: 160 },
+          { x: w * 0.9, y: UP + sh * 0.14, n: 40, speed: 520, at: 300 },
+          { x: w * 0.08, y: UP + sh * 0.86, n: 34, speed: 480, at: 460 },
+          { x: w * 0.92, y: UP + sh * 0.84, n: 34, speed: 480, at: 600 },
+          { x: w * 0.5, y: UP - 20, n: 26, speed: 460, at: 240 },
           { x: m.x, y: m.y, n: 60, speed: 760, at: 900 }
         ];
         bursts.forEach(function (b) {
