@@ -6383,6 +6383,8 @@
         title: "REMOTE FARM AUTOMATION & WATER MONITORING",
         company: "COMPLETED: 2026 • IOT EMBEDDED BUILD",
         style: "cinematic",
+        report: "./reports/cep-presentation.pdf",
+        reportNewTab: true,
         image: "./projects/remote-farm-automation.jpg",
         desc: "Automated remote water supply management using soil condition & water level sensors. Arduino/ESP32 microcontroller transmits data to users, allowing remote control of pumps and valves to prevent water wastage.",
         bullets: [
@@ -6697,7 +6699,7 @@
   let page = null, lastTrigger = null, closeTimer = 0, inerted = [];
 
   const bulletsHTML = (d) => '<ul class="pj-bullets">' + d.bullets.map((b) => '<li>' + esc(b) + '</li>').join('') + '</ul>';
-  const reportHTML = (d) => (d.report ? '<a class="pj-btn pj-pdf" href="' + esc(d.report) + '" download>Project report (PDF)</a>' : '');
+  const reportHTML = (d) => (d.report ? '<a class="pj-btn pj-pdf" href="' + esc(d.report) + '"' + (d.reportNewTab ? ' target="_blank" rel="noopener"' : ' download') + '>Project report (PDF)</a>' : '');
 
   function headerHTML(d, style) {
     const crumb = style === 'cinematic'
