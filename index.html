@@ -3496,8 +3496,9 @@
 }
 
     /* ==========================================================
-       CH.07 AWARDS: showpiece. Only transform/opacity animate (no blur,
-       no filter on big areas). Loops pause offscreen (.is-live).
+       CH.07 AWARDS: hanging medal on a verlet lanyard. Only
+       transform/opacity animate; the rope runs in rAF only while
+       the section is on screen. No SVG filters.
        ========================================================== */
     .prize-section {
       position: relative;
@@ -3542,11 +3543,18 @@
       transform: translate3d(0, 48px, 0) scale(0.84);
       transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .prize-core { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+    .prize-core {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 440 / 552;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
     .prize-glow {
       position: absolute;
       left: 50%;
-      top: 44%;
+      top: 60%;
       width: 118%;
       aspect-ratio: 1 / 1;
       transform: translate(-50%, -50%);
@@ -3558,7 +3566,7 @@
     .prize-pulse {
       position: absolute;
       left: 50%;
-      top: 44%;
+      top: 60%;
       width: 80%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
@@ -3569,12 +3577,14 @@
       animation: prizePulse 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
     }
     .prize-pulse.p2 { animation-delay: 1.4s; }
-    .prize-face {
+    .prize-svg {
       position: absolute;
       inset: 0;
-      animation: prizeFloat 6s ease-in-out infinite;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
-    .prize-svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .prize-shine-rect { animation: prizeShine 5s ease-in-out infinite; }
     .prize-section.is-in .prize-medal { opacity: 1; transform: none; }
     .prize-section:not(.is-live) .prize-anim { animation-play-state: paused; }
@@ -3671,10 +3681,6 @@
       0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.9; }
       100% { transform: translate(-50%, -50%) scale(1.32); opacity: 0; }
     }
-    @keyframes prizeFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -8px, 0); }
-    }
     @keyframes prizeShine {
       0%, 36% { transform: translateX(-230px) skewX(-20deg); }
       100% { transform: translateX(230px) skewX(-20deg); }
@@ -3688,7 +3694,7 @@
       .prize-section { padding-top: 40px; }
       .prize-title { font-size: 16vw; white-space: nowrap; }
       .prize-stage { grid-template-columns: 1fr; gap: 26px; margin-top: 30px; }
-      .prize-medal { width: 210px; justify-self: start; }
+      .prize-medal { width: 272px; justify-self: start; }
       .prize-big { font-size: 15.5vw; }
       .prize-ribbon-grp span { font-size: 22px; }
     }
@@ -3703,297 +3709,7 @@
       .prize-by { transform: none !important; }
       .prize-line > span { transform: none !important; }
       .prize-canvas { display: none; }
-    }
-    /* ==========================================================
-       CH.07 AWARDS - DESIGN 02 "SPOTLIGHT PLAQUE"
-       Own prefix (spot- / awd-pill) and own container (#awdSpotRoot).
-       To remove this design: delete this CSS block, the #awdSpotRoot
-       markup, the spot JS block and the "02 SPOTLIGHT" pill.
-       Only transform/opacity animate. Loops run only while .spot-live
-       (set by IntersectionObserver) and never for the hidden design.
-       ========================================================== */
-    .spot-root { position: relative; overflow-x: clip; padding-bottom: clamp(48px, 7vw, 96px); }
-    .spot-root[hidden] { display: none !important; }
-    .spot-chap {
-      font-family: var(--font-family);
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
-    .spot-title {
-      font-family: var(--second-family);
-      font-weight: 900;
-      font-size: clamp(48px, 9vw, 112px);
-      line-height: 0.9;
-      color: #FFFFFF;
-      text-transform: uppercase;
-      margin: 14px 0 0;
-    }
-    .spot-title .dot { color: var(--primary); }
-
-    .spot-stage {
-      position: relative;
-      isolation: isolate;
-      height: clamp(470px, 42vw, 560px);
-      margin-top: clamp(32px, 5vw, 60px);
-      border: 1px solid #242424;
-      background: radial-gradient(ellipse 70% 80% at 50% 40%, #151515 0%, #080808 58%, #020202 100%);
-      overflow: hidden;
-    }
-    .spot-stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        repeating-linear-gradient(0deg, rgba(255, 0, 0, 0.06) 0 1px, transparent 1px 56px),
-        repeating-linear-gradient(90deg, rgba(255, 0, 0, 0.06) 0 1px, transparent 1px 56px);
-      -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 30%, transparent 100%);
-              mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 30%, transparent 100%);
-    }
-    .spot-cone {
-      position: absolute;
-      left: 50%;
-      top: -10px;
-      width: min(640px, 120%);
-      height: calc(100% + 10px);
-      transform: translateX(-50%);
-      clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
-      background: linear-gradient(180deg, rgba(255, 0, 0, 0.55) 0%, rgba(255, 0, 0, 0.2) 60%, rgba(255, 0, 0, 0.05) 100%);
-      z-index: 1;
-    }
-    .spot-bulb {
-      position: absolute;
-      left: 50%;
-      top: -16px;
-      width: 150px;
-      height: 40px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(ellipse, #ff6a6a 0%, #ff0000 35%, transparent 70%);
-      z-index: 2;
-    }
-    .spot-pool {
-      position: absolute;
-      left: 50%;
-      bottom: -60px;
-      width: min(840px, 130%);
-      height: 200px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0.5) 0%, rgba(255, 0, 0, 0.16) 40%, transparent 70%);
-      z-index: 1;
-    }
-    .spot-num {
-      position: absolute;
-      left: 2%;
-      bottom: -6%;
-      font-family: var(--second-family);
-      font-weight: 900;
-      font-size: clamp(260px, 36vw, 520px);
-      line-height: 0.8;
-      letter-spacing: -0.04em;
-      color: transparent;
-      -webkit-text-stroke: 2px var(--primary);
-      text-shadow: 0 0 30px rgba(255, 0, 0, 0.25);
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .spot-center {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      z-index: 3;
-    }
-    .spot-float { width: 100%; display: flex; justify-content: center; }
-
-    /* the plaque: tilts with cursor (desktop) or drag (touch) via --nx / --ny (-1..1) */
-    .spot-plaque {
-      --nx: 0;
-      --ny: 0;
-      position: relative;
-      width: min(560px, 100%);
-      aspect-ratio: 1.75 / 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(20px, 3vw, 36px);
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: linear-gradient(135deg, #3c3c3c 0%, #0d0d0d 28%, #222 52%, #060606 74%, #2c2c2c 100%);
-      box-shadow: 0 0 0 1px #ff0000, 0 0 70px rgba(255, 0, 0, 0.45), 0 50px 80px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      overflow: hidden;
-      transform: perspective(900px) rotateX(calc(var(--ny) * -12deg)) rotateY(calc(var(--nx) * 16deg));
-      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .spot-glare {
-      position: absolute;
-      left: -20%;
-      top: -20%;
-      width: 140%;
-      height: 140%;
-      pointer-events: none;
-      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 45%);
-      transform: translate3d(calc(var(--nx) * 22%), calc(var(--ny) * 22%), 0);
-      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-      z-index: 1;
-    }
-    .spot-sweep {
-      position: absolute;
-      top: -20%;
-      bottom: -20%;
-      left: 0;
-      width: 40%;
-      pointer-events: none;
-      background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.2) 45%, rgba(255, 255, 255, 0.62) 50%, rgba(255, 255, 255, 0.2) 55%, transparent 100%);
-      transform: translate3d(-120%, 0, 0) skewX(-18deg);
-      z-index: 2;
-    }
-    .spot-top, .spot-foot { position: relative; z-index: 3; display: flex; align-items: center; gap: 14px; }
-    .spot-win {
-      font-family: var(--font-family);
-      font-size: 13px;
-      letter-spacing: 0.32em;
-      color: var(--primary);
-      text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
-      text-transform: uppercase;
-    }
-    .spot-win::before {
-      content: "";
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      margin-right: 12px;
-      border-radius: 50%;
-      background: var(--primary);
-      box-shadow: 0 0 10px var(--primary);
-      vertical-align: middle;
-    }
-    .spot-name {
-      position: relative;
-      z-index: 3;
-      font-family: var(--second-family);
-      font-weight: 900;
-      font-size: clamp(40px, 5.6vw, 74px);
-      line-height: 0.92;
-      color: #FFFFFF;
-      text-transform: uppercase;
-      margin: 0;
-    }
-    .spot-name span { display: block; }
-    .spot-rule {
-      flex: 1;
-      height: 3px;
-      background: linear-gradient(90deg, #ff0000, rgba(255, 0, 0, 0));
-      box-shadow: 0 0 10px #ff0000;
-    }
-    .spot-arise {
-      font-family: var(--font-family);
-      font-size: 15px;
-      letter-spacing: 0.4em;
-      color: var(--primary);
-      text-shadow: 0 0 12px rgba(255, 0, 0, 0.7);
-      text-transform: uppercase;
-    }
-    .spot-hint {
-      margin-top: 18px;
-      font-family: var(--font-family);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    /* live only while on screen and while this design is the one shown */
-    .spot-root.spot-live .spot-float { animation: spotFloat 6s ease-in-out infinite; }
-    .spot-root.spot-live .spot-sweep { animation: spotSweep 5.5s ease-in-out 0.6s infinite; }
-    .spot-root.spot-live .spot-cone { animation: spotFlicker 4s ease-in-out infinite; }
-
-    .spot-conf {
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      width: 9px;
-      height: 4px;
-      border-radius: 1px;
-      pointer-events: none;
-      z-index: 5;
-      animation: spotBurst 1.9s cubic-bezier(0.15, 0.7, 0.25, 1) var(--dl, 0s) both;
-    }
-
-    @keyframes spotFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -6px, 0); }
-    }
-    @keyframes spotSweep {
-      0% { transform: translate3d(-120%, 0, 0) skewX(-18deg); }
-      40%, 100% { transform: translate3d(320%, 0, 0) skewX(-18deg); }
-    }
-    @keyframes spotFlicker {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.82; }
-    }
-    @keyframes spotBurst {
-      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
-      70% { opacity: 1; }
-      100% { transform: translate3d(var(--dx), calc(var(--dy) + 120px), 0) rotate(var(--rot)); opacity: 0; }
-    }
-
-    @media (max-width: 600px) {
-      .spot-stage { height: 560px; }
-      .spot-plaque { width: min(300px, 88%); aspect-ratio: 0.8 / 1; padding: 22px 20px; }
-      .spot-name { font-size: 40px; }
-      .spot-arise { font-size: 13px; letter-spacing: 0.34em; }
-      .spot-num { font-size: 270px; left: -2%; bottom: 2%; }
-      .spot-cone { width: 420px; }
-      .spot-win { font-size: 12px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .spot-root *, .spot-root *::before, .spot-root *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-      .spot-conf { display: none; }
-      .spot-sweep { display: none; }
-    }
-
-    /* switch: two mono red pills, sits at the top of the Awards section */
-    .awd-switch-row { display: flex; justify-content: flex-start; margin: 0 0 clamp(28px, 4vw, 44px); }
-    .awd-switch { display: inline-flex; flex-wrap: wrap; gap: 10px; }
-    .awd-pill {
-      font-family: var(--font-family);
-      font-size: 12px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--primary);
-      background: transparent;
-      border: 1px solid rgba(255, 0, 0, 0.55);
-      border-radius: 999px;
-      padding: 9px 16px;
-      cursor: pointer;
-      transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .awd-pill:hover { background: rgba(255, 0, 0, 0.12); }
-    .awd-pill[aria-pressed="true"] {
-      background: var(--primary);
-      color: #000;
-      box-shadow: 0 0 18px rgba(255, 0, 0, 0.5);
-    }
-    .awd-pill:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
-    .awd-view { transition: opacity 0.28s ease, transform 0.28s ease; }
-    .awd-view.awd-out { opacity: 0; transform: translate3d(0, 10px, 0); }
-    .awd-view[hidden] { display: none !important; }
-    @media (prefers-reduced-motion: reduce) {
-      .awd-view, .awd-pill { transition: none !important; }
+      .prize-core { cursor: default !important; }
     }
   </style>
 </head>
@@ -4696,15 +4412,7 @@
        ========================================================== -->
     <section class="prize-section" id="awards">
       <canvas class="prize-canvas" aria-hidden="true"></canvas>
-      <div class="site-container awd-switch-row">
-        <div class="awd-switch" role="group" aria-label="Awards design">
-          <button type="button" class="awd-pill" data-view="trophy" aria-pressed="true">01 TROPHY</button>
-          <button type="button" class="awd-pill" data-view="spot" aria-pressed="false">02 SPOTLIGHT</button>
-        </div>
-      </div>
 
-      <!-- DESIGN 01 · TROPHY STAGE (own container #awdTrophyRoot, shown by default) -->
-      <div class="awd-view" id="awdTrophyRoot">
       <div class="site-container">
         <div class="prize-head">
           <div class="lab-tag-lead">// CH.07 — THE WIN: PORTFOLIO COMPETITION</div>
@@ -4713,30 +4421,73 @@
 
         <div class="prize-stage">
           <div class="prize-medal">
-            <div class="prize-core">
+            <div class="prize-core" id="prizeCore">
               <div class="prize-glow prize-anim"></div>
               <div class="prize-pulse prize-anim"></div>
               <div class="prize-pulse p2 prize-anim"></div>
-              <div class="prize-face prize-anim">
-                <svg class="prize-svg" viewBox="0 0 280 280" aria-hidden="true" focusable="false">
-                  <defs>
-                    <clipPath id="prizeClip"><circle cx="140" cy="122" r="102"/></clipPath>
-                    <linearGradient id="prizeRed" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#FF3B3B"/>
-                      <stop offset="1" stop-color="#9E0000"/>
-                    </linearGradient>
-                  </defs>
-                  <path d="M112 196 L86 274 L110 266 L124 214 Z" fill="#9E0000"/>
-                  <path d="M168 196 L194 274 L170 266 L156 214 Z" fill="#9E0000"/>
-                  <circle cx="140" cy="122" r="102" fill="url(#prizeRed)"/>
-                  <circle cx="140" cy="122" r="90" fill="#0A0A0A" stroke="#FF0000" stroke-width="3"/>
-                  <circle cx="140" cy="122" r="76" fill="none" stroke="#FF0000" stroke-width="2" stroke-dasharray="6 8"/>
-                  <polygon points="140,74 151.76,105.82 185.65,107.17 159.02,128.18 168.21,160.83 140,142 111.79,160.83 120.98,128.18 94.35,107.17 128.24,105.82" fill="#FF0000"/>
-                  <g clip-path="url(#prizeClip)">
-                    <rect class="prize-shine-rect prize-anim" x="40" y="-10" width="36" height="300" fill="#FFFFFF" fill-opacity="0.35"/>
+              <svg class="prize-svg" id="prizeSvg" viewBox="-220 -12 440 552" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="prizeRed" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ff8a8a"/>
+                    <stop offset=".3" stop-color="#d40000"/>
+                    <stop offset=".55" stop-color="#5c0000"/>
+                    <stop offset=".78" stop-color="#ff2b2b"/>
+                    <stop offset="1" stop-color="#6e0000"/>
+                  </linearGradient>
+                  <linearGradient id="prizeMetal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff"/>
+                    <stop offset=".5" stop-color="#999"/>
+                    <stop offset="1" stop-color="#444"/>
+                  </linearGradient>
+                  <radialGradient id="prizeDisc" cx="50%" cy="35%" r="70%">
+                    <stop offset="0" stop-color="#262626"/>
+                    <stop offset="1" stop-color="#030303"/>
+                  </radialGradient>
+                  <linearGradient id="prizeGloss" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+                    <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="prizeSweep" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                    <stop offset=".5" stop-color="#fff" stop-opacity=".75"/>
+                    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="prizeClip"><circle cx="200" cy="190" r="150"/></clipPath>
+                </defs>
+                <path id="prizeRopeA" d="M0 6 L0 196" fill="none" stroke="#2a0000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+                <path id="prizeRopeB" d="M0 6 L0 196" fill="none" stroke="#b01010" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+                <rect x="-16" y="0" width="32" height="12" rx="3" fill="url(#prizeMetal)" stroke="#ffb3b3" stroke-width="1"/>
+                <g id="prizeMedal" transform="translate(0 196) rotate(0) translate(0 126)">
+                  <g transform="scale(0.75) translate(-200 -190)">
+                    <path d="M142,296 L180,296 L162,420 L122,406 Z" fill="url(#prizeRed)"/>
+                    <path d="M258,296 L220,296 L238,420 L278,406 Z" fill="url(#prizeRed)"/>
+                    <rect x="186" y="22" width="28" height="22" rx="4" fill="url(#prizeMetal)" stroke="#ffb3b3" stroke-width="1"/>
+                    <circle cx="200" cy="190" r="150" fill="url(#prizeRed)"/>
+                    <circle cx="200" cy="190" r="150" fill="none" stroke="#2e0000" stroke-width="4"/>
+                    <circle cx="200" cy="190" r="134" fill="none" stroke="#ffb3b3" stroke-width="2.5" opacity=".45"/>
+                    <circle cx="200" cy="190" r="120" fill="url(#prizeDisc)"/>
+                    <circle cx="200" cy="190" r="100" fill="none" stroke="#ff2a2a" stroke-width="3.5" stroke-dasharray="9 8"/>
+                    <g>
+                      <polygon points="200,190 200,110 220,162.5" fill="#ff3a3a"/>
+                      <polygon points="200,190 220,162.5 276.1,165.3" fill="#c40000"/>
+                      <polygon points="200,190 276.1,165.3 232.3,200.5" fill="#ff1f1f"/>
+                      <polygon points="200,190 232.3,200.5 247,254.7" fill="#7a0000"/>
+                      <polygon points="200,190 247,254.7 200,224" fill="#e60000"/>
+                      <polygon points="200,190 200,224 153,254.7" fill="#ff5c5c"/>
+                      <polygon points="200,190 153,254.7 167.7,200.5" fill="#940000"/>
+                      <polygon points="200,190 167.7,200.5 123.9,165.3" fill="#ff2a2a"/>
+                      <polygon points="200,190 123.9,165.3 180,162.5" fill="#b80000"/>
+                      <polygon points="200,190 180,162.5 200,110" fill="#ff8080"/>
+                    </g>
+                    <circle cx="200" cy="190" r="150" fill="url(#prizeGloss)"/>
+                    <g clip-path="url(#prizeClip)">
+                      <g transform="rotate(26 200 190)">
+                        <rect class="prize-shine-rect prize-anim" x="110" y="-70" width="60" height="540" fill="url(#prizeSweep)"/>
+                      </g>
+                    </g>
                   </g>
-                </svg>
-              </div>
+                </g>
+              </svg>
             </div>
           </div>
 
@@ -4761,34 +4512,6 @@
           <div class="prize-ribbon-grp">
             <span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span>
           </div>
-        </div>
-      </div>
-      </div>
-
-      <!-- DESIGN 02 · SPOTLIGHT PLAQUE (own container #awdSpotRoot, starts hidden; switch sits at top of this section) -->
-      <div class="spot-root awd-view" id="awdSpotRoot" hidden>
-        <div class="site-container">
-          <div class="spot-chap">// CH.07 — THE WIN: PORTFOLIO COMPETITION</div>
-          <h2 class="spot-title">AWARDS<span class="dot">.</span></h2>
-
-          <div class="spot-stage">
-            <div class="spot-cone" aria-hidden="true"></div>
-            <div class="spot-bulb" aria-hidden="true"></div>
-            <div class="spot-pool" aria-hidden="true"></div>
-            <div class="spot-num" aria-hidden="true">#1</div>
-            <div class="spot-center">
-              <div class="spot-float">
-                <div class="spot-plaque" id="spotPlaque">
-                  <div class="spot-glare" aria-hidden="true"></div>
-                  <div class="spot-sweep" aria-hidden="true"></div>
-                  <div class="spot-top"><span class="spot-win">WINNER</span></div>
-                  <p class="spot-name"><span>BEST PORTFOLIO</span><span>AWARD</span></p>
-                  <div class="spot-foot"><span class="spot-rule" aria-hidden="true"></span><span class="spot-arise">ARISE</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="spot-hint">Hover or drag the plaque to tilt it</p>
         </div>
       </div>
     </section>
@@ -9088,9 +8811,9 @@
       function burst() {
         size();
         const sr = section.getBoundingClientRect();
-        const fr = section.querySelector('.prize-face').getBoundingClientRect();
+        const fr = section.querySelector('#prizeCore').getBoundingClientRect();
         const cx = fr.left - sr.left + fr.width / 2;
-        const cy = fr.top - sr.top + fr.height * 0.44;
+        const cy = fr.top - sr.top + fr.height * 0.6;
         const n = w < 768 ? 46 : 80;
         for (let i = 0; i < n; i++) {
           const a = Math.random() * Math.PI * 2;
@@ -9172,139 +8895,278 @@
     })();
   </script>
   <script>
-  // ==========================================================
-  // CH.07 AWARDS: design switch + DESIGN 02 "SPOTLIGHT PLAQUE" behaviour.
-  // Own names only (spot*, awd*). Remove with the spot CSS block and markup.
-  // ==========================================================
+  /* CH.07 AWARDS: medal hanging on a verlet lanyard.
+     rAF runs only while the section is on screen and sleeps when still.
+     Reduced motion keeps the static hang (no loop, no drag). */
   (function () {
-    const trophyView = document.getElementById('awdTrophyRoot');
-    const spotView = document.getElementById('awdSpotRoot');
-    const pills = document.querySelectorAll('.awd-pill');
-    if (!trophyView || !spotView) return;
+    var section = document.querySelector('.prize-section');
+    var core = document.getElementById('prizeCore');
+    var svg = document.getElementById('prizeSvg');
+    var medal = document.getElementById('prizeMedal');
+    var ropeA = document.getElementById('prizeRopeA');
+    var ropeB = document.getElementById('prizeRopeB');
+    if (!section || !core || !svg || !medal || !ropeA || !ropeB) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const reduceMotion = () => reduceQuery.matches;
+    var PIV_Y = 6, N = 6, L = 190, SEG = L / N, MEDAL_OFF = 126;
+    var G = 2600, DAMP = 0.55, SUB = 1 / 120, ITER = 4;
+    var MEDAL_K = 60, MEDAL_C = 7, W_MEDAL = 0.6;
+    var WIND_K = 0.5, WIND_MAX = 900, KICK = 260, V_MAX = 1800;
+    var REST_V = 2, REST_ANG = 0.002, REST_FRAMES = 90;
 
-    // ---------- switch between the two designs ----------
-    let shown = trophyView;
-    let swapTimer = 0;
-    function showView(next) {
-      if (next === shown) return;
-      const prev = shown;
-      shown = next;
-      clearTimeout(swapTimer);
-      pills.forEach((p) => {
-        p.setAttribute('aria-pressed', String(p.dataset.view === (next === spotView ? 'spot' : 'trophy')));
-      });
-      if (reduceMotion()) {
-        prev.hidden = true;
-        prev.classList.remove('awd-out');
-        next.hidden = false;
-        next.classList.remove('awd-out');
+    var nodes = [], i, y0;
+    for (i = 0; i <= N; i++) {
+      y0 = PIV_Y + i * SEG;
+      nodes.push({ x: 0, y: y0, px: 0, py: y0, w: i === 0 ? 0 : (i === N ? W_MEDAL : 1) });
+    }
+    var last = nodes[N];
+    var ang = 0, angV = 0, windX = 0, scrollV = 0, prevY = 0;
+    var acc = 0, lastT = 0, quiet = 0, kickDir = 1;
+    var held = false, touching = false, grabDX = 0, grabDY = 0, pendX = 0, pendY = 0;
+    var samples = [];
+    var visible = false, running = false;
+
+    function f(v) { return v.toFixed(2); }
+
+    function stepPhysics(h) {
+      var h2 = h * h, d = 1 - DAMP * h;
+      var ax = windX * h2, ay = G * h2, k, p, vx, vy, it, a, b, dx, dy, dist, ws, corr;
+      for (k = 1; k <= N; k++) {
+        p = nodes[k];
+        if (p.w === 0) continue;
+        vx = (p.x - p.px) * d;
+        vy = (p.y - p.py) * d;
+        p.px = p.x; p.py = p.y;
+        p.x += vx + ax;
+        p.y += vy + ay;
+      }
+      for (it = 0; it < ITER; it++) {
+        for (k = 0; k < N; k++) {
+          a = nodes[k]; b = nodes[k + 1];
+          dx = b.x - a.x; dy = b.y - a.y;
+          dist = Math.sqrt(dx * dx + dy * dy) || 1e-9;
+          ws = a.w + b.w;
+          if (ws === 0) continue;
+          corr = (dist - SEG) / dist / ws;
+          if (a.w) { a.x += dx * corr * a.w; a.y += dy * corr * a.w; }
+          if (b.w) { b.x -= dx * corr * b.w; b.y -= dy * corr * b.w; }
+        }
+      }
+      var prev = nodes[N - 1];
+      var target = Math.atan2(-(last.x - prev.x), last.y - prev.y);
+      angV += ((target - ang) * MEDAL_K - angV * MEDAL_C) * h;
+      ang += angV * h;
+    }
+
+    function applyHeld(tx, ty) {
+      var dx = tx, dy = ty - PIV_Y;
+      if (dx > 170) dx = 170; else if (dx < -170) dx = -170;
+      var r = Math.sqrt(dx * dx + dy * dy), maxR = 0.97 * L;
+      if (r > maxR) { dx *= maxR / r; dy *= maxR / r; }
+      last.x = dx; last.y = PIV_Y + dy;
+      last.px = last.x; last.py = last.y;
+    }
+
+    function ropeD() {
+      var d = 'M' + f(nodes[0].x) + ' ' + f(nodes[0].y), k, mx, my;
+      for (k = 1; k < N; k++) {
+        mx = (nodes[k].x + nodes[k + 1].x) / 2;
+        my = (nodes[k].y + nodes[k + 1].y) / 2;
+        d += 'Q' + f(nodes[k].x) + ' ' + f(nodes[k].y) + ' ' + f(mx) + ' ' + f(my);
+      }
+      return d + 'L' + f(last.x) + ' ' + f(last.y);
+    }
+
+    function render() {
+      var d = ropeD();
+      ropeA.setAttribute('d', d);
+      ropeB.setAttribute('d', d);
+      medal.setAttribute('transform', 'translate(' + f(last.x) + ' ' + f(last.y) +
+        ') rotate(' + (ang * 180 / Math.PI).toFixed(2) + ') translate(0 ' + MEDAL_OFF + ')');
+    }
+
+    function toSvg(cx, cy) {
+      var m = svg.getScreenCTM();
+      if (!m) return null;
+      var p = new DOMPoint(cx, cy).matrixTransform(m.inverse());
+      return { x: p.x, y: p.y };
+    }
+
+    function hitMedal(p) {
+      var mx = last.x - Math.sin(ang) * MEDAL_OFF, my = last.y + Math.cos(ang) * MEDAL_OFF;
+      var dx = p.x - mx, dy = p.y - my;
+      if (dx * dx + dy * dy <= 130 * 130) return true;
+      var a = nodes[N - 1], sx = last.x - a.x, sy = last.y - a.y;
+      var t = ((p.x - a.x) * sx + (p.y - a.y) * sy) / ((sx * sx + sy * sy) || 1);
+      t = Math.max(0, Math.min(1, t));
+      var qx = a.x + sx * t - p.x, qy = a.y + sy * t - p.y;
+      return qx * qx + qy * qy <= 22 * 22;
+    }
+
+    function pushSample(now) {
+      samples.push({ t: now, x: last.x, y: last.y });
+      while (samples.length > 2 && now - samples[0].t > 150) samples.shift();
+    }
+
+    function beginGrab(p) {
+      held = true;
+      grabDX = p.x - last.x; grabDY = p.y - last.y;
+      pendX = last.x; pendY = last.y;
+      last.w = 0;
+      samples.length = 0;
+      quiet = 0;
+      wake();
+    }
+
+    function moveGrab(p) {
+      pendX = p.x - grabDX; pendY = p.y - grabDY;
+    }
+
+    function release() {
+      if (!held) return;
+      held = false;
+      var v = { x: 0, y: 0 }, a, b, s, dt, sp;
+      if (samples.length > 1) {
+        b = samples[samples.length - 1];
+        a = samples[0];
+        for (s = 0; s < samples.length; s++) {
+          if (b.t - samples[s].t <= 100) { a = samples[s]; break; }
+        }
+        dt = (b.t - a.t) / 1000;
+        if (dt > 0.004) { v.x = (b.x - a.x) / dt; v.y = (b.y - a.y) / dt; }
+      }
+      sp = Math.sqrt(v.x * v.x + v.y * v.y);
+      if (sp > V_MAX) { v.x *= V_MAX / sp; v.y *= V_MAX / sp; }
+      samples.length = 0;
+      last.w = W_MEDAL;
+      last.px = last.x - v.x * SUB;
+      last.py = last.y - v.y * SUB;
+      quiet = 0;
+      wake();
+    }
+
+    function kick() {
+      kickDir = -kickDir;
+      for (var k = 1; k <= N; k++) nodes[k].px -= kickDir * KICK * SUB;
+      quiet = 0;
+      wake();
+    }
+
+    function wake() {
+      if (!visible || running) return;
+      running = true;
+      lastT = 0;
+      acc = 0;
+      prevY = window.scrollY;
+      scrollV = 0;
+      requestAnimationFrame(frame);
+    }
+
+    function frame(t) {
+      if (!visible) { running = false; return; }
+      var dt = lastT ? Math.min((t - lastT) / 1000, 1 / 20) : SUB;
+      lastT = t;
+
+      // scroll speed becomes a sideways wind on the rope
+      var sy = window.scrollY;
+      var rawV = dt > 0 ? (sy - prevY) / dt : 0;
+      prevY = sy;
+      scrollV += (rawV - scrollV) * 0.2;
+      windX = Math.max(-WIND_MAX, Math.min(WIND_MAX, scrollV * WIND_K));
+
+      if (held) applyHeld(pendX, pendY);
+      acc += dt;
+      while (acc >= SUB) { stepPhysics(SUB); acc -= SUB; }
+      if (held) pushSample(performance.now());
+      render();
+
+      // sleep once everything is still
+      if (!held) {
+        var moving = false, k, p;
+        for (k = 1; k <= N; k++) {
+          p = nodes[k];
+          if (Math.abs(p.x - p.px) + Math.abs(p.y - p.py) > REST_V * SUB) { moving = true; break; }
+        }
+        var still = !moving && Math.abs(angV) < 0.02 && Math.abs(ang) < REST_ANG &&
+          Math.abs(windX) < 1 && Math.abs(scrollV) < 1;
+        quiet = still ? quiet + 1 : 0;
+        if (quiet > REST_FRAMES) { running = false; return; }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function setVisible(on) {
+      visible = on;
+      if (!on) {
+        touching = false;
+        core.style.cursor = '';
+        if (held) release();
         return;
       }
-      prev.classList.add('awd-out');
-      swapTimer = setTimeout(() => {
-        prev.hidden = true;
-        prev.classList.remove('awd-out');
-        next.hidden = false;
-        next.classList.add('awd-out');
-        requestAnimationFrame(() => requestAnimationFrame(() => next.classList.remove('awd-out')));
-      }, 260);
-    }
-    pills.forEach((p) => {
-      p.addEventListener('click', () => showView(p.dataset.view === 'spot' ? spotView : trophyView));
-    });
-
-    // ---------- spotlight design ----------
-    const stage = spotView.querySelector('.spot-stage');
-    const plaque = spotView.querySelector('#spotPlaque');
-    let burstDone = false;
-
-    // run loops only while on screen (IntersectionObserver); hidden design is display:none so never runs
-    const liveIO = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          spotView.classList.add('spot-live');
-          if (!burstDone && !reduceMotion()) {
-            burstDone = true;
-            fireConfetti();
-          }
-        } else {
-          spotView.classList.remove('spot-live');
-        }
-      });
-    }, { threshold: 0.3 });
-    liveIO.observe(spotView);
-
-    // confetti: one burst, DOM removed after it lands
-    function fireConfetti() {
-      const COLS = ['#ff0000', '#ff0000', '#ffffff', '#ff4d4d', '#b30000', '#ffffff'];
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < 46; i++) {
-        const piece = document.createElement('i');
-        piece.className = 'spot-conf';
-        const a = Math.random() * Math.PI * 2;
-        const d = 140 + Math.random() * 240;
-        piece.style.setProperty('--dx', (Math.cos(a) * d).toFixed(0) + 'px');
-        piece.style.setProperty('--dy', (Math.sin(a) * d * 0.8 - 40).toFixed(0) + 'px');
-        piece.style.setProperty('--rot', (Math.random() * 720 - 360).toFixed(0) + 'deg');
-        piece.style.setProperty('--dl', (Math.random() * 0.15).toFixed(2) + 's');
-        piece.style.background = COLS[Math.floor(Math.random() * COLS.length)];
-        frag.appendChild(piece);
-      }
-      stage.appendChild(frag);
-      setTimeout(() => stage.querySelectorAll('.spot-conf').forEach((n) => n.remove()), 2400);
+      kick();
     }
 
-    // tilt: mouse hover over the stage, or touch drag on the plaque (no gyro)
-    let rafId = 0;
-    let pendX = 0;
-    let pendY = 0;
-    function setTilt(nx, ny) {
-      pendX = nx;
-      pendY = ny;
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        plaque.style.setProperty('--nx', pendX.toFixed(3));
-        plaque.style.setProperty('--ny', pendY.toFixed(3));
-      });
+    // mouse and pen: pointer events with capture
+    core.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button > 0 || !visible) return;
+      var p = toSvg(e.clientX, e.clientY);
+      if (!p || !hitMedal(p)) return;
+      e.preventDefault();
+      try { core.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      core.style.cursor = 'grabbing';
+      beginGrab(p);
+    });
+    core.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var p = toSvg(e.clientX, e.clientY);
+      if (!p) return;
+      if (held) { moveGrab(p); return; }
+      core.style.cursor = hitMedal(p) ? 'grab' : '';
+    });
+    function endPointer(e) {
+      if (e.pointerType === 'touch' || !held) return;
+      core.style.cursor = '';
+      release();
     }
-    function tiltFromEvent(e) {
-      const r = stage.getBoundingClientRect();
-      const nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
-      const ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
-      setTilt(nx, ny);
+    core.addEventListener('pointerup', endPointer);
+    core.addEventListener('pointercancel', endPointer);
+
+    // touch: only a touch that starts on the medal blocks page scroll
+    core.addEventListener('touchstart', function (e) {
+      if (!visible || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      var p = toSvg(t.clientX, t.clientY);
+      if (!p || !hitMedal(p)) return;
+      e.preventDefault();
+      touching = true;
+      beginGrab(p);
+    }, { passive: false });
+    core.addEventListener('touchmove', function (e) {
+      if (!touching || !e.touches.length) return;
+      e.preventDefault();
+      var p = toSvg(e.touches[0].clientX, e.touches[0].clientY);
+      if (p) moveGrab(p);
+    }, { passive: false });
+    function endTouch() {
+      if (!touching) return;
+      touching = false;
+      release();
     }
-    function resetTilt() { setTilt(0, 0); }
+    core.addEventListener('touchend', endTouch);
+    core.addEventListener('touchcancel', endTouch);
 
-    stage.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || reduceMotion()) return;
-      tiltFromEvent(e);
-    });
-    stage.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      resetTilt();
-    });
+    window.addEventListener('scroll', wake, { passive: true });
 
-    let touchDrag = false;
-    plaque.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'touch' || reduceMotion()) return;
-      touchDrag = true;
-      tiltFromEvent(e);
-    });
-    plaque.addEventListener('pointermove', (e) => {
-      if (!touchDrag) return;
-      tiltFromEvent(e);
-    });
-    const endTouch = () => {
-      if (!touchDrag) return;
-      touchDrag = false;
-      resetTilt();
-    };
-    plaque.addEventListener('pointerup', endTouch);
-    plaque.addEventListener('pointercancel', endTouch);
+    render();
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        var on = entries[entries.length - 1].isIntersecting;
+        if (on !== visible) setVisible(on);
+      }, { threshold: 0.15 });
+      io.observe(core);
+    } else {
+      setVisible(true);
+    }
   })();
   </script>
   <script type="module" src="/src/certificates.jsx"></script>
@@ -9314,3 +9176,4 @@
 <!-- GLITCHFIX_APPLIED -->
 </body>
 </html>
+
