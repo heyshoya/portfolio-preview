@@ -2762,16 +2762,6 @@
     .fl-row { margin-top: 6px; }
     .fl-ticker { margin-bottom: 18px; }
     .fl-section .intern-card.project-card { background-image: linear-gradient(rgba(255,0,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,0,0,0.05) 1px, transparent 1px); background-size: 28px 28px; background-color: rgba(8,8,8,0.92); }
-    .pc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .pc-chips span { font-family: var(--font-family); font-size: 11px; letter-spacing: 0.06em; color: #d8d8d8; border: 1px solid rgba(255,255,255,0.18); padding: 3px 9px; border-radius: 2px; transition: background .25s, color .25s, border-color .25s, transform .25s; }
-    .project-card:hover .pc-chips span { border-color: rgba(255,0,0,0.6); }
-    .pc-chips span:hover { background: var(--primary); color: #000; transform: translateY(-2px); }
-    .pc-status { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-family: var(--font-family); font-size: 11px; letter-spacing: 0.14em; color: var(--text-muted); text-transform: uppercase; }
-    .pc-status i { width: 8px; height: 8px; border-radius: 50%; background: #3a0000; transition: background .3s, box-shadow .3s; }
-    .project-card.pc-on .pc-status { color: #fff; }
-    .project-card.pc-on .pc-status i { background: var(--primary); box-shadow: 0 0 10px 2px rgba(255,0,0,.8); }
-    .fl-section .project-card .intern-card-img { filter: grayscale(0.85) contrast(1.1); }
-    .fl-section .project-card:hover .intern-card-img, .fl-section .project-card.pc-on .intern-card-img { filter: grayscale(0) contrast(1.1); }
     @media (max-width: 768px) { .fl-ground { height: 240px; } .fl-section .works-title { font-size: clamp(50px, 15vw, 120px); } }
     @media (prefers-reduced-motion: reduce) {
       .hero-section { height: auto; }
@@ -3072,6 +3062,76 @@
       .intern-card { --cut: 18px; padding: 22px 16px 16px; min-height: auto; --imgh: 180px; }
       .intern-card.project-card { --cut: 22px; --imgh: 190px; }
       .cx-idx { font-size: 70px; top: calc(22px + var(--imgh) - 44px); }
+    }
+
+    /* ---------- project cards: minimal front, 3D flip to details (replaces the laser wipe) ---------- */
+    .intern-card.project-card { display: block; padding: 0; min-height: 0; perspective: 1400px; clip-path: none; }
+    .intern-card.project-card.reveal-item,
+    .intern-card.project-card.reveal-item.revealed,
+    .intern-card.project-card.reveal-item.settled { clip-path: none; }
+    .intern-card.project-card::before, .intern-card.project-card::after { display: none; }
+    .intern-card.project-card .pc-flipper {
+      display: grid; transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intern-card.project-card.is-flipped .pc-flipper { transform: rotateY(180deg); }
+    .intern-card.project-card .pc-face {
+      grid-area: 1 / 1; position: relative; isolation: isolate;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; align-items: flex-start;
+      padding: 28px 28px 26px;
+    }
+    .intern-card.project-card .pc-back { transform: rotateY(180deg); }
+    .intern-card.project-card .pc-face::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(125deg, #ff2a2a 0%, rgba(255, 0, 0, 0.3) 34%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 0, 0, 0.3) 66%, #ff2a2a 100%);
+      background-size: 260% 260%; background-position: 0% 0%;
+      clip-path: var(--poly);
+      transition: background-position 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intern-card.project-card .pc-face::after {
+      content: ""; position: absolute; inset: 1px; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(120% 60% at 0% 0%, rgba(255, 0, 0, 0.16), transparent 60%),
+        linear-gradient(rgba(255, 0, 0, 0.05) 1px, transparent 1px) 0 0 / 26px 26px,
+        linear-gradient(90deg, rgba(255, 0, 0, 0.05) 1px, transparent 1px) 0 0 / 26px 26px,
+        #070707;
+      clip-path: var(--poly2);
+    }
+    .intern-card.project-card:hover .pc-face::before { background-position: 100% 100%; }
+    .intern-card.project-card .cx-idx { position: static; display: block; font-size: 72px; line-height: 1; margin: 0 0 16px; }
+    .intern-card.project-card .pc-front .intern-title { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.02; margin: 0; }
+    .intern-card.project-card .pc-year { margin: 12px 0 24px; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.1em; color: var(--text-muted); }
+    .intern-card.project-card .pc-btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; margin: 0;
+      border: 0; border-radius: 0; cursor: pointer;
+      font-family: var(--font-family); font-size: 13px; letter-spacing: 0.08em; color: #000;
+      background: var(--primary);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: background 0.2s, color 0.2s;
+    }
+    .intern-card.project-card .pc-btn:hover, .intern-card.project-card .pc-btn:focus-visible { background: #fff; color: #000; outline: none; }
+    .intern-card.project-card .pc-btn-ghost { background: #1a1a1a; color: #fff; }
+    .intern-card.project-card .pc-btn-ghost:hover, .intern-card.project-card .pc-btn-ghost:focus-visible { background: var(--primary); color: #000; }
+    .intern-card.project-card .pc-more { margin-top: auto; }
+    .intern-card.project-card .pc-back-title {
+      font-family: var(--display); font-weight: 400; text-transform: uppercase;
+      font-size: clamp(20px, 2vw, 28px); line-height: 1.05; color: #fff; margin: 0 0 12px;
+    }
+    .intern-card.project-card .pc-back .intern-desc { font-size: 15px; line-height: 1.55; margin: 0; }
+    .intern-card.project-card .pc-actions { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 768px) {
+      .intern-card.project-card .pc-face { padding: 22px 18px 20px; }
+      .intern-card.project-card .cx-idx { font-size: 56px; margin-bottom: 12px; }
+      .intern-card.project-card .pc-back .intern-desc { font-size: 14px; line-height: 1.5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intern-card.project-card .pc-flipper { transition: none; }
+      .intern-card.project-card.is-flipped .pc-flipper { transform: none; }
+      .intern-card.project-card .pc-face { backface-visibility: visible; -webkit-backface-visibility: visible; transform: none; transition: opacity 0.4s ease, visibility 0.4s; }
+      .intern-card.project-card .pc-back { opacity: 0; visibility: hidden; }
+      .intern-card.project-card.is-flipped .pc-back { opacity: 1; visibility: visible; }
+      .intern-card.project-card.is-flipped .pc-front { opacity: 0; visibility: hidden; }
     }
 
     /* ---------- overlay: liquid morph panel ---------- */
@@ -4238,72 +4298,48 @@
         <div class="works-grid">
           
           <!-- Project 1: The Future of Agriculture: Innovations -->
-          <div class="intern-card project-card reveal-item" data-project-index="0" role="button" tabindex="0" aria-label="The Future of Agriculture: Innovations details">
-            <span class="card-bracket card-bracket-tl"></span>
-            <span class="card-bracket card-bracket-tr"></span>
-            <span class="card-bracket card-bracket-bl"></span>
-            <span class="card-bracket card-bracket-br"></span>
-            <div class="intern-card-shine"></div>
-
-            <div class="intern-card-top">
-              <div class="intern-card-img-box">
-                <img 
-                  src="./projects/future-agriculture.jpg" 
-                  alt="The Future of Agriculture: Innovations"
-                  class="intern-card-img"
-                  loading="lazy"
-                />
-                <span class="intern-badge-overlay font-mono">PROJECT-01</span>
+          <div class="intern-card project-card reveal-item" data-project-index="0">
+            <div class="pc-flipper">
+              <div class="pc-face pc-front">
+                <span class="cx-idx" aria-hidden="true">01</span>
+                <h3 class="intern-title">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
+                <p class="pc-year">Completed 2025</p>
+                <button type="button" class="pc-btn pc-more" aria-expanded="false" aria-controls="pc-back-1">More info</button>
               </div>
-              <div class="font-mono text-red intern-tag">// SOLAR UV / RELAYS / RENEWABLE</div>
-              <h3 class="intern-title">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
-              <p class="intern-company">COMPLETED: 2025 • ACADEMIC PROTOTYPE</p>
-              <p class="intern-desc">
-                Sustainable agricultural system integrating organic manure preparation, relay-based animal deterrent systems, 
-                and solar-powered UV insect trapping to eliminate toxic chemical pesticides and promote eco-friendly farming.
-              </p>
-            </div>
-
-            <div class="intern-card-footer">
-              <span class="intern-view-label font-mono"><span class="intern-status-dot"></span> TAP TO EXPAND</span>
-              <button class="intern-expand-btn" aria-label="Expand project details" tabindex="-1">
-                <span class="intern-btn-icon">+</span>
-              </button>
+              <div class="pc-face pc-back" id="pc-back-1">
+                <h3 class="pc-back-title">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
+                <p class="intern-desc">
+                  Sustainable agricultural system integrating organic manure preparation, relay-based animal deterrent systems,
+                  and solar-powered UV insect trapping to eliminate toxic chemical pesticides and promote eco-friendly farming.
+                </p>
+                <div class="pc-actions">
+                  <button type="button" class="pc-btn pc-open">Open full details</button>
+                  <button type="button" class="pc-btn pc-btn-ghost pc-close">Close</button>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- Project 2: Remote Farm Automation -->
-          <div class="intern-card project-card reveal-item" data-project-index="1" role="button" tabindex="0" aria-label="Remote Farm Automation and Water Monitoring details">
-            <span class="card-bracket card-bracket-tl"></span>
-            <span class="card-bracket card-bracket-tr"></span>
-            <span class="card-bracket card-bracket-bl"></span>
-            <span class="card-bracket card-bracket-br"></span>
-            <div class="intern-card-shine"></div>
-
-            <div class="intern-card-top">
-              <div class="intern-card-img-box">
-                <img 
-                  src="./projects/remote-farm-automation.jpg" 
-                  alt="Remote Farm Automation and Water Monitoring"
-                  class="intern-card-img"
-                  loading="lazy"
-                />
-                <span class="intern-badge-overlay font-mono">PROJECT-02</span>
+          <div class="intern-card project-card reveal-item" data-project-index="1">
+            <div class="pc-flipper">
+              <div class="pc-face pc-front">
+                <span class="cx-idx" aria-hidden="true">02</span>
+                <h3 class="intern-title">REMOTE FARM AUTOMATION &amp; WATER MONITORING</h3>
+                <p class="pc-year">Completed 2026</p>
+                <button type="button" class="pc-btn pc-more" aria-expanded="false" aria-controls="pc-back-2">More info</button>
               </div>
-              <div class="font-mono text-red intern-tag">// ARDUINO / ESP32 / SENSORS</div>
-              <h3 class="intern-title">REMOTE FARM AUTOMATION &amp; WATER MONITORING</h3>
-              <p class="intern-company">COMPLETED: 2026 • IOT EMBEDDED BUILD</p>
-              <p class="intern-desc">
-                Automated remote water supply management using soil condition &amp; water level sensors. 
-                Arduino/ESP32 microcontroller transmits data to users, allowing remote control of pumps and valves to prevent water wastage.
-              </p>
-            </div>
-
-            <div class="intern-card-footer">
-              <span class="intern-view-label font-mono"><span class="intern-status-dot"></span> TAP TO EXPAND</span>
-              <button class="intern-expand-btn" aria-label="Expand project details" tabindex="-1">
-                <span class="intern-btn-icon">+</span>
-              </button>
+              <div class="pc-face pc-back" id="pc-back-2">
+                <h3 class="pc-back-title">REMOTE FARM AUTOMATION &amp; WATER MONITORING</h3>
+                <p class="intern-desc">
+                  Automated remote water supply management using soil condition &amp; water level sensors.
+                  Arduino/ESP32 microcontroller transmits data to users, allowing remote control of pumps and valves to prevent water wastage.
+                </p>
+                <div class="pc-actions">
+                  <button type="button" class="pc-btn pc-open">Open full details</button>
+                  <button type="button" class="pc-btn pc-btn-ghost pc-close">Close</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -4379,7 +4415,7 @@
       <div class="site-container" style="width: 100%;">
         
         <div class="lab-header reveal-item">
-          <div class="lab-tag-lead">// CH.06 — THE PROOF: EXPERIENCE AND CERTIFICATION</div>
+          <div class="lab-tag-lead">// CH.06 — THE EXPERIENCE, CERTIFICATION AND ACHIEVEMENTS</div>
           <h2 class="lab-huge-title cert-heading">
             CERTIFICATES<span class="text-red">.</span>
           </h2>
@@ -6351,51 +6387,26 @@
       }
     }
 
-    // 4. Parallax setup for Project Cards
-    function setupProjectCardParallax(card, index) {
-      const img = card.querySelector('.intern-card-img');
-      const shine = card.querySelector('.intern-card-shine');
-      let rafId = null;
+    // 4. Project cards: a tap, click or More info flips a card to its details; flipping one card closes the others
+    function setProjectFlipped(card, flip) {
+      const front = card.querySelector('.pc-front'), back = card.querySelector('.pc-back'), more = card.querySelector('.pc-more');
+      card.classList.toggle('is-flipped', flip);
+      if (more) more.setAttribute('aria-expanded', flip ? 'true' : 'false');
+      if (front) front.inert = flip;
+      if (back) back.inert = !flip;
+    }
+
+    projectCards.forEach((card) => {
+      setProjectFlipped(card, false);
+      card.addEventListener('click', () => {
+        const flipOn = !card.classList.contains('is-flipped');
+        projectCards.forEach((other) => { if (other !== card) setProjectFlipped(other, false); });
+        setProjectFlipped(card, flipOn);
+        const next = card.querySelector(flipOn ? '.pc-open' : '.pc-more');
+        if (next) next.focus({ preventScroll: true });
+      });
 
       if (hasFinePointer) {
-        card.addEventListener('mousemove', (e) => {
-          if (card.classList.contains('is-active-source')) return;
-
-          if (rafId) cancelAnimationFrame(rafId);
-          rafId = requestAnimationFrame(() => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            const rotateX = ((y - centerY) / centerY) * -7;
-            const rotateY = ((x - centerX) / centerX) * 7;
-            const imgX = ((x - centerX) / centerX) * -10;
-            const imgY = ((y - centerY) / centerY) * -10;
-
-            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(8px)`;
-
-            if (img) {
-              img.style.transform = `scale(1.08) translate3d(${imgX.toFixed(1)}px, ${imgY.toFixed(1)}px, 0)`;
-            }
-
-            if (shine) {
-              const xPct = ((x / rect.width) * 100).toFixed(1);
-              const yPct = ((y / rect.height) * 100).toFixed(1);
-              shine.style.opacity = '1';
-              shine.style.background = `radial-gradient(circle at ${xPct}% ${yPct}%, rgba(255, 0, 0, 0.22), transparent 60%)`;
-            }
-          });
-        }, { passive: true });
-
-        card.addEventListener('mouseleave', () => {
-          if (rafId) cancelAnimationFrame(rafId);
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0)';
-          if (img) img.style.transform = 'scale(1) translate3d(0, 0, 0)';
-          if (shine) shine.style.opacity = '0';
-        });
-
         card.addEventListener('mouseenter', () => {
           if (window.soundFX && window.soundFX.cardHover) {
             window.soundFX.cardHover();
@@ -6404,11 +6415,6 @@
           }
         });
       }
-
-    }
-
-    projectCards.forEach((card, idx) => {
-      setupProjectCardParallax(card, idx);
     });
 
     // 5. Interactive Parallax on Project Morph Card Visuals when Expanded
@@ -6743,6 +6749,11 @@
       if (!card.querySelector('.cx-idx')) {
         const n = document.createElement('span'); n.className = 'cx-idx'; n.setAttribute('aria-hidden', 'true'); n.textContent = pad2(i + 1); card.appendChild(n);
       }
+      if (g.key === 'project') {
+        const openBtn = card.querySelector('.pc-open');
+        if (openBtn) openBtn.addEventListener('click', (e) => { e.stopPropagation(); open(g, i, card); });
+        return;
+      }
       const lab = card.querySelector('.intern-view-label');
       if (lab) {
         const w = document.createTreeWalker(lab, NodeFilter.SHOW_TEXT, null); let nd;
@@ -6846,7 +6857,7 @@
   function makeGhost(card, r) {
     const g = card.cloneNode(true);
     g.removeAttribute('id'); g.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-    ['reveal-item', 'revealed', 'settled', 'is-active-source', 'is-expanded'].forEach((k) => g.classList.remove(k));
+    ['reveal-item', 'revealed', 'settled', 'is-active-source', 'is-expanded', 'is-flipped'].forEach((k) => g.classList.remove(k));
     g.classList.add('cx-ghost'); g.setAttribute('aria-hidden', 'true'); g.removeAttribute('tabindex'); g.removeAttribute('role');
     g.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px;';
     document.body.appendChild(g); return g;
@@ -7989,7 +8000,7 @@
       { id: 'internships', name: 'WORKSHOP' },
       { sel: '.digital-section', name: 'OVERRIDE' },
       { id: 'works', name: 'BUILDS' },
-      { sel: '.lab-section', name: 'PROOF' },
+      { sel: '.lab-section', name: 'ACHIEVEMENTS' },
       { id: 'contact', name: 'YOUR MOVE' }
     ].map((c, i) => {
       const el = c.id ? document.getElementById(c.id) : $(c.sel);
@@ -8082,7 +8093,7 @@
       'FUNDAMENTALS DONE. NOW, THE WORKSHOP FLOOR.',
       'WHEN THE TRAINING ENDS, THE BUILDING STARTS.',
       'FROM FUSION 360 TO THE FIELD — THE PROJECTS',
-      'BUILT IT. NOW HERE IS THE PROOF.',
+      'EVERY MILESTONE, ON RECORD.',
       'THE STORY IS TOLD. YOUR MOVE.'
     ];
     const bridges = [];
@@ -8107,7 +8118,7 @@
     }
 
     // cards: scan line, wipe entrance, settle so tilt is instant
-    $$('.intern-card').forEach((card, i) => {
+    $$('.intern-card:not(.project-card)').forEach((card, i) => {
       const scan = document.createElement('i'); scan.className = 'card-scan'; scan.setAttribute('aria-hidden', 'true');
       card.appendChild(scan);
       new MutationObserver((m, o) => {
@@ -8173,7 +8184,6 @@
       if (flBtn) { flBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); if (!auto) flBtn.classList.remove('hint'); }
       if (!auto) fl.touched = true;
       if (on) { fl.flash = 1; fl.cyc = 0; fl.zapped = 0; }
-      if (!on) { projCards.forEach((c) => c.classList.remove('pc-on')); }
       if (reduce) { fl.E = fl.target; flDraw(0); }
       flStatusText();
       flKick();
@@ -8440,9 +8450,7 @@
       if (flTank) flTank.innerHTML = Math.round(fl.tank * E) + '<u>%</u>';
       if (flSolar) flSolar.innerHTML = Math.round(fl.solar * E) + '<u>%</u>';
       if (flPump) flPump.textContent = E > 0.5 && fl.pump ? 'ON' : 'OFF';
-      if (projCards[0]) projCards[0].classList.toggle('pc-on', E > 0.5 && fl.day < 0.5);
-      if (projCards[1]) projCards[1].classList.toggle('pc-on', E > 0.5 && fl.pump);
-      if (Math.floor(fl.t * 2) !== fl.tk) { fl.tk = Math.floor(fl.t * 2); flStatusText(); const s0 = projCards[0] && projCards[0].querySelector('.pc-status span'), s1 = projCards[1] && projCards[1].querySelector('.pc-status span'); if (s0) s0.textContent = E > 0.5 ? (fl.day < 0.5 ? 'UV trap armed · ' + fl.zapped + ' zapped' : 'standing by for dusk') : 'offline'; if (s1) s1.textContent = E > 0.5 ? (fl.pump ? 'pump running · soil ' + Math.round(fl.soil) + '%' : 'watching soil · ' + Math.round(fl.soil) + '%') : 'offline'; }
+      if (Math.floor(fl.t * 2) !== fl.tk) { fl.tk = Math.floor(fl.t * 2); flStatusText(); }
 
       // auto-wake once seen for a moment
       fl.seen += dt;
@@ -8454,14 +8462,7 @@
 
     if (flSec) {
       fl.cv = $('#flCanvas'); fl.ctx = fl.cv && fl.cv.getContext('2d');
-      // card extras: subsystem flag, chips, live status
-      const chips = [['Solar PV', 'Relay modules', 'UV insect trap', 'PIR sensors'], ['ESP32', 'Arduino', 'Soil + water sensors', 'Pump & valves']];
       projCards.forEach((card, i) => {
-        const top = $('.intern-card-top', card);
-        if (top) {
-          const ch = document.createElement('div'); ch.className = 'pc-chips'; (chips[i] || []).forEach((x) => { const s = document.createElement('span'); s.textContent = x; ch.appendChild(s); }); top.appendChild(ch);
-          const st = document.createElement('div'); st.className = 'pc-status'; st.innerHTML = '<i></i><span>offline</span>'; top.appendChild(st);
-        }
         card.addEventListener('pointerenter', () => { fl.forced = i === 0 ? 0 : 1; });
         card.addEventListener('pointerleave', () => { fl.forced = null; });
       });
