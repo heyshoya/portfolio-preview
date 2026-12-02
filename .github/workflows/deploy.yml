@@ -42,7 +42,11 @@ jobs:
 
       - name: Replace the published site with the new build
         run: |
-          find pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          # Replace the pages and the top-level files, but keep the hashed files in assets/
+          # from earlier builds. A visitor (or the CDN) can still hold the previous index.html
+          # for a few minutes after a publish; that page asks for the old script and style
+          # files, and if they were deleted the certificates board renders empty.
+          find pages -mindepth 1 -maxdepth 1 ! -name .git ! -name assets -exec rm -rf {} +
           cp -a dist/. pages/
           cd pages
           git config user.name "github-actions[bot]"
