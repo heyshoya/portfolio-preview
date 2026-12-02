@@ -2688,33 +2688,15 @@
     .site-footer.is-live .pf-title .neon { display: inline-block; color: #ff2a2a; -webkit-text-stroke: 0; text-shadow: 0 0 18px rgba(255,0,0,.65), 0 0 60px rgba(255,0,0,.35); animation: pfFlicker 1.1s steps(1) 1, pfHum 3.4s ease-in-out 1.2s infinite; }
     @keyframes pfFlicker { 0%{opacity:.2} 8%{opacity:1} 12%{opacity:.15} 20%{opacity:.9} 24%{opacity:.1} 38%{opacity:1} 42%{opacity:.4} 55%{opacity:1} 100%{opacity:1} }
     @keyframes pfHum { 0%,100% { text-shadow: 0 0 18px rgba(255,0,0,.65), 0 0 60px rgba(255,0,0,.35);} 50% { text-shadow: 0 0 10px rgba(255,0,0,.5), 0 0 36px rgba(255,0,0,.22);} }
-    .pf-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 22px; margin-bottom: 46px; }
-    .pf-switch { position: relative; display: inline-flex; align-items: center; gap: 18px; padding: 14px 22px 14px 16px; background: rgba(0,0,0,.6); border: 1px solid var(--border-red-solid); color: #fff; font-family: var(--font-family); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: background .25s, box-shadow .25s; }
-    .pf-switch:hover { background: rgba(255,0,0,.12); box-shadow: 0 0 30px rgba(255,0,0,.25); }
-    .pf-switch .track { position: relative; width: 58px; height: 28px; border: 1px solid var(--primary); border-radius: 30px; background: #120000; flex: none; }
-    .pf-switch .knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #5a1a1a; transition: transform .35s cubic-bezier(.3,1.6,.5,1), background .25s, box-shadow .25s; }
-    .site-footer.is-live .pf-switch .knob { transform: translateX(30px); background: var(--primary); box-shadow: 0 0 14px 2px rgba(255,0,0,.9); }
-    .pf-switch .lbl-on { display: none; } .site-footer.is-live .pf-switch .lbl-on { display: inline; } .site-footer.is-live .pf-switch .lbl-off { display: none; }
-    .pf-switch.hint::after { content: ""; position: absolute; inset: -6px; border: 1px solid var(--primary); animation: pfHint 1.6s ease-out infinite; pointer-events: none; }
-    @keyframes pfHint { 0% { opacity: .8; transform: scale(1);} 100% { opacity: 0; transform: scale(1.12);} }
-    .pf-meters { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--border-red); background: rgba(0,0,0,.55); }
-    .pf-meter { padding: 12px 22px; min-width: 120px; border-right: 1px solid var(--border-red); font-family: var(--font-family); }
-    .pf-meter:last-child { border-right: 0; }
-    .pf-meter small { display: block; font-size: 10px; letter-spacing: .2em; color: var(--text-muted); margin-bottom: 6px; }
-    .pf-meter b { font-size: 22px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
-    .pf-meter b u { text-decoration: none; font-size: 12px; color: var(--primary); margin-left: 4px; }
     .pf-ground { height: clamp(210px, 24vw, 300px); }
     footer.site-footer .footer-top { background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.82) 40%); padding-top: 18px; }
     footer.site-footer .footer-bottom { position: relative; }
     @media (max-width: 768px) {
       footer.site-footer { padding-top: 80px; }
-      .pf-row { gap: 14px; margin-bottom: 30px; }
-      .pf-meter { padding: 10px 14px; min-width: 0; flex: 1; }
-      .pf-meter b { font-size: 17px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .pf-title .ln > span { transform: none; transition: none; }
-      .pf-switch.hint::after, .site-footer.is-live .pf-title .neon { animation: none; }
+      .site-footer.is-live .pf-title .neon { animation: none; }
     }
 
     /* ---------- MOBILE / REDUCED MOTION ---------- */
@@ -4616,19 +4598,6 @@
         <span class="ln"><span>Let's <span class="neon">power</span></span></span>
         <span class="ln"><span>something.</span></span>
       </h2>
-
-      <div class="pf-row">
-        <button class="pf-switch hint" id="pfSwitch" type="button" aria-pressed="false">
-          <span class="track"><span class="knob"></span></span>
-          <span class="lbl-off">Energise the grid</span><span class="lbl-on">Grid live</span>
-        </button>
-        <div class="pf-meters" aria-hidden="true">
-          <div class="pf-meter"><small>VOLTAGE</small><b id="pfV">0<u>kV</u></b></div>
-          <div class="pf-meter"><small>CURRENT</small><b id="pfI">0<u>A</u></b></div>
-          <div class="pf-meter"><small>FREQ</small><b id="pfF">0<u>Hz</u></b></div>
-          <div class="pf-meter"><small>IST</small><b id="pfT">--:--</b></div>
-        </div>
-      </div>
 
       <div class="pf-ground" id="pfGround"></div>
 
@@ -8519,10 +8488,8 @@
     const footer = $('footer.site-footer');
     const pf = { cv: null, ctx: null, W: 0, H: 0, dpr: 1, gTop: 0, gBot: 0, E: 0, target: 0, live: false, touched: false, vis: false, raf: 0, last: 0, t: 0,
       buildings: [], towers: [], wires: [], pulses: [], arcs: [], sparks: [], flash: 0, seen: 0, origin: 0.5 };
-    const pfV = $('#pfV'), pfI = $('#pfI'), pfF = $('#pfF'), pfT = $('#pfT'), pfS = $('#pfStatus'), pfBtn = $('#pfSwitch');
     let pfSeed = 7;
     const pfRnd = () => { pfSeed = (pfSeed * 16807) % 2147483647; return (pfSeed - 1) / 2147483646; };
-    const timeFmt = (() => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); } catch (e) { return null; } })();
 
     function pfBuild() {
       const W = pf.W, gh = pf.gBot - pf.gTop;
@@ -8582,9 +8549,7 @@
     function pfSetLive(on, auto) {
       pf.live = on; pf.target = on ? 1 : 0;
       footer.classList.toggle('is-live', on);
-      if (pfBtn) { pfBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); if (!auto) pfBtn.classList.remove('hint'); }
       if (!auto) pf.touched = true;
-      if (pfS) pfS.textContent = on ? 'grid live // power flowing' : 'grid offline // flip the switch';
       if (on) {
         pf.flash = 1;
         const ts = pf.towers;
@@ -8598,9 +8563,6 @@
     function pfPowerDown() {
       if (pf.live) pfSetLive(false, true);
       pf.E = 0; pf.flash = 0; pf.arcs = []; pf.sparks = [];
-      if (pfV) pfV.innerHTML = '0<u>kV</u>';
-      if (pfI) pfI.innerHTML = '0<u>A</u>';
-      if (pfF) pfF.innerHTML = '0<u>Hz</u>';
       pfDraw(0);
     }
 
@@ -8723,12 +8685,6 @@
       pf.sparks.forEach((s) => { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 420 * dt; s.life -= dt * 1.4; }); pf.sparks = pf.sparks.filter((s) => s.life > 0);
       // occasional crackle between towers when live
       if (pf.E > 0.9 && Math.random() < dt * 0.35 && pf.towers.length > 2) { const i = 1 + Math.floor(Math.random() * (pf.towers.length - 2)), a = pf.towers[i], b = pf.towers[i + 1]; if (a.x > 0 && b.x < pf.W) pfArc(a.x, pf.gBot - a.h, b.x, pf.gBot - b.h); }
-      // meters
-      const j = () => 1 + (Math.random() - 0.5) * 0.02;
-      if (pfV) pfV.innerHTML = Math.round(132 * pf.E * (pf.E > 0.98 ? j() : 1)) + '<u>kV</u>';
-      if (pfI) pfI.innerHTML = Math.round(640 * pf.E * (pf.E > 0.98 ? j() : 1)) + '<u>A</u>';
-      if (pfF) pfF.innerHTML = (50 * pf.E * (pf.E > 0.98 ? 1 + (Math.random() - 0.5) * 0.004 : 1)).toFixed(2) + '<u>Hz</u>';
-      if (pfT && timeFmt && Math.floor(now / 500) !== pf.tk) { pf.tk = Math.floor(now / 500); pfT.textContent = timeFmt.format(new Date()); }
       // auto-energise once the footer has been on screen for a moment
       pf.seen += Math.min(1, (now - (pf.rl || now)) / 1000); pf.rl = now;
       if (!pf.touched && !pf.live && pf.seen > 2.6) pfSetLive(true, true);
@@ -8740,7 +8696,6 @@
 
     if (footer) {
       pf.cv = $('#pfCanvas'); pf.ctx = pf.cv && pf.cv.getContext('2d');
-      if (pfBtn) pfBtn.addEventListener('click', () => pfSetLive(!pf.live, false));
       footer.addEventListener('pointerdown', (e) => {
         if (reduce || !pf.live) return;
         const r = footer.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -8752,7 +8707,7 @@
       if ('IntersectionObserver' in window) {
         new IntersectionObserver((es) => es.forEach((en) => {
           pf.vis = en.isIntersecting;
-          if (en.isIntersecting) { footer.classList.add('pf-in'); pf.touched = false; pf.seen = 0; pf.rl = 0; pfKick(); }
+          if (en.isIntersecting) { footer.classList.add('pf-in'); pf.touched = false; pf.seen = 0; pf.rl = 0; pfKick(); if (reduce) pfSetLive(true, true); } // reduced motion has no animation loop, so light up straight away
           else pfPowerDown(); // off-screen: unlit, and the animation loop stops (pfStep does not reschedule while pf.vis is false)
         }), { threshold: 0.05 }).observe(footer);
       } else { pf.vis = true; footer.classList.add('pf-in'); pfKick(); }
