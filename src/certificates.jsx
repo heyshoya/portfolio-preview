@@ -6,7 +6,7 @@ import "./certificates-desk.css";
 const CARDS = [
   {
     short: "Pursuit '25 Winner",
-    title: "Pursuit '25 // Winner",
+    title: "Pursuit '25 Winner",
     description: "Takeshi Castle — ISTE National Level Symposium (SSGMCE)",
     date: "March 2025",
     tag: "WINNER",
@@ -38,7 +38,7 @@ const CARDS = [
   },
   {
     short: "NxtWave Gen AI",
-    title: "NxtWave // Gen AI Model",
+    title: "NxtWave Gen AI Model",
     description: "AI for Students: Build Your Own Generative AI Model Workshop",
     date: "Feb 2025",
     tag: "GEN AI MODEL",
@@ -46,7 +46,7 @@ const CARDS = [
   },
   {
     short: "MS-CIT 93%",
-    title: "MS-CIT // 93% Distinction",
+    title: "MS-CIT 93% Distinction",
     description: "Maharashtra State Certificate in Information Technology (Score: 93/100)",
     date: "June 2022",
     tag: "MS-CIT 93%",
