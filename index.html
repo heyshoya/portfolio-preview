@@ -2694,6 +2694,14 @@
     @media (max-width: 768px) {
       footer.site-footer { padding-top: 40px; }
     }
+    /* Laptop and desktop: one footer row. The copyright sits in the middle of the row,
+       on the same line as PORTFOLIO and the links, and the separate copyright row and its
+       divider line are dropped. Below 1280px the two-row layout above stays as it is. */
+    @media (min-width: 1280px) {
+      footer.site-footer .pf-content { display: grid; }
+      footer.site-footer .footer-top { grid-row: 3; grid-column: 1; padding-bottom: 0; padding-right: 72px; margin-bottom: 0; border-bottom: 0; flex-wrap: nowrap; }
+      footer.site-footer .footer-bottom { grid-row: 3; grid-column: 1; justify-self: center; align-self: start; margin-top: 18px; height: 24px; display: flex; align-items: center; white-space: nowrap; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .pf-title .ln > span { transform: none; transition: none; }
       .site-footer.is-live .pf-title .neon { animation: none; }
