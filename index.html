@@ -3385,18 +3385,19 @@
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   const FLIP_FALLBACK_MS = 1000;      // in case the flip's transitionend never arrives
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const pix = (a) => ((((a * 255) | 0) << 24) | 255);   // packed RGBA: red, alpha a
+  const idle = (fn) => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
 
   // The canvas only works while the back of its card is showing: flipped, the turn finished, and the card on screen.
   const live = (st) => st.visible && st.flipped && st.turned;
 
-  // Build the grid for the current size: luminance per cell, dither threshold and reveal order.
+  // Build the grid once per size, off the flip path: luminance per cell, the dither order, and two ready pixel sets
+  // (the dim rest pattern and the lit photo), so the sweep only copies the cells that switch on.
   function layout(st) {
-    if (!live(st)) { st.stale = true; return; }          // rebuilt when the back is shown
     const cw = st.canvas.clientWidth, ch = st.canvas.clientHeight;
     if (!st.img || !cw || !ch) return;
-    st.stale = false;
     const w = Math.max(8, Math.round(cw / CELL)), h = Math.max(8, Math.round(ch / CELL));
-    if (w !== st.w || h !== st.h) {
+    if (w !== st.w || h !== st.h || !st.lum) {
       st.w = w; st.h = h;
       st.canvas.width = w; st.canvas.height = h;
       st.out = st.ctx.createImageData(w, h);
@@ -3408,31 +3409,37 @@
       octx.drawImage(st.img, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
       const d = octx.getImageData(0, 0, w, h).data;
       const n = w * h;
-      st.lum = new Float32Array(n); st.thr = new Float32Array(n); st.rev = new Float32Array(n);
+      st.lum = new Float32Array(n); st.rev = new Float32Array(n);
+      st.restPx = new Uint32Array(n); st.litPx = new Uint32Array(n);
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
           const i = y * w + x, k = i * 4;
           const L = (0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]) / 255;
-          st.lum[i] = Math.min(1, Math.max(0, (L - 0.5) * 1.15 + 0.5));
+          const lum = Math.min(1, Math.max(0, (L - 0.5) * 1.15 + 0.5));
           const b = (BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
-          st.thr[i] = b;
+          st.lum[i] = lum;
           st.rev[i] = 0.7 * b + 0.3 * (x / w);   // ordered dither order, with a left-to-right sweep
+          st.restPx[i] = pix(lum > b ? REST_A : 0);
+          st.litPx[i] = pix(lum * LIT_A);
         }
       }
+      st.order = Int32Array.from({ length: n }, (_, i) => i).sort((a, b) => st.rev[a] - st.rev[b]);
+      st.px.set(st.restPx);
+      st.k = 0; st.shown = -1; st.dirty = true;
     }
-    draw(st, st.p);
-    play(st);
+    refresh(st);
   }
 
-  // p = 0: dim red dither of the photo. p = 1: clear red-tinted photo. Cells switch over in threshold order.
+  // p = 0: dim red dither of the photo. p = 1: clear red-tinted photo. Cells switch on in dither order as p grows.
   function draw(st, p) {
-    if (!st.lum) return;
-    const { lum, thr, rev, px } = st, n = st.w * st.h;
-    for (let i = 0; i < n; i++) {
-      const a = p >= rev[i] ? lum[i] * LIT_A : (lum[i] > thr[i] ? REST_A : 0);
-      px[i] = ((((a * 255) | 0) << 24) | 255);
-    }
-    st.ctx.putImageData(st.out, 0, 0);
+    if (!st.px) return;
+    if (p < st.shown) { st.px.set(st.restPx); st.k = 0; st.dirty = true; }   // a new sweep starts from the rest pattern
+    st.shown = p;
+    const { order, rev, px, litPx } = st, n = st.w * st.h;
+    let k = st.k;
+    while (k < n && rev[order[k]] <= p) { const i = order[k++]; px[i] = litPx[i]; st.dirty = true; }
+    st.k = k;
+    if (st.dirty) { st.ctx.putImageData(st.out, 0, 0); st.dirty = false; }
   }
 
   function stop(st) {
@@ -3461,7 +3468,7 @@
   // Show the current frame while the back is live; resume a sweep that was cut short.
   function refresh(st) {
     if (!live(st)) { stop(st); return; }
-    if (st.stale || !st.lum) { layout(st); return; }
+    if (!st.lum) { layout(st); return; }
     draw(st, st.p);
     play(st);
   }
@@ -3490,14 +3497,19 @@
     if (!canvas || !back || !flipper) return;
     const st = {
       card, canvas, ctx: canvas.getContext('2d'), img: null, w: 0, h: 0,
-      lum: null, thr: null, rev: null, out: null, px: null,
-      t: 0, p: 0, raf: 0, last: 0, stale: true, timer: 0,
+      lum: null, rev: null, restPx: null, litPx: null, order: null, out: null, px: null,
+      k: 0, shown: -1, dirty: false,
+      t: 0, p: 0, raf: 0, last: 0, timer: 0,
       visible: !hasIO, flipped: false, turned: false
     };
     states.set(card, st);
     const img = new Image();
     img.decoding = 'async';
-    img.onload = () => { st.img = img; layout(st); };
+    img.onload = () => {
+      st.img = img;
+      const ready = () => idle(() => layout(st));
+      (typeof img.decode === 'function' ? img.decode() : Promise.resolve()).then(ready, ready);
+    };
     img.src = canvas.getAttribute('data-art');
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => layout(st)).observe(canvas);
 
