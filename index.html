@@ -3553,6 +3553,9 @@
     .cx-block { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--border-red); background: rgba(0, 0, 0, 0.45); }
     .cx-block h4 { margin: 0 0 8px; font-family: var(--font-family); font-weight: 400; font-size: 10px; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase; }
     .cx-block p { margin: 0; font-family: var(--font-serif); font-size: 14.5px; line-height: 1.5; color: #d6d6d6; }
+    .cx-pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .cx-pts li { position: relative; padding-left: 22px; font-family: var(--font-serif); font-size: 14.5px; line-height: 1.5; color: #d6d6d6; }
+    .cx-pts li::before { content: ">"; position: absolute; left: 0; top: 0; font-family: var(--font-family); color: var(--primary); }
 
     /* BLUEPRINT REVEAL: frame lines and corner ticks draw in once the panel has opened, then each detail line sweeps and fades in. Transform and opacity only. */
     .cx-bp { position: absolute; inset: clamp(8px, 1.2vw, 14px); z-index: 4; pointer-events: none; }
@@ -6153,8 +6156,17 @@
           "Followed fault inspection routines to find and diagnose transformer faults.",
           "Followed workshop safety rules while handling heavy transformer parts."
         ],
-        tools: "Megger insulation resistance tester, dielectric oil checks, core and winding inspection, fault inspection, workshop safety.",
-        outcome: "Hands-on exposure to real high-voltage transformer repair, testing and maintenance, with working knowledge of insulation testing and workshop safety.",
+        tools: [
+          "Megger insulation resistance tester",
+          "Dielectric oil checks",
+          "Core and winding inspection",
+          "Fault inspection",
+          "Workshop safety"
+        ],
+        outcome: [
+          "Hands-on exposure to real high-voltage transformer repair, testing and maintenance",
+          "Working knowledge of insulation testing and workshop safety"
+        ],
         specs: [
           { k: "ROLE", v: "Industrial Trainee" },
           { k: "LOCATION", v: "MIDC Khamgaon" },
@@ -6173,8 +6185,16 @@
           "Worked on analog and digital circuit boards, using continuity checks and tracing to find faults.",
           "Practiced component-level soldering and desoldering, with multimeter testing."
         ],
-        tools: "Multimeter, continuity testing, circuit tracing, soldering and desoldering, board-level troubleshooting.",
-        outcome: "Hands-on experience in circuit diagnosis, board-level troubleshooting and soldering on live electronics.",
+        tools: [
+          "Multimeter",
+          "Continuity testing",
+          "Circuit tracing",
+          "Soldering and desoldering",
+          "Board-level troubleshooting"
+        ],
+        outcome: [
+          "Hands-on experience in circuit diagnosis, board-level troubleshooting and soldering on live electronics"
+        ],
         specs: [
           { k: "ROLE", v: "Industrial Trainee" },
           { k: "DURATION", v: "2 Months" },
@@ -6194,8 +6214,16 @@
           "Monitored drive motors and helped with preventive servicing on the line.",
           "Learned how factory automation, mechanical coordination and safety interlocks work together."
         ],
-        tools: "Production machine operation, drive motor monitoring, preventive line servicing, safety interlocks, industrial coordination.",
-        outcome: "Experience working in a real industrial environment, with practical exposure to production machines and industrial coordination.",
+        tools: [
+          "Production machine operation",
+          "Drive motor monitoring",
+          "Preventive line servicing",
+          "Safety interlocks",
+          "Industrial coordination"
+        ],
+        outcome: [
+          "Experience working in a real industrial environment, with practical exposure to production machines and industrial coordination"
+        ],
         specs: [
           { k: "ROLE", v: "Industrial Trainee" },
           { k: "DURATION", v: "2 Months" },
@@ -7896,7 +7924,7 @@
       '<p class="cx-company cx-r" style="--k:2;--bi:2">' + esc(d.company) + '</p>';
     let bodyN = 4;
     const bullets = d.bullets.map((b) => '<li style="--bi:' + (bodyN++) + '">' + esc(b) + '</li>').join('');
-    const block = (label, text, k) => '<div class="cx-block cx-r" style="--k:' + k + '"><h4>' + label + '</h4><p>' + esc(text) + '</p></div>';
+    const block = (label, items, k) => '<div class="cx-block cx-r" style="--k:' + k + '"><h4>' + label + '</h4><ul class="cx-pts">' + items.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
     cx.querySelector('.cx-body').innerHTML =
       '<p class="cx-desc cx-r" style="--k:4;--bi:3">' + esc(d.desc) + '</p>' +
       '<ul class="cx-bullets cx-r" style="--k:5">' + bullets + '</ul>' +
