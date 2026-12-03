@@ -3550,35 +3550,9 @@
     .cx-stage::before { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
     .cx-stage::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
     #cxCv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-    .cx-cap { position: absolute; left: 14px; top: 12px; z-index: 2; font-family: var(--font-family); font-size: 11px; letter-spacing: 0.18em; color: var(--text-muted); text-transform: uppercase; pointer-events: none; }
-    .cx-cap b { color: var(--primary); font-weight: 400; }
-    .cx-hint { position: absolute; right: 14px; top: 12px; z-index: 2; font-family: var(--font-family); font-size: 10px; letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.4); pointer-events: none; text-transform: uppercase; }
-
-    .cx-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; margin: 16px 0; }
-    .cx-switch { position: relative; display: inline-flex; align-items: center; gap: 16px; padding: 12px 20px 12px 14px; background: rgba(0, 0, 0, 0.6); border: 1px solid var(--border-red-solid); color: #fff; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, box-shadow 0.2s; }
-    .cx-switch:hover { background: rgba(255, 0, 0, 0.12); box-shadow: 0 0 30px rgba(255, 0, 0, 0.25); }
-    .cx-switch .track { position: relative; width: 54px; height: 26px; border: 1px solid var(--primary); border-radius: 30px; background: #120000; flex: none; }
-    .cx-switch .knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #5a1a1a; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.25s, box-shadow 0.25s; }
-    .cx.live .cx-switch .knob { transform: translateX(28px); background: var(--primary); box-shadow: 0 0 14px 2px rgba(255, 0, 0, 0.9); }
-    .cx-switch .lbl-on { display: none; } .cx.live .cx-switch .lbl-on { display: inline; } .cx.live .cx-switch .lbl-off { display: none; }
-    .cx-switch.hint::after { content: ""; position: absolute; inset: -6px; border: 1px solid var(--primary); animation: cxHint 1.6s ease-out infinite; pointer-events: none; }
-    @keyframes cxHint { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12); } }
-    .cx-meters { display: flex; flex-wrap: wrap; border: 1px solid var(--border-red); background: rgba(0, 0, 0, 0.55); }
-    .cx-meter { padding: 10px 20px; min-width: 112px; border-right: 1px solid var(--border-red); font-family: var(--font-family); }
-    .cx-meter:last-child { border-right: 0; }
-    .cx-meter small { display: block; font-size: 10px; letter-spacing: 0.2em; color: var(--text-muted); margin-bottom: 5px; }
-    .cx-meter b { font-size: 21px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
-    .cx-meter b u { text-decoration: none; font-size: 12px; color: var(--primary); margin-left: 4px; }
-    .cx-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; counter-reset: st; }
-    .cx-steps li { counter-increment: st; position: relative; padding: 10px 10px 10px 12px; border: 1px solid rgba(255, 255, 255, 0.12); font-family: var(--font-family); font-size: 11px; line-height: 1.4; color: var(--text-muted); transition: border-color 0.3s, color 0.3s, background 0.3s; }
-    .cx-steps li::before { content: "0" counter(st); display: block; font-size: 10px; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.35); margin-bottom: 4px; }
-    .cx-steps li.on { border-color: var(--primary); color: #fff; background: rgba(255, 0, 0, 0.1); }
-    .cx-steps li.on::before { color: var(--primary); }
-    .cx-ticker { overflow: hidden; border-top: 1px solid var(--border-red); border-bottom: 1px solid var(--border-red); padding: 10px 0; background: rgba(0, 0, 0, 0.45); }
-    .cx-ticker div { display: flex; width: max-content; gap: 40px; animation: cxTick 34s linear infinite; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.12em; color: var(--text-muted); text-transform: uppercase; white-space: nowrap; }
-    .cx-ticker em { font-style: normal; color: var(--primary); }
-    @keyframes cxTick { to { transform: translateX(-50%); } }
-    .cx-status { margin: 12px 0 0; font-family: var(--font-family); font-size: 11px; letter-spacing: 0.18em; color: var(--text-muted); text-transform: uppercase; }
+    .cx-block { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--border-red); background: rgba(0, 0, 0, 0.45); }
+    .cx-block h4 { margin: 0 0 8px; font-family: var(--font-family); font-weight: 400; font-size: 10px; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase; }
+    .cx-block p { margin: 0; font-family: var(--font-serif); font-size: 14.5px; line-height: 1.5; color: #d6d6d6; }
 
     /* BLUEPRINT REVEAL: frame lines and corner ticks draw in once the panel has opened, then each detail line sweeps and fades in. Transform and opacity only. */
     .cx-bp { position: absolute; inset: clamp(8px, 1.2vw, 14px); z-index: 4; pointer-events: none; }
@@ -3625,17 +3599,13 @@
       .cx-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "model" "body"; grid-template-rows: auto; }
       .cx-model { position: static; margin-bottom: 26px; }
       .cx-stage { height: clamp(320px, 92vw, 430px); }
-      .cx-steps { grid-template-columns: 1fr 1fr; }
       .cx-specs { grid-template-columns: 1fr; }
       .cx-specs div { border-right: 0 !important; border-bottom: 1px solid var(--border-red) !important; }
       .cx-specs div:last-child { border-bottom: 0 !important; }
       .cx-btn .t { display: none; }
       .cx-btn { padding: 0 12px; }
       .cx-count { display: none; }
-      .cx-meter { padding: 9px 12px; min-width: 0; flex: 1; }
-      .cx-meter b { font-size: 17px; }
       .cx-eyebrow { font-size: 10px; letter-spacing: 0.14em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-      .cx-hint { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .digital-giant-text.revealed span { animation: none !important; }
@@ -3643,7 +3613,7 @@
       .cx-bp { display: none; }
       .cx.bp *, .cx.bp *::after, .cx.bpf * { animation: none !important; }
       .cx.bp *::after { display: none; }
-      .cx-ticker div, .cx-switch.hint::after, .cx.live .cx-eyebrow i, .intern-card:hover .cx-sig i { animation: none; }
+      .cx.live .cx-eyebrow i, .intern-card:hover .cx-sig i { animation: none; }
       .intern-card::before, .intern-card::after, .cx-idx { transition: none; }
     }
 
@@ -4477,9 +4447,9 @@
               </div>
               <div class="font-mono text-red intern-tag">INDUSTRIAL TRAINEE</div>
               <h3 class="intern-title">TRANSFORMER REPAIR &amp; MAINTENANCE</h3>
-              <p class="intern-company">JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)</p>
+              <p class="intern-company">JAGDAMBA ELECTRICALS</p>
               <p class="intern-desc">
-                Intensive industrial training in transformer repair and maintenance, gaining direct practical exposure to real high-voltage equipment.
+                Hands-on industrial training in high-voltage transformer repair, testing and maintenance.
               </p>
             </div>
 
@@ -4491,7 +4461,7 @@
             </div>
           </div>
 
-          <!-- Internship 2: Shubham Electronics (3 Months) -->
+          <!-- Internship 2: Shubham Electronics (2 Months) -->
           <div class="intern-card reveal-item" data-intern-index="1" role="button" tabindex="0" aria-label="Electrical Circuits &amp; Diagnostics details">
             <span class="card-bracket card-bracket-tl"></span>
             <span class="card-bracket card-bracket-tr"></span>
@@ -4509,11 +4479,11 @@
                 />
                 <span class="intern-badge-overlay font-mono">SPEC INT-02</span>
               </div>
-              <div class="font-mono text-red intern-tag">INTERNSHIP (3 MONTHS)</div>
+              <div class="font-mono text-red intern-tag">ELECTRONICS INTERN</div>
               <h3 class="intern-title">ELECTRICAL CIRCUITS &amp; DIAGNOSTICS</h3>
               <p class="intern-company">SHUBHAM ELECTRONICS, KHAMGAON</p>
               <p class="intern-desc">
-                Three months assisting experienced technicians with day-to-day electrical equipment repair and circuit testing.
+                Two months of hands-on work with experienced technicians on circuit diagnosis and board-level troubleshooting.
               </p>
             </div>
 
@@ -4543,11 +4513,11 @@
                 />
                 <span class="intern-badge-overlay font-mono">SPEC INT-03</span>
               </div>
-              <div class="font-mono text-red intern-tag">INTERNSHIP (2 MONTHS)</div>
+              <div class="font-mono text-red intern-tag">MACHINE OPERATIONS INTERN</div>
               <h3 class="intern-title">INDUSTRIAL MACHINERY OPERATIONS</h3>
-              <p class="intern-company">YASH INDUSTRIES (PEARS SOAP MANUFACTURING), MIDC</p>
+              <p class="intern-company">YASH INDUSTRIES (PEARS SOAP MANUFACTURING)</p>
               <p class="intern-desc">
-                Two months of hands-on experience working on various manufacturing machines and power drives in an active factory environment.
+                Two months working on production machines and industrial coordination in a real factory.
               </p>
             </div>
 
@@ -4605,7 +4575,7 @@
       <div class="intern-morph-body" id="internMorphBody">
         <div class="font-mono text-red intern-tag" id="internMorphTag">INDUSTRIAL TRAINEE</div>
         <h3 class="intern-title intern-morph-title" id="internMorphTitle">TRANSFORMER REPAIR &amp; MAINTENANCE</h3>
-        <p class="intern-company intern-morph-company" id="internMorphCompany">JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)</p>
+        <p class="intern-company intern-morph-company" id="internMorphCompany">JAGDAMBA ELECTRICALS</p>
         <p class="intern-desc intern-morph-desc" id="internMorphDesc"></p>
 
         <!-- Staggered Expanded Details -->
@@ -5052,8 +5022,8 @@
     </div>
     <div class="terminal-logs" id="terminalLogs">
       <div><strong>[EDUCATION]</strong> B.E. Electrical (3rd Year Pursuing) — Shri Sant Gajanan Maharaj College of Engineering, Shegaon (CGPA: 7.09)</div>
-      <div><strong>[TRAINING]</strong> Transformer Repair &amp; Maintenance Trainee (Jagdamba Electricals / Shivaji Industries)</div>
-      <div><strong>[INTERNSHIPS]</strong> Shubham Electronics (3 Mos - Electrical Circuits) • Yash Industries (2 Mos - MIDC Machine Operations)</div>
+      <div><strong>[TRAINING]</strong> Industrial Trainee, Transformer Repair &amp; Maintenance (Jagdamba Electricals, completed July 2026)</div>
+      <div><strong>[INTERNSHIPS]</strong> Shubham Electronics (2 Mos - Electrical Circuits) • Yash Industries (2 Mos - MIDC Machine Operations)</div>
       <div><strong>[CORE PROJECTS]</strong> Solar UV Agri System (Future of Agriculture) • Remote Farm Automation (ESP32/IoT)</div>
       <div><strong>[TOOLKIT]</strong> Arduino, ESP32, Python, MATLAB, Simulink, AutoCAD, Fusion 360, Web Dev, EV Basics</div>
       <div><strong>[EXPERIENCE &amp; CERTIFICATION]</strong> E-Cell Tech Head • NxtWave - Gen AI Chatbot • MS-CIT 93% • 5+ Hackathons Volunteered</div>
@@ -6174,57 +6144,63 @@
         badge: "SPEC INT-01",
         tag: "INDUSTRIAL TRAINEE",
         title: "TRANSFORMER REPAIR & MAINTENANCE",
-        company: "JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)",
+        company: "JAGDAMBA ELECTRICALS",
         image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-        desc: "Intensive industrial training in high-voltage transformer repair and maintenance, gaining direct practical exposure to real power distribution equipment, core construction, and electrical fault diagnostics.",
+        desc: "Hands-on industrial training in high-voltage transformer repair, testing and maintenance.",
         bullets: [
-          "Observed core laminations, primary & secondary copper winding, and high-voltage insulation construction at full scale.",
-          "Learned fault inspection routines, megger insulation resistance testing, and post-repair dielectric oil verification procedures.",
-          "Practiced workshop safety discipline, heavy component rigging, and scheduled preventive maintenance."
+          "Carried out hands-on repair work on real high-voltage transformers, including core and copper winding work.",
+          "Tested high-voltage insulation with megger insulation resistance tests and checked dielectric oil after repairs.",
+          "Followed fault inspection routines to find and diagnose transformer faults.",
+          "Followed workshop safety rules while handling heavy transformer parts."
         ],
+        tools: "Megger insulation resistance tester, dielectric oil checks, core and winding inspection, fault inspection, workshop safety.",
+        outcome: "Hands-on exposure to real high-voltage transformer repair, testing and maintenance, with working knowledge of insulation testing and workshop safety.",
         specs: [
           { k: "ROLE", v: "Industrial Trainee" },
-          { k: "ORGANIZATION", v: "Jagdamba Electricals" },
-          { k: "DOMAIN", v: "High-Voltage Power Equipment" },
-          { k: "STATUS", v: "Vocational Certified" }
+          { k: "LOCATION", v: "MIDC Khamgaon" },
+          { k: "COMPLETED", v: "July 2026" }
         ]
       },
       {
         badge: "SPEC INT-02",
-        tag: "INTERNSHIP (3 MONTHS)",
+        tag: "ELECTRONICS INTERN",
         title: "ELECTRICAL CIRCUITS & DIAGNOSTICS",
         company: "SHUBHAM ELECTRONICS, KHAMGAON",
         image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-        desc: "Three months assisting experienced electronic technicians with day-to-day electrical equipment repair, board-level component diagnosis, and live circuit troubleshooting.",
+        desc: "Two months of hands-on work with experienced technicians on circuit diagnosis and board-level troubleshooting.",
         bullets: [
-          "Assisted senior technicians on troubleshooting electrical and electronics faults across diverse commercial circuits.",
-          "Gained extensive hands-on experience with analog and digital circuit boards, continuity verification, and tracing.",
-          "Practiced component-level soldering, desoldering, and precision multi-meter diagnostic testing."
+          "Assisted senior technicians in troubleshooting electrical and electronics faults across circuits.",
+          "Worked on analog and digital circuit boards, using continuity checks and tracing to find faults.",
+          "Practiced component-level soldering and desoldering, with multimeter testing."
         ],
+        tools: "Multimeter, continuity testing, circuit tracing, soldering and desoldering, board-level troubleshooting.",
+        outcome: "Hands-on experience in circuit diagnosis, board-level troubleshooting and soldering on live electronics.",
         specs: [
           { k: "ROLE", v: "Electronics Intern" },
-          { k: "ORGANIZATION", v: "Shubham Electronics" },
-          { k: "DURATION", v: "3 Months (On-Site)" },
-          { k: "LOCATION", v: "Khamgaon, Maharashtra" }
+          { k: "DURATION", v: "2 Months" },
+          { k: "LOCATION", v: "Khamgaon, Maharashtra" },
+          { k: "COMPLETED", v: "July 2024" }
         ]
       },
       {
         badge: "SPEC INT-03",
-        tag: "INTERNSHIP (2 MONTHS)",
+        tag: "MACHINE OPERATIONS INTERN",
         title: "INDUSTRIAL MACHINERY OPERATIONS",
-        company: "YASH INDUSTRIES (PEARS SOAP MANUFACTURING), MIDC",
+        company: "YASH INDUSTRIES (PEARS SOAP MANUFACTURING)",
         image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
-        desc: "Two months of hands-on experience operating and monitoring high-throughput manufacturing machines, conveyor drives, and automated packaging lines in an active factory environment.",
+        desc: "Two months working on production machines and industrial coordination in a real factory.",
         bullets: [
-          "Operated various industrial machines according to strict operational requirements and production line throughput.",
-          "Learned hands-on machine maintenance, drive motor monitoring, and preventative line servicing in an active plant.",
-          "Gained deep understanding of factory automation, mechanical coordination, safety interlocking, and electrical load handling."
+          "Operated production machines within set operating requirements and line throughput.",
+          "Monitored drive motors and helped with preventive servicing on the line.",
+          "Learned how factory automation, mechanical coordination and safety interlocks work together."
         ],
+        tools: "Production machine operation, drive motor monitoring, preventive line servicing, safety interlocks, industrial coordination.",
+        outcome: "Experience working in a real industrial environment, with practical exposure to production machines and industrial coordination.",
         specs: [
           { k: "ROLE", v: "Machine Operations Intern" },
-          { k: "ORGANIZATION", v: "Yash Industries, MIDC" },
           { k: "DURATION", v: "2 Months" },
-          { k: "SECTOR", v: "FMCG / Automated Production" }
+          { k: "LOCATION", v: "MIDC Khamgaon" },
+          { k: "COMPLETED", v: "June 2025" }
         ]
       }
     ];
@@ -7886,7 +7862,6 @@
     cx.addEventListener('click', (e) => {
       const b = e.target.closest('[data-a]');
       if (b) { const a = b.getAttribute('data-a'); if (a === 'close') close(); else go(a === 'next' ? 1 : -1); return; }
-      if (e.target.closest('#cxSwitch')) setTarget(eng.target ? 0 : 1, false);
     });
     let sx = 0, sy = 0, sOK = false;
     cxScroll.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; sOK = !e.target.closest('.cx-stage'); }, { passive: true });
@@ -7919,19 +7894,17 @@
       '<div class="cx-tag cx-r" style="--k:0;--bi:0">' + esc(d.tag) + '</div>' +
       '<h2 class="cx-title cx-r" style="--k:1;--bi:1">' + esc(d.title) + '</h2>' +
       '<p class="cx-company cx-r" style="--k:2;--bi:2">' + esc(d.company) + '</p>';
+    let bodyN = 4;
+    const bullets = d.bullets.map((b) => '<li style="--bi:' + (bodyN++) + '">' + esc(b) + '</li>').join('');
+    const block = (label, text, k) => '<div class="cx-block cx-r" style="--k:' + k + '"><h4>' + label + '</h4><p>' + esc(text) + '</p></div>';
     cx.querySelector('.cx-body').innerHTML =
       '<p class="cx-desc cx-r" style="--k:4;--bi:3">' + esc(d.desc) + '</p>' +
-      '<ul class="cx-bullets cx-r" style="--k:5">' + d.bullets.map((b, j) => '<li style="--bi:' + (4 + j) + '">' + esc(b) + '</li>').join('') + '</ul>' +
-      '<dl class="cx-specs cx-r" style="--k:6">' + d.specs.map((q, j) => '<div style="--bi:' + (4 + d.bullets.length + j) + '"><dt>' + esc(q.k) + '</dt><dd>' + esc(q.v) + '</dd></div>').join('') + '</dl>';
-    const tk = s.ticker.map((t) => '<span>' + esc(t) + '</span>').join('');
+      '<ul class="cx-bullets cx-r" style="--k:5">' + bullets + '</ul>' +
+      block('TOOLS &amp; SKILLS', d.tools, 6) +
+      block('OUTCOME', d.outcome, 6) +
+      '<dl class="cx-specs cx-r" style="--k:7">' + d.specs.map((q, j) => '<div style="--bi:' + (bodyN + j) + '"><dt>' + esc(q.k) + '</dt><dd>' + esc(q.v) + '</dd></div>').join('') + '</dl>';
     cx.querySelector('.cx-model').innerHTML =
-      '<div class="cx-r bp-fade" style="--k:2"><div class="cx-stage"><canvas id="cxCv" role="img" aria-label="Interactive animated model: ' + esc(d.title) + '"></canvas>' +
-      '<div class="cx-cap">' + s.cap + '</div><div class="cx-hint">' + esc(s.hint) + '</div></div>' +
-      '<div class="cx-row"><button type="button" class="cx-switch" id="cxSwitch" aria-pressed="false"><span class="track"><span class="knob"></span></span><span class="lbl-off">Energise</span><span class="lbl-on">Live</span></button>' +
-      '<div class="cx-meters">' + [0, 1, 2].map(() => '<div class="cx-meter"><small></small><b>0<u></u></b></div>').join('') + '</div></div>' +
-      '<ul class="cx-steps">' + s.steps.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
-      '<div class="cx-ticker"><div>' + tk + tk + '</div></div>' +
-      '<p class="cx-status" aria-live="polite">' + esc(s.status[0]) + '</p></div>';
+      '<div class="cx-r bp-fade" style="--k:2"><div class="cx-stage"><canvas id="cxCv" role="img" aria-label="Animated model: ' + esc(d.title) + '"></canvas></div></div>';
     cx.classList.remove('live');
   }
 

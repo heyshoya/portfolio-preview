@@ -31,7 +31,7 @@ const CARDS = [
   {
     short: "Jagdamba Electricals",
     title: "Jagdamba Electricals",
-    description: "7-Day Industrial Training & Transformer Repair — Jagdamba Electricals & Engg.",
+    description: "Industrial Training & Transformer Repair — Jagdamba Electricals & Engg.",
     date: "July 2026",
     tag: "INTERNSHIP",
     image: "./certificates/cert-jagdamba-training.jpg",
