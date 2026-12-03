@@ -3136,17 +3136,11 @@
       .internships-section .internships-grid .intern-tag { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 0; font-size: 12px; }
     }
 
-    /* ---------- project cards: glass panel that opens the project page ---------- */
+    /* ---------- project cards: glass panel, 3D flip to details (design 4 glass card, dark pills) ---------- */
     .intern-card.project-card {
-      display: block; position: relative; padding: 0; min-height: 0; clip-path: none; height: 100%;
-      perspective: 1400px;
-      background: none !important; border: 0 !important; box-shadow: none !important;
+      display: block; position: relative; padding: 0; min-height: 0; perspective: 1400px; clip-path: none;
+      background: none !important; border: 0 !important; box-shadow: none !important; margin-top: 0 !important;
     }
-    .intern-card.project-card .pc-flipper {
-      display: grid; height: 100%; transform-style: preserve-3d;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .intern-card.project-card.is-flipped .pc-flipper { transform: rotateY(180deg); }
     .intern-card.project-card.reveal-item,
     .intern-card.project-card.reveal-item.revealed,
     .intern-card.project-card.reveal-item.settled { clip-path: none; }
@@ -3157,25 +3151,30 @@
       filter: blur(22px); opacity: 0.75; clip-path: none; transition: opacity 0.5s;
     }
     .intern-card.project-card:hover::before { opacity: 1; }
+    .intern-card.project-card .pc-flipper {
+      display: grid; height: 100%; transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intern-card.project-card.is-flipped .pc-flipper { transform: rotateY(180deg); }
     .intern-card.project-card .pc-face {
-      position: relative; isolation: isolate; overflow: hidden; height: 100%; grid-area: 1 / 1;
+      grid-area: 1 / 1; position: relative; isolation: isolate; overflow: hidden;
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
       display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; box-sizing: border-box;
-      min-height: 440px; padding: 28px 28px 26px; border-radius: 4px;
+      min-height: 420px; padding: 28px 28px 26px; border-radius: 4px;
       border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 255, 255, 0.34);
       background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 45%, rgba(0, 0, 0, 0.35));
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.6);
-      transition: border-color 0.3s;
     }
     .intern-card.project-card:hover .pc-face { border-color: rgba(255, 0, 0, 0.5); }
     .intern-card.project-card .pc-face > :not(.cx-idx) { position: relative; z-index: 1; }
+    .intern-card.project-card .pc-back { transform: rotateY(180deg); }
     .intern-card.project-card .cx-idx {
       position: absolute; right: 16px; top: 14px; left: auto; z-index: 0; display: block; margin: 0; pointer-events: none;
       font-family: var(--display); font-size: 260px; line-height: 0.8; color: rgba(255, 255, 255, 0.08);
       -webkit-text-stroke: 0; transform: none;
     }
     .intern-card.project-card:hover .cx-idx { color: rgba(255, 255, 255, 0.12); transform: none; }
-    .intern-card.project-card .intern-title {
+    .intern-card.project-card .pc-front .intern-title {
       margin: 0; max-width: 92%; color: #fff;
       font-family: var(--second-family); font-weight: 900; font-size: clamp(30px, 3vw, 36px); line-height: 1; text-transform: uppercase; letter-spacing: 0;
     }
@@ -3185,25 +3184,25 @@
     .intern-card.project-card .pc-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 40px; padding: 0 16px; margin: 0;
       border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; cursor: pointer;
-      background: rgba(255, 255, 255, 0.08); color: #fff;
+      background: rgba(0, 0, 0, 0.72); color: #fff;
       font-family: var(--font-family); font-size: 12px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
-    .intern-card.project-card .pc-open, .intern-card.project-card .pc-more { margin-top: 22px; background: var(--primary); border-color: var(--primary); color: #000; }
-    .intern-card.project-card .pc-open::after { content: "\2192"; font-size: 16px; line-height: 1; }
-    .intern-card.project-card .pc-open:hover, .intern-card.project-card .pc-open:focus-visible,
-    .intern-card.project-card .pc-more:hover, .intern-card.project-card .pc-more:focus-visible { background: #fff; border-color: #fff; color: #000; outline: none; }
-    .intern-card.project-card .pc-open:focus-visible, .intern-card.project-card .pc-more:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
-    .intern-card.project-card .pc-back { transform: rotateY(180deg); }
-    .intern-card.project-card .pc-back-title {
-      margin: 0 0 14px; max-width: 92%; color: #fff;
-      font-family: var(--second-family); font-weight: 900; font-size: clamp(26px, 2.6vw, 32px); line-height: 1; text-transform: uppercase;
+    .intern-card.project-card .pc-more { margin-top: 22px; }
+    .intern-card.project-card .pc-more::after,
+    .intern-card.project-card .pc-open::after { content: "\2192"; color: var(--primary); font-size: 16px; line-height: 1; transition: color 0.2s; }
+    .intern-card.project-card .pc-btn:hover, .intern-card.project-card .pc-btn:focus-visible {
+      background: rgba(255, 0, 0, 0.14); border-color: rgba(255, 0, 0, 0.7); color: #fff; outline: none;
     }
-    .intern-card.project-card .pc-back .intern-desc { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
-    .intern-card.project-card .pc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .intern-card.project-card .pc-actions .pc-open { margin-top: 0; }
+    .intern-card.project-card .pc-btn:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
+    .intern-card.project-card .pc-back-title {
+      font-family: var(--second-family); font-weight: 900; text-transform: uppercase;
+      font-size: clamp(26px, 2.6vw, 32px); line-height: 1; color: #fff; margin: 0 0 14px; max-width: 92%;
+    }
+    .intern-card.project-card .pc-back .intern-desc { font-size: 15px; line-height: 1.55; margin: 0; color: rgba(255, 255, 255, 0.78); }
+    .intern-card.project-card .pc-actions { padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
     .intern-card.project-card .pc-btn-ghost { background: transparent; }
-    .intern-card.project-card .pc-btn-ghost:hover, .intern-card.project-card .pc-btn-ghost:focus-visible { background: rgba(255, 255, 255, 0.12); border-color: #fff; outline: none; }
+    .intern-card.project-card .pc-btn-ghost::after { display: none; }
     @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
       .intern-card.project-card:hover {
         transform: perspective(1200px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
@@ -3213,10 +3212,16 @@
       .intern-card.project-card::before { inset: -14px; filter: blur(16px); }
       .intern-card.project-card .pc-face { min-height: 360px; padding: 22px 20px 20px; }
       .intern-card.project-card .cx-idx { font-size: 180px; right: 10px; top: 10px; }
-      .intern-card.project-card .intern-title { font-size: 30px; }
+      .intern-card.project-card .pc-front .intern-title { font-size: 30px; }
+      .intern-card.project-card .pc-back .intern-desc { font-size: 14px; line-height: 1.5; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .intern-card.project-card .pc-btn, .intern-card.project-card .pc-face, .intern-card.project-card .pc-flipper, .intern-card.project-card::before { transition: none; }
+      .intern-card.project-card .pc-flipper, .intern-card.project-card .pc-btn, .intern-card.project-card::before { transition: none; }
+      .intern-card.project-card .pc-face { backface-visibility: visible; -webkit-backface-visibility: visible; transform: none; transition: opacity 0.4s ease, visibility 0.4s; }
+      .intern-card.project-card.is-flipped .pc-flipper { transform: none; }
+      .intern-card.project-card .pc-back { opacity: 0; visibility: hidden; }
+      .intern-card.project-card.is-flipped .pc-back { opacity: 1; visibility: visible; }
+      .intern-card.project-card.is-flipped .pc-front { opacity: 0; visibility: hidden; }
     }
 
     /* ---------- project page: data-driven, two layouts (style "gate" or "cinematic") ---------- */
@@ -3327,68 +3332,60 @@
     .pj-facts dt { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
     .pj-facts dd { margin: 8px 0 0; font-family: var(--second-family); font-weight: 600; font-size: 20px; line-height: 1.1; text-transform: uppercase; }
 
-    /* live model: SVG stage, controls and readouts (both project pages) */
-    .pj-sim {
-      position: relative; margin-top: 44px; padding: 22px; text-align: left;
+    /* live model (both project pages): the main portfolio's Energise / Live model, scoped to the project page */
+    .pjs {
+      position: relative; margin-top: 44px; padding: 20px; text-align: left;
       border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 0, 0, 0.5);
-      background: rgba(0, 0, 0, 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.5);
     }
-    .pj-sim [hidden] { display: none !important; }
-    .pj-sim-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
-    .pj-sim-k { margin: 0; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; }
-    .pj-sim-live { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-family); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
-    .pj-sim-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: cxLed 1.4s ease-in-out infinite; }
-    .pj-sim-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .pj-stage { margin: 0; }
-    .pj-svg { display: block; width: 100%; height: auto; background: #050505; border: 1px solid rgba(255, 0, 0, 0.25); }
-    .pj-svg-t { font-family: var(--font-family); font-size: 13px; letter-spacing: 0.08em; fill: rgba(255, 255, 255, 0.6); }
-    .pj-svg-v { font-family: var(--second-family); font-weight: 700; font-size: 20px; fill: #fff; }
-    .pj-svg-big { font-family: var(--second-family); font-weight: 900; font-size: 56px; fill: #fff; }
-    .pj-frame { fill: rgba(255, 255, 255, 0.03); stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.5; }
-    .pj-pipe { fill: rgba(255, 255, 255, 0.22); }
-    .pj-pipe-s { stroke: rgba(255, 255, 255, 0.4); stroke-width: 6; fill: none; }
-    .pj-thr { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 5 4; }
-    .pj-spark { fill: none; stroke: var(--primary); stroke-width: 2; }
-    .pj-stem { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
-    .pj-leaf { fill: currentColor; }
-    .pj-svg circle { fill: #8fd3ff; }
-    .pj-flow { fill: none; stroke: var(--primary); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 6 16; }
-    .pj-pump { stroke-width: 2; }
-    .pj-blades line { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
-    .pj-cap { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.6); }
-    .pj-sim-side { display: grid; gap: 18px; }
-    .pj-ctrls { display: grid; gap: 12px; }
-    .pj-sw {
-      display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; cursor: pointer; text-align: left;
-      background: none; border: 0; color: #fff;
-      font-family: var(--font-family); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    .pjs [hidden] { display: none !important; }
+    .pjs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 0 0 12px; }
+    .pjs-cap { margin: 0; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; }
+    .pjs-cap b { font-weight: 400; color: var(--primary); margin-right: 8px; }
+    .pjs-hint { margin: 0; font-family: var(--font-family); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+    .pjs-stage { position: relative; width: 100%; aspect-ratio: 760 / 470; overflow: hidden; border: 1px solid rgba(255, 0, 0, 0.3); background: #040404; }
+    .pjs-cv { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    .pjs-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 16px; }
+    .pjs-switch {
+      display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; cursor: pointer;
+      background: none; border: 0; color: #fff; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
     }
-    .pj-sw:disabled { opacity: 0.45; cursor: not-allowed; }
-    .pj-sw:focus-visible { outline: none; box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; border-radius: 999px; }
-    .pj-sw-track { position: relative; flex: none; width: 52px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); transition: background 0.25s, border-color 0.25s; }
-    .pj-sw-track i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.25s; }
-    .pj-sw[aria-checked="true"] .pj-sw-track { background: var(--primary); border-color: var(--primary); }
-    .pj-sw[aria-checked="true"] .pj-sw-track i { transform: translateX(24px); background: #000; }
-    .pj-range { display: grid; gap: 8px; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
-    .pj-range-top { display: flex; justify-content: space-between; gap: 12px; }
-    .pj-range output { color: #fff; font-family: var(--second-family); font-weight: 700; font-size: 16px; letter-spacing: 0; }
-    .pj-range input[type="range"] { width: 100%; min-height: 28px; margin: 0; accent-color: var(--primary); }
-    .pj-ro { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, 0.3); }
-    .pj-ro > div { padding: 12px 14px 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-    .pj-ro dt { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
-    .pj-ro dd { margin: 6px 0 0; font-family: var(--second-family); font-weight: 600; font-size: 20px; line-height: 1.1; text-transform: uppercase; color: #fff; }
-    .pj-ro dd.is-on { color: var(--primary); }
-    .pj-log { margin: 10px 0 0; padding: 0; list-style: none; font-family: var(--font-family); font-size: 12px; color: rgba(255, 255, 255, 0.7); }
-    .pj-log li { padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-    .pj-sim-step { margin-top: 18px; }
-    .pj-cinematic .pj-sim-grid { text-align: left; }
-    @media (min-width: 761px) {
-      .pj-cinematic .pj-sim-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+    .pjs-switch:focus-visible { outline: none; box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; border-radius: 999px; }
+    .pjs-track { position: relative; flex: none; width: 56px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); transition: background 0.25s, border-color 0.25s; }
+    .pjs-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.25s, background 0.25s; }
+    .pjs-switch[aria-pressed="true"] .pjs-track { background: var(--primary); border-color: var(--primary); }
+    .pjs-switch[aria-pressed="true"] .pjs-knob { transform: translateX(28px); background: #000; }
+    .pjs-lbl-on { display: none; }
+    .pjs-switch[aria-pressed="true"] .pjs-lbl-on { display: inline; }
+    .pjs-switch[aria-pressed="true"] .pjs-lbl-off { display: none; }
+    .pjs-switch.hint .pjs-track { animation: pjsHint 1.6s ease-in-out infinite; }
+    @keyframes pjsHint { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); } 50% { box-shadow: 0 0 0 6px rgba(255, 0, 0, 0.35); } }
+    .pjs-meters { flex: 1 1 340px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 22px; }
+    .pjs-meter { padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, 0.2); }
+    .pjs-meter small { display: block; font-family: var(--font-family); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+    .pjs-meter b { display: block; margin-top: 6px; font-family: var(--second-family); font-weight: 700; font-size: 20px; line-height: 1.1; color: #fff; }
+    .pjs-meter u { text-decoration: none; margin-left: 3px; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+    .pjs-steps { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; font-family: var(--font-family); font-size: 12px; line-height: 1.45; color: rgba(255, 255, 255, 0.55); }
+    .pjs-steps li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); transition: color 0.3s; }
+    .pjs-steps li::before { content: ""; position: absolute; left: 0; top: 14px; width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); }
+    .pjs-steps li.on { color: #fff; }
+    .pjs-steps li.on::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 10px rgba(255, 0, 0, 0.8); }
+    .pjs-ticker { margin-top: 16px; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .pjs-ticker > div { display: inline-flex; gap: 14px; padding: 9px 0; font-family: var(--font-family); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); animation: pjsTick 38s linear infinite; }
+    .pjs-ticker em { font-style: normal; color: var(--primary); }
+    @keyframes pjsTick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .pjs-status { margin: 12px 0 0; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+    @media (prefers-reduced-motion: reduce) {
+      .pjs-ticker > div, .pjs-switch.hint .pjs-track { animation: none; }
+      .pjs-track, .pjs-knob, .pjs-steps li { transition: none; }
     }
     @media (max-width: 760px) {
-      .pj-sim { padding: 16px; margin-top: 36px; }
-      .pj-sim-k { font-size: 11px; }
-      .pj-ro dd { font-size: 17px; }
+      .pjs { padding: 14px; margin-top: 36px; }
+      .pjs-stage { aspect-ratio: 4 / 3.4; }
+      .pjs-meters { gap: 0 12px; }
+      .pjs-meter { padding-left: 9px; }
+      .pjs-meter b { font-size: 17px; }
+      .pjs-steps { grid-template-columns: minmax(0, 1fr); }
     }
 
     /* tablet */
@@ -6484,11 +6481,7 @@
           { k: "STATUS", v: "Field Prototype Validated" },
           { k: "IMPACT", v: "Zero Chemical Runoff / Autonomous Off-Grid" }
         ],
-        sim: {
-          kind: "field", label: "Live field simulation",
-          caption: "Sprinkler irrigation, soil moisture and crop growth. Move the sliders or flip the switches.",
-          moisture0: 42, growth0: 30, auto: true, pump: false, threshold: 35, temp: 28, speed: 8, stepMin: 60
-        }
+        scene: "agri"
       },
       {
         badge: "PROJECT-02",
@@ -6511,11 +6504,7 @@
           { k: "ACTUATION", v: "High-Current Relays, Solenoid Valves, Submersible Pump" },
           { k: "EFFICIENCY", v: "Substantial Reduction in Water & Energy Loss" }
         ],
-        sim: {
-          kind: "tank", label: "Live tank simulation",
-          caption: "Water tank with a level sensor, threshold pump control and remote override.",
-          capacity: 1000, level0: 55, flow: 30, auto: true, remote: false, low: 35, high: 85, usage: 6, speed: 1, stepMin: 10
-        }
+        scene: "water"
       }
     ];
 
@@ -6805,9 +6794,9 @@
 
 /* ===== PROJECT PAGE =====
    Data-driven project page. Each entry in projectsData sets its layout (style: "gate" or "cinematic"),
-   its report link, and an optional live model (sim: kind "field" or "tank").
-   "More info" flips the card first; the project page opens after the flip has finished.
-   The live model runs only while the page is open, and steps by hand when reduced motion is on. */
+   its report link, and an optional live model (scene: "agri" or "water", the main portfolio's models).
+   A tap on the card or on More info flips the card only; "Open full details" opens the page.
+   The live model runs only while the page is open and is paused when it closes; reduced motion shows a still frame. */
 (function () {
   'use strict';
   const root = document.documentElement;
@@ -6824,7 +6813,6 @@
   const CLOSE_MS = 450;
   const FLIP_MS = 800;
   let page = null, lastTrigger = null, closeTimer = 0, inerted = [], flipping = false;
-  let active = null, raf = 0, lastTs = 0;
 
   const bulletsHTML = (d) => '<ul class="pj-bullets">' + d.bullets.map((b) => '<li>' + esc(b) + '</li>').join('') + '</ul>';
   const reportHTML = (d) => (d.report ? '<a class="pj-btn pj-pdf" href="' + esc(d.report) + '"' + (d.reportNewTab ? ' target="_blank" rel="noopener"' : ' download') + '>Project report (PDF)</a>' : '');
@@ -6836,105 +6824,6 @@
     return '<header class="pj-top">' + crumb +
       '<div class="pj-top-r">' + (style === 'cinematic' ? reportHTML(d) : '') +
       '<button type="button" class="pj-btn pj-close">&times;&nbsp; Close</button></div></header>';
-  }
-
-  /* ---------- live model markup ---------- */
-  const ctlSwitch = (id, label, on, locked) =>
-    '<button type="button" class="pj-sw" role="switch" data-ctl="' + id + '" aria-checked="' + (on ? 'true' : 'false') + '"' + (locked ? ' disabled' : '') + '>' +
-      '<span class="pj-sw-track" aria-hidden="true"><i></i></span><span class="pj-sw-label">' + esc(label) + '</span></button>';
-  const ctlRange = (id, label, min, max, step, val, unit) =>
-    '<label class="pj-range"><span class="pj-range-top"><span>' + esc(label) + '</span><output data-out="' + id + '">' + val + esc(unit) + '</output></span>' +
-      '<input type="range" data-ctl="' + id + '" data-unit="' + esc(unit) + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
-  const ro = (k, label) => '<div><dt>' + esc(label) + '</dt><dd data-ro="' + k + '">--</dd></div>';
-
-  const FIELD_BANDS = [60, 132, 204, 276];
-  function fieldSVG() {
-    let bands = '', plants = '', drops = '';
-    FIELD_BANDS.forEach((y) => { bands += '<rect data-el="band" x="40" y="' + y + '" width="430" height="64"/>'; });
-    FIELD_BANDS.forEach((y) => {
-      for (let c = 0; c < 7; c++) {
-        const x = (40 + 430 * (c + 0.5) / 7).toFixed(1);
-        plants += '<g transform="translate(' + x + ' ' + (y + 58) + ')"><g data-el="grow">' +
-          '<path class="pj-stem" d="M0 0V-40"/><path class="pj-leaf" d="M0 -22Q-12 -31 -16 -21Q-4 -18 0 -22Z"/>' +
-          '<path class="pj-leaf" d="M0 -31Q12 -40 16 -30Q4 -27 0 -31Z"/></g></g>';
-      }
-    });
-    for (let i = 0; i < 36; i++) drops += '<circle data-el="drop" r="2.4" cx="' + (48 + ((i * 97) % 414)) + '" cy="60"/>';
-    return '<svg class="pj-svg" viewBox="0 0 640 400" role="img" aria-label="Field model with sprinkler line, soil moisture gauge and crop growth">' +
-      '<defs><linearGradient id="pjGaugeG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#5c0000"/></linearGradient></defs>' +
-      '<text class="pj-svg-t" x="40" y="34">Sprinkler line</text>' +
-      '<rect class="pj-pipe" x="40" y="42" width="430" height="6"/>' +
-      '<g>' + bands + '</g><g>' + plants + '</g><g>' + drops + '</g>' +
-      '<text class="pj-svg-t" x="500" y="34">Soil</text>' +
-      '<rect class="pj-frame" x="510" y="60" width="26" height="280"/>' +
-      '<rect data-el="gauge" x="510" y="340" width="26" height="0" fill="url(#pjGaugeG)"/>' +
-      '<line data-el="thr" class="pj-thr" x1="500" x2="546" y1="340" y2="340"/>' +
-      '<text data-el="thrT" class="pj-svg-t" x="556" y="340">35%</text>' +
-      '<text data-el="gval" class="pj-svg-v" x="523" y="372" text-anchor="middle">42%</text>' +
-      '<text class="pj-svg-t" x="40" y="352">Moisture, last 24 h</text>' +
-      '<rect class="pj-frame" x="40" y="358" width="430" height="30"/>' +
-      '<polyline data-el="spark" class="pj-spark" points=""/>' +
-      '</svg>';
-  }
-
-  function tankSVG(s) {
-    return '<svg class="pj-svg" viewBox="0 0 640 400" role="img" aria-label="Water tank model with level, pump and outflow">' +
-      '<defs><linearGradient id="pjWaterG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#5c0000"/></linearGradient></defs>' +
-      '<text class="pj-svg-t" x="210" y="30">Tank, ' + esc(s.capacity) + ' L model</text>' +
-      '<rect class="pj-frame" x="210" y="40" width="220" height="270" rx="16"/>' +
-      '<path data-el="water" fill="url(#pjWaterG)" d=""/>' +
-      '<line data-el="lowL" class="pj-thr" x1="210" x2="430" y1="200" y2="200"/>' +
-      '<line data-el="highL" class="pj-thr" x1="210" x2="430" y1="100" y2="100"/>' +
-      '<text data-el="lowT" class="pj-svg-t" x="440" y="200">Start</text>' +
-      '<text data-el="highT" class="pj-svg-t" x="440" y="100">Stop</text>' +
-      '<text data-el="lvlT" class="pj-svg-big" x="320" y="200" text-anchor="middle">55%</text>' +
-      '<text data-el="litT" class="pj-svg-v" x="320" y="234" text-anchor="middle">550 L</text>' +
-      '<rect class="pj-frame" x="20" y="300" width="96" height="60"/>' +
-      '<text class="pj-svg-t" x="68" y="336" text-anchor="middle">Source</text>' +
-      '<path class="pj-pipe-s" d="M116 330H126"/>' +
-      '<path data-el="inflow" class="pj-flow" d="M176 330H250V310"/>' +
-      '<circle data-el="pumpC" class="pj-pump" cx="150" cy="330" r="24"/>' +
-      '<g data-el="blades" class="pj-blades"><line x1="150" y1="312" x2="150" y2="348"/><line x1="132" y1="330" x2="168" y2="330"/></g>' +
-      '<text data-el="pumpT" class="pj-svg-t" x="150" y="380" text-anchor="middle">Pump off</text>' +
-      '<path data-el="outflow" class="pj-flow" d="M430 282H500"/>' +
-      '<rect class="pj-frame" x="500" y="248" width="130" height="68"/>' +
-      '<text class="pj-svg-t" x="565" y="272" text-anchor="middle">Field use</text>' +
-      '<text data-el="useT" class="pj-svg-v" x="565" y="300" text-anchor="middle">6 L/min</text>' +
-      '</svg>';
-  }
-
-  function simHTML(d) {
-    const s = d.sim;
-    if (!s) return '';
-    const isField = s.kind === 'field';
-    const controls = isField
-      ? ctlSwitch('auto', 'Auto irrigation', s.auto, false) +
-        ctlSwitch('pump', 'Manual pump (when auto is off)', s.pump, s.auto) +
-        ctlRange('threshold', 'Irrigate below soil moisture', 20, 60, 1, s.threshold, '%') +
-        ctlRange('temp', 'Air temperature', 18, 42, 1, s.temp, '°C')
-      : ctlSwitch('auto', 'Auto pump (by level)', s.auto, false) +
-        ctlSwitch('remote', 'Remote pump (when auto is off)', s.remote, s.auto) +
-        ctlRange('low', 'Start pump below level', 10, 60, 1, s.low, '%') +
-        ctlRange('high', 'Stop pump above level', 60, 100, 1, s.high, '%') +
-        ctlRange('usage', 'Water use', 0, 20, 1, s.usage, ' L/min');
-    const readouts = isField
-      ? ro('moisture', 'Soil moisture') + ro('growth', 'Crop growth') + ro('stage', 'Crop stage') + ro('health', 'Crop health') +
-        ro('pump', 'Pump') + ro('used', 'Water used') + ro('clock', 'Farm clock')
-      : ro('level', 'Tank level') + ro('water', 'Water in tank') + ro('pump', 'Pump') + ro('mode', 'Mode') + ro('net', 'Net flow') + ro('status', 'Tank status');
-    return '<section class="pj-sim pj-sim-' + s.kind + '" aria-label="' + esc(s.label) + '">' +
-      '<div class="pj-sim-head"><p class="pj-sim-k">' + esc(s.label) + '</p>' +
-        '<span class="pj-sim-live"><i aria-hidden="true"></i><span class="pj-sim-live-t">Live</span></span></div>' +
-      '<div class="pj-sim-grid">' +
-        '<figure class="pj-stage">' + (isField ? fieldSVG() : tankSVG(s)) +
-          '<figcaption class="pj-cap">' + esc(s.caption) + '</figcaption></figure>' +
-        '<div class="pj-sim-side">' +
-          '<div class="pj-ctrls">' + controls + '</div>' +
-          '<dl class="pj-ro">' + readouts + '</dl>' +
-          (isField ? '' : '<p class="pj-head">Event log</p><ol class="pj-log" data-ro="log"></ol>') +
-        '</div>' +
-      '</div>' +
-      '<button type="button" class="pj-btn pj-sim-step" hidden>Next step</button>' +
-    '</section>';
   }
 
   function gateHTML(d, index) {
@@ -6974,248 +6863,384 @@
       '</div></div>';
   }
 
-  /* ---------- live model engines (plain SVG and JS, no libraries) ---------- */
-  const roMap = (box) => {
-    const m = {};
-    box.querySelectorAll('[data-ro]').forEach((el) => { m[el.getAttribute('data-ro')] = el; });
-    return m;
-  };
-  const setT = (el, v) => { if (el && el.textContent !== String(v)) el.textContent = String(v); };
-  const setAttr = (el, n, v) => { if (el && el.getAttribute(n) !== String(v)) el.setAttribute(n, String(v)); };
-  const setRO = (el, text, on) => { setT(el, text); if (el) el.classList.toggle('is-on', !!on); };
+  /* ---------- live model: the main portfolio's model style (Energise / Live switch, meters, steps, ticker, glowing wires) ---------- */
+  const TAU = Math.PI * 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const sm = (t) => { const k = clamp(t, 0, 1); return k * k * (3 - 2 * k); };
+  const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  let c = null, W = 0, H = 0, sc = 1, dpr = 1, bgCv = null;
+  const X = (f) => f * W, Y = (f) => f * H, P = (a, b) => [a * W, b * H];
+  const fs = () => Math.max(9, Math.round(9.5 * sc + 1));
+  const sparks = [];
+  const sim = { scene: null, cv: null, stage: null, root: null, sw: null, stat: null, meterEls: [], stepEls: [],
+    E: 0, target: 0, t: 0, raf: 0, last: 0, visible: true, touched: false, auto: 0, flash: 0, mt: 0, stepI: -2, still: false,
+    ro: null, io: null, onStage: null, onSw: null };
 
-  // Field: soil moisture, sprinkler irrigation and crop growth. Speed is in sim minutes per real second.
-  function makeField(box, s) {
-    const one = (k) => box.querySelector('[data-el="' + k + '"]');
-    const all = (k) => Array.from(box.querySelectorAll('[data-el="' + k + '"]'));
-    const E = { gauge: one('gauge'), thr: one('thr'), thrT: one('thrT'), gval: one('gval'), spark: one('spark') };
-    const bands = all('band'), plants = all('grow'), drops = all('drop');
-    const R = roMap(box);
-    const st = {
-      m: s.moisture0, g: s.growth0, min: 6 * 60, auto: !!s.auto, pump: !!s.pump,
-      thr: s.threshold, temp: s.temp, used: 0, hist: [s.moisture0], sinceHist: 0, histVer: 0, hv: -1
-    };
-
-    function stepField(dt) {
-      const h = (st.min / 60) % 24;
-      const sun = Math.max(0, Math.sin(Math.PI * (h - 6) / 12));
-      if (st.auto) { if (st.m < st.thr) st.pump = true; else if (st.m > st.thr + 12) st.pump = false; }
-      const evap = (0.008 + 0.0009 * (st.temp - 18)) * (0.25 + 0.75 * sun);
-      st.m = clamp(st.m + (st.pump ? 0.35 : 0) * dt - evap * dt, 0, 100);
-      if (st.pump) st.used += 4 * dt;
-      const rate = st.m >= 35 && st.m <= 75 ? 0.012 : st.m < 20 ? -0.03 : st.m > 85 ? -0.012 : 0.003;
-      st.g = clamp(st.g + rate * dt, 0, 100);
-      st.min += dt;
-      st.sinceHist += dt;
-      if (st.sinceHist >= 10) {
-        st.sinceHist = 0;
-        st.hist.push(st.m);
-        if (st.hist.length > 144) st.hist.shift();
-        st.histVer++;
+  function mkSprite(rgb) {
+    const s = document.createElement('canvas'); s.width = s.height = 64;
+    const g = s.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(' + rgb + ',1)'); r.addColorStop(0.25, 'rgba(' + rgb + ',0.55)'); r.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64); return s;
+  }
+  const SP = { r: mkSprite('255,50,50'), w: mkSprite('255,255,255'), v: mkSprite('190,150,255'), y: mkSprite('255,210,110'), g: mkSprite('120,255,170') };
+  function glow(x, y, r, k, a) { if (a <= 0.01) return; c.globalAlpha = clamp(a, 0, 1); c.drawImage(SP[k], x - r * 2, y - r * 2, r * 4, r * 4); c.globalAlpha = 1; }
+  function poly(pts, close) {
+    c.beginPath();
+    for (let i = 0; i < pts.length; i++) { if (i) c.lineTo(pts[i][0], pts[i][1]); else c.moveTo(pts[i][0], pts[i][1]); }
+    if (close) c.closePath();
+  }
+  function seg(pts) { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return L; }
+  function along(pts, L, d) {
+    let i = 1; while (i < L.length - 1 && L[i] < d) i++;
+    const s = (d - L[i - 1]) / ((L[i] - L[i - 1]) || 1);
+    return [lerp(pts[i - 1][0], pts[i][0], s), lerp(pts[i - 1][1], pts[i][1], s)];
+  }
+  /* a wire: dim line, lit line, and pulses with trails running along it */
+  function wire(pts, E, t, o) {
+    o = o || {};
+    const e = E * (o.lv == null ? 1 : o.lv);
+    poly(pts); c.lineJoin = 'round'; c.lineWidth = o.w || 2;
+    c.strokeStyle = 'rgba(255,70,70,' + (0.2 + 0.5 * e) + ')'; c.stroke();
+    if (e > 0.03) {
+      const L = seg(pts), T = L[L.length - 1], n = o.n || Math.max(1, Math.round(T / 170)), sp = (o.sp || 110) * (o.rev ? -1 : 1), k = o.col || 'r';
+      c.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < n; i++) {
+        const hd = (((t * sp + i * T / n) % T) + T) % T;
+        for (let j = 0; j < 7; j++) {
+          const d = hd - j * 6 * (o.rev ? -1 : 1); if (d < 0 || d > T) continue;
+          const p = along(pts, L, d); glow(p[0], p[1], 4.5 * (1 - j / 9) + 1, k, e * (1 - j / 7) * 0.95);
+        }
       }
+      c.globalCompositeOperation = 'source-over';
     }
+  }
+  function txt(s, x, y, col, size, al) {
+    c.font = (size || fs()) + 'px ' + MONO; c.fillStyle = col || 'rgba(255,255,255,0.5)';
+    c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y);
+  }
+  function box(x, y, w, h, e, col, fillA) {
+    c.fillStyle = 'rgba(255,40,40,' + ((fillA == null ? 0.05 : fillA) + 0.08 * e) + ')'; c.fillRect(x, y, w, h);
+    c.strokeStyle = col || 'rgba(255,80,80,' + (0.5 + 0.4 * e) + ')'; c.lineWidth = 1.5; c.strokeRect(x + 0.5, y + 0.5, w, h);
+  }
+  function line(x1, y1, x2, y2, col, w) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = col; c.lineWidth = w || 1.5; c.stroke(); }
+  function circ(x, y, r, col, w, fill) { c.beginPath(); c.arc(x, y, r, 0, TAU); if (fill) { c.fillStyle = fill; c.fill(); } if (col) { c.strokeStyle = col; c.lineWidth = w || 1.5; c.stroke(); } }
+  function burst(x, y, n, k) {
+    for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = 40 + Math.random() * 160; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, life: 0.4 + Math.random() * 0.5, age: 0, k: k || 'w' }); }
+    if (sparks.length > 160) sparks.splice(0, sparks.length - 160);
+  }
+  function stepSparks(dt) { for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.age += dt; if (s.age > s.life) { sparks.splice(i, 1); continue; } s.vy += 260 * dt; s.x += s.vx * dt; s.y += s.vy * dt; } }
+  function drawSparks() { c.globalCompositeOperation = 'lighter'; sparks.forEach((s) => glow(s.x, s.y, 3 * (1 - s.age / s.life) + 1, s.k, 1 - s.age / s.life)); c.globalCompositeOperation = 'source-over'; }
+  function makeBg() {
+    bgCv = document.createElement('canvas'); bgCv.width = W * dpr | 0; bgCv.height = H * dpr | 0;
+    const g = bgCv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = '#040404'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(255,0,0,0.055)'; g.lineWidth = 1; g.beginPath();
+    for (let x = 0; x <= W; x += 32) { g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, H); }
+    for (let y = 0; y <= H; y += 32) { g.moveTo(0, y + 0.5); g.lineTo(W, y + 0.5); }
+    g.stroke();
+    const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.75)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  }
 
-    function render(now) {
-      const t = now / 1000, m = st.m;
-      const bandCol = mix('#6b4a2b', '#1e1409', m / 80);
-      bands.forEach((el) => setAttr(el, 'fill', bandCol));
-      const sc = (0.35 + 0.65 * st.g / 100).toFixed(3);
-      const leafCol = mix('#b08a4a', '#3fa34d', (m - 15) / 25);
-      plants.forEach((el) => { setAttr(el, 'transform', 'scale(' + sc + ')'); setAttr(el, 'color', leafCol); });
-      drops.forEach((el, i) => {
-        setAttr(el, 'cy', (60 + ((t * 120 + i * 37) % 280)).toFixed(1));
-        setAttr(el, 'opacity', st.pump ? '0.9' : '0');
-      });
-      const h = m / 100 * 280;
-      setAttr(E.gauge, 'y', (340 - h).toFixed(1));
-      setAttr(E.gauge, 'height', h.toFixed(1));
-      const ty = 340 - st.thr / 100 * 280;
-      setAttr(E.thr, 'y1', ty.toFixed(1));
-      setAttr(E.thr, 'y2', ty.toFixed(1));
-      setAttr(E.thrT, 'y', (ty + 5).toFixed(1));
-      setT(E.thrT, Math.round(st.thr) + '%');
-      setT(E.gval, Math.round(m) + '%');
-      if (st.hv !== st.histVer) {
-        st.hv = st.histVer;
-        setAttr(E.spark, 'points', st.hist.map((v, i) => (40 + i * 430 / 143).toFixed(1) + ',' + (388 - v / 100 * 30).toFixed(1)).join(' '));
-      }
-      const stage = st.g < 25 ? 'Seedling' : st.g < 55 ? 'Growing' : st.g < 85 ? 'Flowering' : 'Mature';
-      const health = m < 20 ? 'Dry stress' : m > 85 ? 'Waterlogged' : 'Healthy';
-      setT(R.moisture, Math.round(m) + '%');
-      setT(R.growth, Math.round(st.g) + '%');
-      setT(R.stage, stage);
-      setT(R.health, health);
-      setRO(R.pump, st.pump ? 'On' : 'Off', st.pump);
-      setT(R.used, Math.round(st.used) + ' L');
-      const mins = Math.floor(st.min % 1440), day = Math.floor(st.min / 1440) + 1;
-      setT(R.clock, 'Day ' + day + ' · ' + pad2(Math.floor(mins / 60)) + ':' + pad2(mins % 60));
-    }
+  /* engine: canvas, easing of power (E), meters, steps and status line; runs only while the page is open */
+  function simFit() {
+    if (!sim.stage || !sim.scene) return;
+    const r = sim.stage.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return; W = r.width; H = r.height;
+    dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 760 ? 1.5 : 2);
+    sim.cv.width = W * dpr | 0; sim.cv.height = H * dpr | 0;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sc = clamp(Math.min(W / 760, H / 470), 0.62, 1.25);
+    makeBg();
+  }
+  function simulate() { sim.E = sim.target ? 1 : 0; sim.t = 0; for (let i = 0; i < 240; i++) { sim.t += 1 / 30; sim.scene.update(1 / 30, sim.target ? 1 : 0, sim.t); } }
+  function renderStill() { if (!sim.scene) return; sim.E = sim.target ? 1 : 0; frame(); paintMeters(true); }
+  function simKick() {
+    if (!sim.raf && sim.scene && !sim.still && sim.visible && !document.hidden) { sim.last = performance.now(); sim.raf = requestAnimationFrame(simLoop); }
+  }
+  function simLoop(now) {
+    sim.raf = 0;
+    if (!sim.scene || !sim.visible || document.hidden) return;
+    const dt = Math.max(0, Math.min(0.05, (now - sim.last) / 1000)); sim.last = now;
+    sim.E += (sim.target - sim.E) * Math.min(1, dt * (sim.target ? 0.9 : 2.4));
+    sim.t += dt; sim.flash = Math.max(0, sim.flash - dt * 1.6);
+    sim.scene.update(dt, sim.E, sim.t); stepSparks(dt);
+    frame();
+    sim.mt += dt; if (sim.mt > 0.1) { sim.mt = 0; paintMeters(false); }
+    sim.raf = requestAnimationFrame(simLoop);
+  }
+  function frame() {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.drawImage(bgCv, 0, 0, W, H);
+    sim.scene.draw(sim.E, sim.t);
+    drawSparks();
+    if (sim.flash > 0.01) { c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,60,60,' + (sim.flash * 0.16) + ')'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }
+  }
+  function simSetTarget(v, fromAuto) {
+    sim.target = v; if (!fromAuto) sim.touched = true;
+    if (sim.root) sim.root.classList.toggle('is-live', !!v);
+    if (sim.sw) { sim.sw.setAttribute('aria-pressed', v ? 'true' : 'false'); sim.sw.classList.remove('hint'); }
+    if (v) { sim.flash = 1; sparks.length = 0; }
+    if (sim.stat && sim.scene) sim.stat.textContent = sim.scene.status[v ? 1 : 0];
+    if (sim.still) { simulate(); renderStill(); } else simKick();
+  }
+  function paintMeters(force) {
+    const s = sim.scene; if (!s) return;
+    const ms = s.meters(sim.E, sim.t);
+    ms.forEach((m, i) => { const b = sim.meterEls[i]; if (!b) return; b.firstChild.nodeValue = m.v; b.lastChild.textContent = m.u || ''; b.previousElementSibling.textContent = m.l; });
+    const si = sim.E < 0.08 ? -1 : s.stepIdx(sim.E, sim.t);
+    if (si !== sim.stepI || force) { sim.stepI = si; sim.stepEls.forEach((li, i) => li.classList.toggle('on', i === si)); }
+  }
+  function simPointer(e) {
+    if (!sim.scene) return;
+    const r = sim.stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (sim.scene.onPointer) sim.scene.onPointer(x, y, sim.E, sim.still);
+    if (sim.still) { sim.scene.update(0, sim.E, sim.t); renderStill(); return; }
+    burst(x, y, sim.E > 0.3 ? 14 : 6, 'w'); simKick();
+  }
+  function simVis() { if (!document.hidden) simKick(); }
 
-    function set(k, v) {
-      if (k === 'auto') st.auto = !!v;
-      else if (k === 'pump') { if (!st.auto) st.pump = !!v; }
-      else if (k === 'threshold') st.thr = v;
-      else if (k === 'temp') st.temp = v;
-    }
-
+  /* scene: Agriculture, solar UV trap and PIR siren (the main portfolio's sceneAgri) */
+  function sceneAgri() {
+    let bat, zaps, alarm, off, rings, ringT, moths;
+    const cyc = (t) => (t + off) % 14;
+    const animalX = (k) => (k < 3.5 ? 1.14 : k < 6 ? lerp(1.14, 0.79, sm((k - 3.5) / 2.5)) : k < 8.8 ? 0.79 : k < 10.8 ? lerp(0.79, 1.16, sm((k - 8.8) / 2)) : 1.16);
     return {
-      speed: s.speed, stepMin: s.stepMin, render, set,
-      advance(mins) { let left = mins; while (left > 1e-9) { const d = Math.min(1, left); left -= d; stepField(d); } },
-      ui: () => ({ v: { auto: st.auto, pump: st.pump, threshold: st.thr, temp: st.temp }, lock: { pump: st.auto } })
+      cap: '<b>01</b> Solar UV trap + PIR alarm', hint: 'Tap the field to send an animal',
+      status: ['Standby - switch the system on', 'Live - panel charging, trap hunting, PIR guarding'],
+      ticker: ['12V off-grid bus', 'Solar PV into charge controller', 'UV lamp lures insects onto the grid', 'PIR motion fires the relay', 'Siren turns wildlife away', 'No chemical pesticide'],
+      steps: ['Panel turns sunlight into 12V DC power', 'Controller stores it in the battery bank', 'UV lamp lures insects onto the trap grid', 'PIR sees an animal, relay fires the siren'],
+      init() { bat = 0.42; zaps = 0; alarm = 0; off = 0; rings = []; ringT = 0; moths = []; for (let i = 0; i < 12; i++) moths.push({ a: Math.random() * TAU, r: 0.12 + Math.random() * 0.16, s: 1 + Math.random() * 1.4 }); },
+      update(dt, E, t) {
+        const k = cyc(t), inAl = E > 0.5 && k > 6 && k < 9.2;
+        alarm += ((inAl ? 1 : 0) - alarm) * Math.min(1, dt * 6);
+        if (E > 0.1) bat = clamp(bat + dt * E * (0.02 - (alarm > 0.5 ? 0.035 : 0.002)), 0.3, 0.99);
+        const lx = X(0.66), ly = Y(0.36);
+        moths.forEach((m) => {
+          m.a += dt * m.s * (1 + 0.5 / (m.r + 0.05));
+          if (E > 0.5) { m.r -= dt * (0.02 + 0.012 * m.s); if (m.r < 0.018) { zaps++; burst(lx, ly, 8, 'v'); m.r = 0.26 + Math.random() * 0.08; } }
+          else m.r += (0.24 - m.r) * dt * 0.5;
+        });
+        if (alarm > 0.5) { ringT += dt; if (ringT > 0.38) { ringT = 0; rings.push(0); } }
+        for (let i = rings.length - 1; i >= 0; i--) { rings[i] += dt * 0.9; if (rings[i] > 1) rings.splice(i, 1); }
+      },
+      draw(E, t) {
+        const g = Y(0.86), k = cyc(t);
+        line(0, g, W, g, 'rgba(255,255,255,0.22)', 1.5);
+        c.strokeStyle = 'rgba(255,255,255,0.15)'; c.lineWidth = 1.3; c.beginPath();
+        for (let x = 10; x < W; x += 16 * sc + 7) { const h = (5 + ((x * 7) % 7)) * sc; c.moveTo(x, g); c.lineTo(x, g - h); c.moveTo(x, g - h * 0.55); c.lineTo(x + 4 * sc, g - h * 0.9); }
+        c.stroke();
+        // sun
+        const sx = X(0.09), sy = Y(0.13), sr = 13 * sc;
+        glow(sx, sy, sr * 2, 'y', 0.3 + 0.5 * E);
+        circ(sx, sy, sr, 'rgba(255,210,110,' + (0.55 + 0.4 * E) + ')', 1.5);
+        c.beginPath(); c.strokeStyle = 'rgba(255,210,110,' + (0.4 + 0.5 * E) + ')';
+        for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + t * 0.3 * E; c.moveTo(sx + Math.cos(a) * (sr + 4), sy + Math.sin(a) * (sr + 4)); c.lineTo(sx + Math.cos(a) * (sr + 11 * sc), sy + Math.sin(a) * (sr + 11 * sc)); }
+        c.stroke();
+        // panel
+        const pp = [P(0.04, 0.5), P(0.17, 0.37), P(0.27, 0.44), P(0.14, 0.57)];
+        poly(pp, true); c.fillStyle = 'rgba(255,40,40,' + (0.06 + 0.14 * E) + ')'; c.fill(); c.strokeStyle = 'rgba(255,80,80,0.85)'; c.lineWidth = 1.6; c.stroke();
+        c.beginPath(); c.strokeStyle = 'rgba(255,80,80,0.4)'; c.lineWidth = 1;
+        for (let i = 1; i < 4; i++) {
+          c.moveTo(lerp(pp[0][0], pp[3][0], i / 4), lerp(pp[0][1], pp[3][1], i / 4)); c.lineTo(lerp(pp[1][0], pp[2][0], i / 4), lerp(pp[1][1], pp[2][1], i / 4));
+          c.moveTo(lerp(pp[0][0], pp[1][0], i / 4), lerp(pp[0][1], pp[1][1], i / 4)); c.lineTo(lerp(pp[3][0], pp[2][0], i / 4), lerp(pp[3][1], pp[2][1], i / 4));
+        }
+        c.stroke();
+        c.save(); c.setLineDash([5, 7]); c.lineDashOffset = -t * 40; line(sx + sr * 0.8, sy + sr * 0.8, X(0.17), Y(0.45), 'rgba(255,210,110,' + 0.5 * E + ')', 1.3); c.restore();
+        txt('SOLAR PV', X(0.12), Y(0.31), null, fs(), 'center');
+        // wires
+        wire([P(0.14, 0.57), P(0.14, 0.78), P(0.28, 0.78)], E, t);
+        wire([P(0.35, 0.78), P(0.39, 0.78)], E, t, { n: 1 });
+        wire([P(0.47, 0.78), P(0.52, 0.78)], E, t, { n: 1 });
+        wire([P(0.58, 0.78), P(0.66, 0.78), P(0.66, 0.4)], E, t);
+        wire([P(0.55, 0.7), P(0.55, 0.17), P(0.9, 0.17), P(0.9, 0.29)], E, t, { lv: alarm, col: 'w', sp: 200 });
+        // boxes
+        box(X(0.28), Y(0.7), X(0.07), Y(0.16), E); txt('CTRL', X(0.315), Y(0.66));
+        const bx = X(0.39), by = Y(0.68), bw = X(0.08), bh = Y(0.18);
+        box(bx, by, bw, bh, E); c.fillStyle = 'rgba(255,60,60,' + (0.35 + 0.3 * E) + ')'; const fh = (bh - 6) * bat; c.fillRect(bx + 4, by + bh - 3 - fh, bw - 7, fh);
+        txt('BATTERY', bx + bw / 2, by - 9); txt(Math.round(bat * 100) + '%', bx + bw / 2, by + bh / 2, '#fff', fs());
+        box(X(0.52), Y(0.7), X(0.06), Y(0.16), E); txt('RELAY', X(0.55), Y(0.66));
+        glow(X(0.55), Y(0.745), 5 * sc, 'r', 0.3 + 0.7 * alarm);
+        // UV pole + lamp
+        const lx = X(0.66), ly = Y(0.36);
+        line(lx, g, lx, ly, 'rgba(255,255,255,0.25)', 2);
+        c.beginPath(); c.moveTo(lx, ly + 6 * sc); c.lineTo(lx - X(0.13), g); c.lineTo(lx + X(0.13), g); c.closePath();
+        const cg = c.createLinearGradient(0, ly, 0, g); cg.addColorStop(0, 'rgba(190,150,255,' + 0.26 * E + ')'); cg.addColorStop(1, 'rgba(190,150,255,0)'); c.fillStyle = cg; c.fill();
+        glow(lx, ly, 20 * sc, 'v', 0.25 + 0.7 * E);
+        box(lx - 11 * sc, ly - 9 * sc, 22 * sc, 18 * sc, E, 'rgba(190,150,255,' + (0.5 + 0.4 * E) + ')', 0.02);
+        c.beginPath(); c.strokeStyle = 'rgba(190,150,255,0.5)'; c.lineWidth = 1; for (let i = -1; i <= 1; i++) { c.moveTo(lx + i * 6 * sc, ly - 9 * sc); c.lineTo(lx + i * 6 * sc, ly + 9 * sc); } c.stroke();
+        txt('UV TRAP', lx, ly - 22 * sc, 'rgba(210,180,255,0.75)');
+        moths.forEach((m) => { const mx = lx + Math.cos(m.a) * m.r * W * 0.85, my = ly + Math.sin(m.a) * m.r * H * 0.85; glow(mx, my, 3.2 * sc, 'w', 0.9); });
+        // PIR / siren pole
+        const px = X(0.9);
+        line(px, g, px, Y(0.3), 'rgba(255,255,255,0.25)', 2);
+        c.beginPath(); c.moveTo(px, Y(0.52)); c.lineTo(X(0.69), g); c.lineTo(X(0.84), g); c.closePath();
+        c.fillStyle = 'rgba(255,40,40,' + (0.05 + 0.2 * alarm) + ')'; c.fill(); c.strokeStyle = 'rgba(255,80,80,' + (0.25 + 0.5 * alarm) + ')'; c.lineWidth = 1; c.stroke();
+        if (E > 0.1) { const swp = Math.sin(t * 2) * 0.5 + 0.5; line(px, Y(0.52), lerp(X(0.69), X(0.84), swp), g, 'rgba(255,80,80,' + 0.35 * E + ')', 1); }
+        box(px - 9 * sc, Y(0.5), 18 * sc, 16 * sc, E); txt('PIR', px - 22 * sc, Y(0.5) + 8 * sc, null, fs(), 'right');
+        c.beginPath(); c.moveTo(px - 5 * sc, Y(0.3)); c.lineTo(px - 15 * sc, Y(0.3) - 9 * sc); c.lineTo(px - 15 * sc, Y(0.3) + 9 * sc); c.lineTo(px - 5 * sc, Y(0.3) + 5 * sc); c.closePath();
+        c.fillStyle = 'rgba(255,40,40,' + (0.2 + 0.7 * alarm) + ')'; c.fill(); c.strokeStyle = 'rgba(255,90,90,.9)'; c.lineWidth = 1.4; c.stroke();
+        txt('SIREN', px, Y(0.3) - 20 * sc);
+        rings.forEach((a) => { c.beginPath(); c.arc(px - 12 * sc, Y(0.3), 10 * sc + a * 70 * sc, Math.PI * 0.6, Math.PI * 1.4); c.strokeStyle = 'rgba(255,90,90,' + (1 - a) * 0.8 + ')'; c.lineWidth = 2; c.stroke(); });
+        // animal
+        const ax = animalX(k) * W, fleeing = k > 8.8, moving = (k > 3.5 && k < 6) || (k > 8.8 && k < 10.8), s = sc * 1.15;
+        if (ax < W + 40) {
+          c.save(); c.translate(ax, g); c.scale((fleeing ? -1 : 1) * s, s); c.lineWidth = 1.7 / s; c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineCap = 'round';
+          const sw = moving ? Math.sin(t * (fleeing ? 16 : 9)) * 5 : 0;
+          c.beginPath(); c.ellipse(0, -23, 17, 8, 0, 0, TAU); c.stroke();
+          c.beginPath(); c.moveTo(-9, -17); c.lineTo(-9 + sw, 0); c.moveTo(-3, -16); c.lineTo(-3 - sw, 0); c.moveTo(8, -16); c.lineTo(8 - sw, 0); c.moveTo(14, -18); c.lineTo(14 + sw, 0);
+          c.moveTo(-13, -28); c.lineTo(-22, -42); c.moveTo(17, -25); c.lineTo(22, -29); c.stroke();
+          circ(-24, -44, 4, 'rgba(255,255,255,0.8)', 1.7 / s); c.beginPath(); c.moveTo(-24, -48); c.lineTo(-26, -55); c.moveTo(-22, -48); c.lineTo(-20, -55); c.stroke();
+          c.restore();
+          if (alarm > 0.5 && !fleeing) txt('!', ax, g - 66 * s, '#ff4040', Math.round(18 * sc), 'center');
+        }
+      },
+      meters(E, t) { return [{ l: 'PV VOLTAGE', v: (E * (17.6 + Math.sin(t * 1.3) * 0.4)).toFixed(1), u: 'V' }, { l: 'BATTERY', v: Math.round(bat * 100), u: '%' }, { l: 'PESTS ZAPPED', v: zaps, u: '' }]; },
+      stepIdx(E, t) { return alarm > 0.5 ? 3 : [0, 1, 2][Math.floor(t * 0.6) % 3]; },
+      onPointer(x, y, E, still) { off = ((((still ? 5 : 3.5) - sim.t) % 14) + 14) % 14; }
     };
   }
 
-  // Tank: level sensor, pump by thresholds (auto) or by the remote switch, outflow to the field.
-  function makeTank(box, s) {
-    const one = (k) => box.querySelector('[data-el="' + k + '"]');
-    const E = {};
-    ['water', 'lowL', 'highL', 'lowT', 'highT', 'lvlT', 'litT', 'pumpC', 'blades', 'pumpT', 'inflow', 'outflow', 'useT'].forEach((k) => { E[k] = one(k); });
-    const R = roMap(box);
-    const cap = s.capacity;
-    const st = {
-      water: cap * s.level0 / 100, flow: s.flow, auto: !!s.auto, remote: !!s.remote,
-      low: s.low, high: s.high, usage: s.usage, pump: false, log: [], logVer: 0, lv: -1
-    };
-    st.pump = st.auto ? (st.water / cap * 100) <= st.low : st.remote;
-    const pct = () => st.water / cap * 100;
-    const yOf = (v) => 310 - v * 2.7;
-
-    function note(msg) {
-      st.log.unshift(msg);
-      if (st.log.length > 3) st.log.length = 3;
-      st.logVer++;
-    }
-
-    function stepTank(dt) {
-      const p = pct();
-      let want = st.pump;
-      if (st.auto) { if (p <= st.low) want = true; else if (p >= st.high) want = false; }
-      else want = st.remote;
-      if (want !== st.pump) { st.pump = want; note((want ? 'Pump on' : 'Pump off') + ' at ' + Math.round(p) + '%'); }
-      st.water = clamp(st.water + ((st.pump ? st.flow : 0) - st.usage) * dt, 0, cap);
-    }
-
-    function render(now) {
-      const t = now / 1000, p = pct();
-      const top = clamp(yOf(p), 44, 310);
-      let d = 'M212 ' + top.toFixed(1);
-      const amp = st.pump ? 4 : 1.5;
-      for (let i = 0; i < 8; i++) {
-        const xa = 212 + i * 27;
-        d += ' Q' + (xa + 13.5) + ' ' + (top + Math.sin(t * 3 + i * 0.9) * amp * 2).toFixed(1) + ' ' + (xa + 27) + ' ' + top.toFixed(1);
-      }
-      d += ' V310 H212 Z';
-      setAttr(E.water, 'd', d);
-      setAttr(E.lowL, 'y1', yOf(st.low).toFixed(1)); setAttr(E.lowL, 'y2', yOf(st.low).toFixed(1));
-      setAttr(E.highL, 'y1', yOf(st.high).toFixed(1)); setAttr(E.highL, 'y2', yOf(st.high).toFixed(1));
-      setAttr(E.lowT, 'y', (yOf(st.low) + 5).toFixed(1));
-      setAttr(E.highT, 'y', (yOf(st.high) + 5).toFixed(1));
-      setT(E.lowT, 'Start ' + st.low + '%');
-      setT(E.highT, 'Stop ' + st.high + '%');
-      setT(E.lvlT, Math.round(p) + '%');
-      setT(E.litT, Math.round(st.water) + ' L');
-      setAttr(E.pumpC, 'stroke', st.pump ? '#ff3b3b' : '#6a6a6a');
-      setAttr(E.pumpC, 'fill', st.pump ? '#2a0000' : '#0b0b0b');
-      setAttr(E.blades, 'transform', 'rotate(' + (st.pump ? (t * 300) % 360 : 0).toFixed(1) + ' 150 330)');
-      setT(E.pumpT, st.pump ? 'Pump on' : 'Pump off');
-      const dash = (-((t * 80) % 22)).toFixed(1);
-      setAttr(E.inflow, 'stroke-dashoffset', dash);
-      setAttr(E.inflow, 'stroke-opacity', st.pump ? '1' : '0.15');
-      setAttr(E.outflow, 'stroke-dashoffset', dash);
-      setAttr(E.outflow, 'stroke-opacity', st.usage > 0 ? '1' : '0.15');
-      setT(E.useT, Math.round(st.usage) + ' L/min');
-      setT(R.level, Math.round(p) + '%');
-      setT(R.water, Math.round(st.water) + ' L');
-      setRO(R.pump, st.pump ? 'On' : 'Off', st.pump);
-      setT(R.mode, st.auto ? 'Auto' : 'Remote');
-      const net = (st.pump ? st.flow : 0) - st.usage;
-      setT(R.net, (net >= 0 ? '+' : '') + Math.round(net) + ' L/min');
-      const status = p >= 99.5 ? 'Full' : p <= 0.5 ? 'Empty' : st.pump ? 'Filling' : st.usage > 0 ? 'Draining' : 'Steady';
-      setT(R.status, status);
-      if (R.log && st.logVer !== st.lv) {
-        st.lv = st.logVer;
-        R.log.innerHTML = st.log.length ? st.log.map((x) => '<li>' + esc(x) + '</li>').join('') : '<li>Waiting for the first change</li>';
-      }
-    }
-
-    function set(k, v) {
-      if (k === 'auto') st.auto = !!v;
-      else if (k === 'remote') st.remote = !!v;
-      else if (k === 'low') { st.low = v; if (st.high < st.low + 10) st.high = Math.min(100, st.low + 10); }
-      else if (k === 'high') { st.high = v; if (st.low > st.high - 10) st.low = Math.max(0, st.high - 10); }
-      else if (k === 'usage') st.usage = v;
-    }
-
+  /* scene: Remote farm, ESP32 water automation (the main portfolio's sceneWater) */
+  function sceneWater() {
+    let soil, tank, pump, pS, man, on;
     return {
-      speed: s.speed, stepMin: s.stepMin, render, set,
-      advance(mins) { let left = mins; while (left > 1e-9) { const d = Math.min(1, left); left -= d; stepTank(d); } },
-      ui: () => ({ v: { auto: st.auto, remote: st.remote, low: st.low, high: st.high, usage: st.usage }, lock: { remote: st.auto } })
+      cap: '<b>02</b> ESP32 water automation', hint: 'Tap the dashboard for manual pump',
+      status: ['Standby - switch the system on', 'Live - sensors read, ESP32 decides, pump follows'],
+      ticker: ['Capacitive soil probe', 'Ultrasonic tank depth', 'ESP32 threshold logic', 'Relay drives the DC pump', 'Valve feeds the drip line', 'Remote override from the dashboard'],
+      steps: ['Sensors read soil moisture and tank depth', 'ESP32 compares them with the set thresholds', 'Relay switches the pump and valve', 'Dashboard shows live data and remote override'],
+      init() { soil = 0.4; tank = 0.78; pump = 0; pS = 0; man = 0; on = 0; },
+      update(dt, E, t) {
+        if (man > 0) man -= dt;
+        if (E > 0.5) { if (soil < 0.35) on = 1; if (soil > 0.75) on = 0; } else on = 0;
+        pump = (on || man > 0) && tank > 0.05 ? 1 : 0;
+        pS = dt > 0 ? pS + (pump - pS) * Math.min(1, dt * 4) : pump;
+        soil = clamp(soil + dt * (pump * 0.09 - (E > 0.05 ? 0.03 : 0.008)), 0, 1);
+        tank = clamp(tank + dt * (pump ? -0.025 : 0.012), 0, 1);
+      },
+      draw(E, t) {
+        const g = Y(0.86);
+        line(0, g, W, g, 'rgba(255,255,255,0.22)', 1.5);
+        // soil bed
+        const sg = c.createLinearGradient(0, g, 0, Y(0.97)); sg.addColorStop(0, 'rgba(255,60,60,' + (0.1 + 0.4 * soil) + ')'); sg.addColorStop(1, 'rgba(255,60,60,0.02)');
+        c.fillStyle = sg; c.fillRect(X(0.55), g, X(0.4), Y(0.1));
+        // tank
+        const tx = X(0.06), ty = Y(0.16), tw = X(0.18), th = Y(0.4), wy = ty + th * (1 - tank);
+        c.save(); c.beginPath(); c.rect(tx, ty, tw, th); c.clip();
+        c.beginPath(); c.moveTo(tx, ty + th); c.lineTo(tx, wy);
+        for (let x = 0; x <= tw; x += 6) c.lineTo(tx + x, wy + Math.sin(x * 0.08 + t * 2) * 2.2);
+        c.lineTo(tx + tw, ty + th); c.closePath(); c.fillStyle = 'rgba(255,255,255,0.13)'; c.fill(); c.restore();
+        box(tx, ty, tw, th, E, null, 0); txt('WATER TANK', tx + tw - 6, ty + th - 12 * sc, null, fs() - 1, 'right');
+        // ultrasonic sensor + waves
+        const ux = X(0.15), uy = Y(0.12);
+        box(ux - 10 * sc, uy - 5 * sc, 20 * sc, 10 * sc, E); txt('HC-SR04', ux + 14 * sc, uy - 14 * sc, null, fs(), 'left');
+        for (let i = 0; i < 3; i++) { const a = ((t * 0.9 + i / 3) % 1); const r = Math.max(0, 6 + a * (wy - uy)); c.beginPath(); c.arc(ux, uy + 5 * sc, r, Math.PI * 0.3, Math.PI * 0.7); c.strokeStyle = 'rgba(255,255,255,' + 0.5 * E * (1 - a) + ')'; c.lineWidth = 1.2; c.stroke(); }
+        // pipes
+        wire([P(0.15, 0.56), P(0.15, 0.7), P(0.285, 0.7)], E, t, { lv: pS, col: 'w', sp: 90 });
+        wire([P(0.375, 0.7), P(0.5, 0.7)], E, t, { lv: pS, col: 'w', sp: 90, n: 1 });
+        wire([P(0.56, 0.7), P(0.93, 0.7)], E, t, { lv: pS, col: 'w', sp: 90 });
+        // pump
+        const pxx = X(0.33), pyy = Y(0.7), pr = 19 * sc;
+        circ(pxx, pyy, pr, 'rgba(255,80,80,' + (0.55 + 0.4 * pS) + ')', 1.6, 'rgba(255,40,40,' + (0.05 + 0.12 * pS) + ')');
+        c.save(); c.translate(pxx, pyy); c.rotate(t * 9 * pS + (sim.still ? 0.5 : 0)); c.beginPath(); for (let i = 0; i < 4; i++) { c.moveTo(0, 0); c.lineTo(Math.cos(i * TAU / 4) * pr * 0.75, Math.sin(i * TAU / 4) * pr * 0.75); } c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2; c.stroke(); c.restore();
+        txt('PUMP', pxx, pyy + pr + 11 * sc);
+        // valve
+        const vx = X(0.53), vy = Y(0.7), vs = 9 * sc;
+        c.beginPath(); c.moveTo(vx - vs, vy - vs); c.lineTo(vx + vs, vy + vs); c.lineTo(vx + vs, vy - vs); c.lineTo(vx - vs, vy + vs); c.closePath(); c.fillStyle = 'rgba(255,40,40,' + (0.08 + 0.3 * pS) + ')'; c.fill(); c.strokeStyle = 'rgba(255,80,80,0.9)'; c.lineWidth = 1.5; c.stroke();
+        line(vx, vy, vx, vy - 15 * sc, 'rgba(255,255,255,0.6)', 1.5); txt('VALVE', vx, vy + 22 * sc);
+        // drips + plants
+        [0.62, 0.72, 0.82].forEach((fx, i) => {
+          const x = X(fx);
+          if (pS > 0.2) { const a = ((t * 1.3 + i * 0.33) % 1), y = lerp(Y(0.72), g - 2, a * a); glow(x, y, 3 * sc, 'w', pS * (1 - a * 0.3)); }
+          const h = (7 + soil * 22) * sc; line(x, g, x, g - h, 'rgba(255,255,255,0.45)', 1.5);
+          c.beginPath(); c.moveTo(x, g - h * 0.5); c.quadraticCurveTo(x + 9 * sc, g - h * 0.7, x + 11 * sc, g - h * 0.45); c.moveTo(x, g - h * 0.7); c.quadraticCurveTo(x - 9 * sc, g - h * 0.9, x - 11 * sc, g - h * 0.65); c.strokeStyle = 'rgba(255,255,255,0.4)'; c.stroke();
+        });
+        // soil probe
+        const sx = X(0.88);
+        box(sx - 4 * sc, Y(0.78), 8 * sc, Y(0.14), E, null, 0.1);
+        glow(sx, Y(0.78), 5 * sc, 'r', 0.3 + 0.6 * E); txt('SOIL PROBE', sx, Y(0.97), null, fs());
+        wire([P(0.88, 0.78), P(0.88, 0.6), P(0.5, 0.6), P(0.5, 0.42)], E, t, { rev: true });
+        // ESP32
+        const ex = X(0.38), ey = Y(0.22), ew = X(0.15), eh = Y(0.2);
+        box(ex, ey, ew, eh, E, null, 0.08);
+        c.beginPath(); c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 1.2; for (let i = 1; i < 6; i++) { const px = ex + ew * i / 6; c.moveTo(px, ey); c.lineTo(px, ey - 5); c.moveTo(px, ey + eh); c.lineTo(px, ey + eh + 5); } c.stroke();
+        txt('ESP32', ex + ew / 2, ey + eh / 2 - 6, '#fff', Math.round(fs() * 1.25)); glow(ex + ew * 0.85, ey + eh * 0.78, 4 * sc, 'g', 0.15 + 0.75 * (E > 0.4 ? 0.6 + 0.4 * Math.sin(t * 7) : 0));
+        txt(on || man > 0 ? 'PUMP: ON' : 'PUMP: OFF', ex + ew / 2, ey + eh / 2 + 11 * sc, 'rgba(255,255,255,0.55)', fs() - 1);
+        wire([P(0.15, 0.1), P(0.15, 0.06), P(0.455, 0.06), P(0.455, 0.22)], E, t, { rev: true });
+        // relay
+        box(X(0.39), Y(0.5), X(0.07), Y(0.08), E); txt('RELAY', X(0.425), Y(0.5) + Y(0.04), null, fs() - 1); glow(X(0.455), Y(0.505), 4 * sc, 'r', 0.2 + 0.8 * pS);
+        wire([P(0.43, 0.42), P(0.43, 0.5)], E, t, { n: 1, sp: 60 });
+        wire([P(0.425, 0.58), P(0.425, 0.62), P(0.33, 0.62), P(0.33, 0.7 - 19 * sc / H)], E, t, { lv: pS });
+        // wifi + dashboard
+        const dx = X(0.7), dy = Y(0.12), dw = X(0.25), dh = Y(0.3);
+        for (let i = 0; i < 3; i++) { const a = ((t * 0.8 + i / 3) % 1); c.beginPath(); c.arc(X(0.54), Y(0.3), 8 + a * X(0.13), -0.7, 0.7); c.strokeStyle = 'rgba(255,255,255,' + 0.7 * E * (1 - a) + ')'; c.lineWidth = 1.5; c.stroke(); }
+        box(dx, dy, dw, dh, E, null, 0.03); txt('DASHBOARD', dx + dw / 2, dy - 9, null, fs());
+        const bw = dw - 20 * sc;
+        txt('SOIL', dx + 10 * sc, dy + dh * 0.2, null, fs() - 1, 'left'); c.fillStyle = 'rgba(255,255,255,0.08)'; c.fillRect(dx + 10 * sc, dy + dh * 0.28, bw, 5 * sc); c.fillStyle = 'rgba(255,70,70,0.9)'; c.fillRect(dx + 10 * sc, dy + dh * 0.28, bw * soil, 5 * sc);
+        txt('TANK', dx + 10 * sc, dy + dh * 0.46, null, fs() - 1, 'left'); c.fillStyle = 'rgba(255,255,255,0.08)'; c.fillRect(dx + 10 * sc, dy + dh * 0.54, bw, 5 * sc); c.fillStyle = 'rgba(255,255,255,0.8)'; c.fillRect(dx + 10 * sc, dy + dh * 0.54, bw * tank, 5 * sc);
+        const bY = dy + dh * 0.7, bH = dh * 0.22; box(dx + 10 * sc, bY, bw, bH, man > 0 ? 1 : E * 0.3, man > 0 ? '#fff' : null, man > 0 ? 0.25 : 0.03);
+        txt(man > 0 ? 'MANUAL: PUMP ON' : 'PUMP: AUTO', dx + dw / 2, bY + bH / 2 + 1, '#fff', fs() - 1);
+      },
+      meters(E, t) { return [{ l: 'SOIL MOISTURE', v: Math.round(soil * 100), u: '%' }, { l: 'TANK LEVEL', v: Math.round(tank * 100), u: '%' }, { l: 'PUMP', v: pump ? 'ON' : 'OFF', u: '' }]; },
+      stepIdx(E, t) { return pump ? 2 : [0, 1, 3][Math.floor(t * 0.7) % 3]; },
+      onPointer(x, y) { if (x > X(0.68) && y < Y(0.46)) { man = 3.5; if (!sim.still) burst(x, y, 12, 'r'); } }
     };
   }
+  const SCENES = { agri: sceneAgri, water: sceneWater };
 
-  // Keep every control in the panel in step with the model (ranges, switches, outputs).
-  function syncControls(box, u) {
-    box.querySelectorAll('[data-ctl]').forEach((el) => {
-      const k = el.getAttribute('data-ctl'), v = u.v[k];
-      if (el.tagName === 'INPUT') {
-        if (el.value !== String(v)) el.value = String(v);
-        const out = box.querySelector('[data-out="' + k + '"]');
-        if (out) setT(out, v + el.getAttribute('data-unit'));
-      } else {
-        setAttr(el, 'aria-checked', v ? 'true' : 'false');
-        el.disabled = !!u.lock[k];
-      }
-    });
-  }
-
-  function frame(ts) {
-    raf = 0;
-    if (!active) return;
-    const dt = lastTs ? clamp((ts - lastTs) / 1000, 0, 0.1) : 0;
-    lastTs = ts;
-    active.advance(dt * active.speed);
-    active.render(ts);
-    raf = requestAnimationFrame(frame);
-  }
-  function startLoop() {
-    if (!active || raf || reduceNow()) return;
-    lastTs = 0;
-    raf = requestAnimationFrame(frame);
-  }
-  function stopLoop() {
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
-    lastTs = 0;
+  function simHTML(d) {
+    const s = (SCENES[d.scene] || sceneAgri)();
+    const tk = s.ticker.map((t) => '<span>' + esc(t) + '</span><em>//</em>').join('');
+    return '<section class="pjs" aria-label="' + esc('Live model: ' + d.title) + '">' +
+      '<div class="pjs-head"><p class="pjs-cap">' + s.cap + '</p><p class="pjs-hint">' + esc(s.hint) + '</p></div>' +
+      '<div class="pjs-stage"><canvas class="pjs-cv" role="img" aria-label="' + esc('Interactive animated model: ' + d.title) + '"></canvas></div>' +
+      '<div class="pjs-row"><button type="button" class="pjs-switch" aria-pressed="false"><span class="pjs-track"><span class="pjs-knob"></span></span><span class="pjs-lbl-off">Energise</span><span class="pjs-lbl-on">Live</span></button>' +
+      '<div class="pjs-meters">' + [0, 1, 2].map(() => '<div class="pjs-meter"><small></small><b>0<u></u></b></div>').join('') + '</div></div>' +
+      '<ul class="pjs-steps">' + s.steps.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
+      '<div class="pjs-ticker" aria-hidden="true"><div>' + tk + tk + '</div></div>' +
+      '<p class="pjs-status" aria-live="polite">' + esc(s.status[0]) + '</p></section>';
   }
 
-  function mountSim(d) {
-    stopLoop();
-    active = null;
-    const s = d.sim, box = page.querySelector('.pj-sim');
-    if (!s || !box) return;
-    const eng = s.kind === 'tank' ? makeTank(box, s) : makeField(box, s);
-    const reduce = reduceNow();
-    box.querySelector('.pj-sim-live-t').textContent = reduce ? 'Step mode' : 'Live';
-    box.querySelector('.pj-sim-step').hidden = !reduce;
-    box.addEventListener('click', (e) => {
-      const sw = e.target.closest('button[data-ctl]');
-      if (sw) eng.set(sw.getAttribute('data-ctl'), sw.getAttribute('aria-checked') !== 'true');
-      else if (e.target.closest('.pj-sim-step')) eng.advance(s.stepMin);
-      else return;
-      eng.render(performance.now());
-      syncControls(box, eng.ui());
-    });
-    box.addEventListener('input', (e) => {
-      const r = e.target.closest('input[data-ctl]');
-      if (!r) return;
-      eng.set(r.getAttribute('data-ctl'), Number(r.value));
-      eng.render(performance.now());
-      syncControls(box, eng.ui());
-    });
-    eng.render(performance.now());
-    syncControls(box, eng.ui());
-    active = eng;
-    startLoop();
+  // Mount after the page has been filled: start the model, or draw its settled state when reduced motion is on.
+  function simMount(d) {
+    simStop();
+    const root = page.querySelector('.pjs');
+    if (!root) return;
+    sim.root = root; sim.stage = root.querySelector('.pjs-stage'); sim.cv = root.querySelector('.pjs-cv'); sim.sw = root.querySelector('.pjs-switch');
+    sim.stat = root.querySelector('.pjs-status');
+    sim.meterEls = Array.from(root.querySelectorAll('.pjs-meter b')); sim.stepEls = Array.from(root.querySelectorAll('.pjs-steps li'));
+    c = sim.cv.getContext('2d');
+    sim.scene = (SCENES[d.scene] || sceneAgri)();
+    sim.E = 0; sim.target = 0; sim.t = 0; sim.touched = false; sim.flash = 0; sim.stepI = -2; sim.mt = 0; sim.visible = true;
+    sim.still = reduceNow();
+    sparks.length = 0;
+    sim.scene.init();
+    simFit();
+    sim.ro = new ResizeObserver(() => { simFit(); if (sim.still) renderStill(); });
+    sim.ro.observe(sim.stage);
+    sim.io = new IntersectionObserver((en) => { sim.visible = en[0].isIntersecting; if (sim.visible) simKick(); }, { threshold: 0.02 });
+    sim.io.observe(sim.stage);
+    sim.onStage = simPointer; sim.stage.addEventListener('pointerdown', sim.onStage);
+    sim.onSw = () => simSetTarget(sim.target ? 0 : 1, false); sim.sw.addEventListener('click', sim.onSw);
+    document.addEventListener('visibilitychange', simVis);
+    paintMeters(true);
+    sim.sw.classList.add('hint');
+    if (sim.still) { renderStill(); return; }
+    simKick();
+    sim.auto = setTimeout(() => { if (!sim.touched && sim.scene) simSetTarget(1, true); }, 1100);
+  }
+
+  // Pause: stop the loop, drop observers and listeners. Called when the page closes.
+  function simStop() {
+    cancelAnimationFrame(sim.raf); sim.raf = 0; clearTimeout(sim.auto);
+    if (sim.ro) sim.ro.disconnect();
+    if (sim.io) sim.io.disconnect();
+    sim.ro = sim.io = null;
+    if (sim.stage && sim.onStage) sim.stage.removeEventListener('pointerdown', sim.onStage);
+    if (sim.sw && sim.onSw) sim.sw.removeEventListener('click', sim.onSw);
+    document.removeEventListener('visibilitychange', simVis);
+    sim.onStage = sim.onSw = null;
+    sim.scene = null; sim.root = sim.stage = sim.sw = sim.stat = null; sim.meterEls = []; sim.stepEls = [];
+    sparks.length = 0;
   }
 
   /* ---------- page shell ---------- */
@@ -7255,7 +7280,7 @@
     root.classList.add('cx-open');
     const show = () => page.classList.add('is-open');
     if (reduceNow()) show(); else requestAnimationFrame(() => requestAnimationFrame(show));
-    mountSim(d);
+    simMount(d);
     const closeBtn = page.querySelector('.pj-close');
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
@@ -7271,8 +7296,7 @@
 
   function close() {
     if (!page || page.hidden || page.inert) return;
-    stopLoop();
-    active = null;
+    simStop();
     page.inert = true;
     page.classList.remove('is-open');
     clearTimeout(closeTimer);
@@ -7301,7 +7325,7 @@
     else if (!e.shiftKey && (cur === last || outside)) { e.preventDefault(); first.focus(); }
   }
 
-  /* ---------- project cards: "More info" flips the card, then the page opens ---------- */
+  /* ---------- project cards: a tap on the card or on More info flips it; the page opens only from "Open full details" ---------- */
   function setFlipped(card, on) {
     const front = card.querySelector('.pc-front'), back = card.querySelector('.pc-back'), more = card.querySelector('.pc-more');
     card.classList.toggle('is-flipped', on);
@@ -7310,24 +7334,23 @@
     if (back) back.inert = !on;
   }
 
-  function revealFromCard(card, index, more) {
-    if (flipping || !page) return;
+  // One flip at a time: ignore taps while the card is turning (reduced motion has no turn, so no wait).
+  function flipTo(card, on) {
+    if (!card || flipping || card.classList.contains('is-flipped') === on) return;
     document.querySelectorAll('.works-grid .project-card.is-flipped').forEach((c) => { if (c !== card) setFlipped(c, false); });
-    if (card.classList.contains('is-flipped')) { open(index, more); return; }
     const flipper = card.querySelector('.pc-flipper');
-    setFlipped(card, true);
-    if (!flipper || reduceNow()) { open(index, more); return; }
+    setFlipped(card, on);
+    if (!flipper || reduceNow()) return;
     flipping = true;
     let finished = false, timer = 0;
-    const onEnd = (e) => { if (e.target === flipper && e.propertyName === 'transform') finish(); };
     const finish = () => {
       if (finished) return;
       finished = true;
       clearTimeout(timer);
       flipper.removeEventListener('transitionend', onEnd);
       flipping = false;
-      open(index, more);
     };
+    const onEnd = (e) => { if (e.target === flipper && e.propertyName === 'transform') finish(); };
     flipper.addEventListener('transitionend', onEnd);
     timer = setTimeout(finish, FLIP_MS + 200);
   }
@@ -7340,17 +7363,23 @@
       const index = Number(card.getAttribute('data-project-index'));
       setFlipped(card, false);
       card.addEventListener('click', (e) => {
+        const openBtn = e.target.closest('.pc-open');
+        if (openBtn && card.contains(openBtn)) { open(index, openBtn); return; }
         if (e.target.closest('.pc-back')) {
-          const openBtn = e.target.closest('.pc-open');
-          if (openBtn) { open(index, openBtn); return; }
-          if (e.target.closest('.pc-close')) {
-            setFlipped(card, false);
+          // Flip back: the Flip back button or a tap on the back face.
+          if (card.classList.contains('is-flipped') && !flipping) {
+            flipTo(card, false);
             const more = card.querySelector('.pc-more');
             if (more) more.focus({ preventScroll: true });
           }
           return;
         }
-        if (e.target.closest('.pc-more')) revealFromCard(card, index, card.querySelector('.pc-more'));
+        // Front face: a tap anywhere on the card or on More info flips it. Keyboard Enter or Space on More info comes through here as a click.
+        if (!card.classList.contains('is-flipped') && !flipping) {
+          flipTo(card, true);
+          const oc = card.querySelector('.pc-open');
+          if (oc) oc.focus({ preventScroll: true });
+        }
       });
     });
   }
