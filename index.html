@@ -3056,7 +3056,7 @@
     .intern-card .intern-btn-icon { color: #000; font-weight: 500; font-size: 20px; }
 
     @media (min-width: 900px) {
-      .internships-grid .intern-card:nth-child(2), .works-grid .intern-card:nth-child(2) { margin-top: 46px; }
+      .internships-grid .intern-card:nth-child(2) { margin-top: 46px; }
     }
     @media (max-width: 768px) {
       .intern-card { --cut: 18px; padding: 22px 16px 16px; min-height: auto; --imgh: 180px; }
@@ -3138,9 +3138,15 @@
 
     /* ---------- project cards: glass panel that opens the project page ---------- */
     .intern-card.project-card {
-      display: block; position: relative; padding: 0; min-height: 0; clip-path: none;
+      display: block; position: relative; padding: 0; min-height: 0; clip-path: none; height: 100%;
+      perspective: 1400px;
       background: none !important; border: 0 !important; box-shadow: none !important;
     }
+    .intern-card.project-card .pc-flipper {
+      display: grid; height: 100%; transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intern-card.project-card.is-flipped .pc-flipper { transform: rotateY(180deg); }
     .intern-card.project-card.reveal-item,
     .intern-card.project-card.reveal-item.revealed,
     .intern-card.project-card.reveal-item.settled { clip-path: none; }
@@ -3152,9 +3158,10 @@
     }
     .intern-card.project-card:hover::before { opacity: 1; }
     .intern-card.project-card .pc-face {
-      position: relative; isolation: isolate; overflow: hidden; height: 100%;
+      position: relative; isolation: isolate; overflow: hidden; height: 100%; grid-area: 1 / 1;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
       display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; box-sizing: border-box;
-      min-height: 420px; padding: 28px 28px 26px; border-radius: 4px;
+      min-height: 440px; padding: 28px 28px 26px; border-radius: 4px;
       border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 255, 255, 0.34);
       background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 45%, rgba(0, 0, 0, 0.35));
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.6);
@@ -3182,10 +3189,21 @@
       font-family: var(--font-family); font-size: 12px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
-    .intern-card.project-card .pc-open { margin-top: 22px; background: var(--primary); border-color: var(--primary); color: #000; }
+    .intern-card.project-card .pc-open, .intern-card.project-card .pc-more { margin-top: 22px; background: var(--primary); border-color: var(--primary); color: #000; }
     .intern-card.project-card .pc-open::after { content: "\2192"; font-size: 16px; line-height: 1; }
-    .intern-card.project-card .pc-open:hover, .intern-card.project-card .pc-open:focus-visible { background: #fff; border-color: #fff; color: #000; outline: none; }
-    .intern-card.project-card .pc-open:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
+    .intern-card.project-card .pc-open:hover, .intern-card.project-card .pc-open:focus-visible,
+    .intern-card.project-card .pc-more:hover, .intern-card.project-card .pc-more:focus-visible { background: #fff; border-color: #fff; color: #000; outline: none; }
+    .intern-card.project-card .pc-open:focus-visible, .intern-card.project-card .pc-more:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
+    .intern-card.project-card .pc-back { transform: rotateY(180deg); }
+    .intern-card.project-card .pc-back-title {
+      margin: 0 0 14px; max-width: 92%; color: #fff;
+      font-family: var(--second-family); font-weight: 900; font-size: clamp(26px, 2.6vw, 32px); line-height: 1; text-transform: uppercase;
+    }
+    .intern-card.project-card .pc-back .intern-desc { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
+    .intern-card.project-card .pc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .intern-card.project-card .pc-actions .pc-open { margin-top: 0; }
+    .intern-card.project-card .pc-btn-ghost { background: transparent; }
+    .intern-card.project-card .pc-btn-ghost:hover, .intern-card.project-card .pc-btn-ghost:focus-visible { background: rgba(255, 255, 255, 0.12); border-color: #fff; outline: none; }
     @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
       .intern-card.project-card:hover {
         transform: perspective(1200px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
@@ -3198,7 +3216,7 @@
       .intern-card.project-card .intern-title { font-size: 30px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .intern-card.project-card .pc-btn, .intern-card.project-card .pc-face, .intern-card.project-card::before { transition: none; }
+      .intern-card.project-card .pc-btn, .intern-card.project-card .pc-face, .intern-card.project-card .pc-flipper, .intern-card.project-card::before { transition: none; }
     }
 
     /* ---------- project page: data-driven, two layouts (style "gate" or "cinematic") ---------- */
@@ -3308,6 +3326,70 @@
     .pj-facts > div + div { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, 0.2); }
     .pj-facts dt { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
     .pj-facts dd { margin: 8px 0 0; font-family: var(--second-family); font-weight: 600; font-size: 20px; line-height: 1.1; text-transform: uppercase; }
+
+    /* live model: SVG stage, controls and readouts (both project pages) */
+    .pj-sim {
+      position: relative; margin-top: 44px; padding: 22px; text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+    .pj-sim [hidden] { display: none !important; }
+    .pj-sim-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+    .pj-sim-k { margin: 0; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; }
+    .pj-sim-live { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-family); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+    .pj-sim-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: cxLed 1.4s ease-in-out infinite; }
+    .pj-sim-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .pj-stage { margin: 0; }
+    .pj-svg { display: block; width: 100%; height: auto; background: #050505; border: 1px solid rgba(255, 0, 0, 0.25); }
+    .pj-svg-t { font-family: var(--font-family); font-size: 13px; letter-spacing: 0.08em; fill: rgba(255, 255, 255, 0.6); }
+    .pj-svg-v { font-family: var(--second-family); font-weight: 700; font-size: 20px; fill: #fff; }
+    .pj-svg-big { font-family: var(--second-family); font-weight: 900; font-size: 56px; fill: #fff; }
+    .pj-frame { fill: rgba(255, 255, 255, 0.03); stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.5; }
+    .pj-pipe { fill: rgba(255, 255, 255, 0.22); }
+    .pj-pipe-s { stroke: rgba(255, 255, 255, 0.4); stroke-width: 6; fill: none; }
+    .pj-thr { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .pj-spark { fill: none; stroke: var(--primary); stroke-width: 2; }
+    .pj-stem { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+    .pj-leaf { fill: currentColor; }
+    .pj-svg circle { fill: #8fd3ff; }
+    .pj-flow { fill: none; stroke: var(--primary); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 6 16; }
+    .pj-pump { stroke-width: 2; }
+    .pj-blades line { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+    .pj-cap { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.6); }
+    .pj-sim-side { display: grid; gap: 18px; }
+    .pj-ctrls { display: grid; gap: 12px; }
+    .pj-sw {
+      display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; cursor: pointer; text-align: left;
+      background: none; border: 0; color: #fff;
+      font-family: var(--font-family); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .pj-sw:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pj-sw:focus-visible { outline: none; box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; border-radius: 999px; }
+    .pj-sw-track { position: relative; flex: none; width: 52px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); transition: background 0.25s, border-color 0.25s; }
+    .pj-sw-track i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.25s; }
+    .pj-sw[aria-checked="true"] .pj-sw-track { background: var(--primary); border-color: var(--primary); }
+    .pj-sw[aria-checked="true"] .pj-sw-track i { transform: translateX(24px); background: #000; }
+    .pj-range { display: grid; gap: 8px; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+    .pj-range-top { display: flex; justify-content: space-between; gap: 12px; }
+    .pj-range output { color: #fff; font-family: var(--second-family); font-weight: 700; font-size: 16px; letter-spacing: 0; }
+    .pj-range input[type="range"] { width: 100%; min-height: 28px; margin: 0; accent-color: var(--primary); }
+    .pj-ro { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, 0.3); }
+    .pj-ro > div { padding: 12px 14px 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .pj-ro dt { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+    .pj-ro dd { margin: 6px 0 0; font-family: var(--second-family); font-weight: 600; font-size: 20px; line-height: 1.1; text-transform: uppercase; color: #fff; }
+    .pj-ro dd.is-on { color: var(--primary); }
+    .pj-log { margin: 10px 0 0; padding: 0; list-style: none; font-family: var(--font-family); font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+    .pj-log li { padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+    .pj-sim-step { margin-top: 18px; }
+    .pj-cinematic .pj-sim-grid { text-align: left; }
+    @media (min-width: 761px) {
+      .pj-cinematic .pj-sim-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+    }
+    @media (max-width: 760px) {
+      .pj-sim { padding: 16px; margin-top: 36px; }
+      .pj-sim-k { font-size: 11px; }
+      .pj-ro dd { font-size: 17px; }
+    }
 
     /* tablet */
     @media (max-width: 1199px) and (min-width: 761px) {
@@ -4507,21 +4589,47 @@
           
           <!-- Project 1: The Future of Agriculture: Innovations (opens the project page, style gate) -->
           <div class="intern-card project-card reveal-item" data-project-index="0">
-            <div class="pc-face">
-              <span class="cx-idx" aria-hidden="true">01</span>
-              <h3 class="intern-title">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
-              <p class="pc-year">Completed 2025</p>
-              <button type="button" class="pc-btn pc-open" aria-haspopup="dialog" aria-controls="pjPage">Open project</button>
+            <div class="pc-flipper">
+              <div class="pc-face pc-front">
+                <span class="cx-idx" aria-hidden="true">01</span>
+                <h3 class="intern-title">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
+                <p class="pc-year">Completed 2025</p>
+                <button type="button" class="pc-btn pc-more" aria-expanded="false" aria-controls="pc-back-1">More info</button>
+              </div>
+              <div class="pc-face pc-back" id="pc-back-1">
+                <h3 class="pc-back-title">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
+                <p class="intern-desc">
+                  Sustainable agricultural system integrating organic manure preparation, relay-based animal deterrent systems,
+                  and solar-powered UV insect trapping to eliminate toxic chemical pesticides and promote eco-friendly farming.
+                </p>
+                <div class="pc-actions">
+                  <button type="button" class="pc-btn pc-open" aria-haspopup="dialog" aria-controls="pjPage">Open full details</button>
+                  <button type="button" class="pc-btn pc-btn-ghost pc-close">Flip back</button>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- Project 2: Remote Farm Automation (opens the project page, style cinematic) -->
           <div class="intern-card project-card reveal-item" data-project-index="1">
-            <div class="pc-face">
-              <span class="cx-idx" aria-hidden="true">02</span>
-              <h3 class="intern-title">REMOTE FARM AUTOMATION &amp; WATER MONITORING</h3>
-              <p class="pc-year">Completed 2026</p>
-              <button type="button" class="pc-btn pc-open" aria-haspopup="dialog" aria-controls="pjPage">Open project</button>
+            <div class="pc-flipper">
+              <div class="pc-face pc-front">
+                <span class="cx-idx" aria-hidden="true">02</span>
+                <h3 class="intern-title">REMOTE FARM AUTOMATION &amp; WATER MONITORING</h3>
+                <p class="pc-year">Completed 2026</p>
+                <button type="button" class="pc-btn pc-more" aria-expanded="false" aria-controls="pc-back-2">More info</button>
+              </div>
+              <div class="pc-face pc-back" id="pc-back-2">
+                <h3 class="pc-back-title">REMOTE FARM AUTOMATION &amp; WATER MONITORING</h3>
+                <p class="intern-desc">
+                  Automated remote water supply management using soil condition &amp; water level sensors.
+                  Arduino/ESP32 microcontroller transmits data to users, allowing remote control of pumps and valves to prevent water wastage.
+                </p>
+                <div class="pc-actions">
+                  <button type="button" class="pc-btn pc-open" aria-haspopup="dialog" aria-controls="pjPage">Open full details</button>
+                  <button type="button" class="pc-btn pc-btn-ghost pc-close">Flip back</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -6375,7 +6483,12 @@
           { k: "CORE TECH", v: "Solar PV, Relay Control, UV Pest Trap, PIR Sensors" },
           { k: "STATUS", v: "Field Prototype Validated" },
           { k: "IMPACT", v: "Zero Chemical Runoff / Autonomous Off-Grid" }
-        ]
+        ],
+        sim: {
+          kind: "field", label: "Live field simulation",
+          caption: "Sprinkler irrigation, soil moisture and crop growth. Move the sliders or flip the switches.",
+          moisture0: 42, growth0: 30, auto: true, pump: false, threshold: 35, temp: 28, speed: 8, stepMin: 60
+        }
       },
       {
         badge: "PROJECT-02",
@@ -6397,7 +6510,12 @@
           { k: "TELEMETRY", v: "Wi-Fi / LoRa & Web-Based Remote Telemetry" },
           { k: "ACTUATION", v: "High-Current Relays, Solenoid Valves, Submersible Pump" },
           { k: "EFFICIENCY", v: "Substantial Reduction in Water & Energy Loss" }
-        ]
+        ],
+        sim: {
+          kind: "tank", label: "Live tank simulation",
+          caption: "Water tank with a level sensor, threshold pump control and remote override.",
+          capacity: 1000, level0: 55, flow: 30, auto: true, remote: false, low: 35, high: 85, usage: 6, speed: 1, stepMin: 10
+        }
       }
     ];
 
@@ -6686,17 +6804,27 @@
     });
 
 /* ===== PROJECT PAGE =====
-   Data-driven project page. Each entry in projectsData sets its layout with style: "gate" or "cinematic".
-   The report button appears only when the entry has a report link. */
+   Data-driven project page. Each entry in projectsData sets its layout (style: "gate" or "cinematic"),
+   its report link, and an optional live model (sim: kind "field" or "tank").
+   "More info" flips the card first; the project page opens after the flip has finished.
+   The live model runs only while the page is open, and steps by hand when reduced motion is on. */
 (function () {
   'use strict';
   const root = document.documentElement;
   const reduceNow = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const pad2 = (n) => (n < 10 ? '0' : '') + n;
-  const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const hexRGB = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => {
+    const A = hexRGB(a), B = hexRGB(b), k = clamp(t, 0, 1);
+    return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',') + ')';
+  };
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
   const CLOSE_MS = 450;
-  let page = null, lastTrigger = null, closeTimer = 0, inerted = [];
+  const FLIP_MS = 800;
+  let page = null, lastTrigger = null, closeTimer = 0, inerted = [], flipping = false;
+  let active = null, raf = 0, lastTs = 0;
 
   const bulletsHTML = (d) => '<ul class="pj-bullets">' + d.bullets.map((b) => '<li>' + esc(b) + '</li>').join('') + '</ul>';
   const reportHTML = (d) => (d.report ? '<a class="pj-btn pj-pdf" href="' + esc(d.report) + '"' + (d.reportNewTab ? ' target="_blank" rel="noopener"' : ' download') + '>Project report (PDF)</a>' : '');
@@ -6708,6 +6836,105 @@
     return '<header class="pj-top">' + crumb +
       '<div class="pj-top-r">' + (style === 'cinematic' ? reportHTML(d) : '') +
       '<button type="button" class="pj-btn pj-close">&times;&nbsp; Close</button></div></header>';
+  }
+
+  /* ---------- live model markup ---------- */
+  const ctlSwitch = (id, label, on, locked) =>
+    '<button type="button" class="pj-sw" role="switch" data-ctl="' + id + '" aria-checked="' + (on ? 'true' : 'false') + '"' + (locked ? ' disabled' : '') + '>' +
+      '<span class="pj-sw-track" aria-hidden="true"><i></i></span><span class="pj-sw-label">' + esc(label) + '</span></button>';
+  const ctlRange = (id, label, min, max, step, val, unit) =>
+    '<label class="pj-range"><span class="pj-range-top"><span>' + esc(label) + '</span><output data-out="' + id + '">' + val + esc(unit) + '</output></span>' +
+      '<input type="range" data-ctl="' + id + '" data-unit="' + esc(unit) + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
+  const ro = (k, label) => '<div><dt>' + esc(label) + '</dt><dd data-ro="' + k + '">--</dd></div>';
+
+  const FIELD_BANDS = [60, 132, 204, 276];
+  function fieldSVG() {
+    let bands = '', plants = '', drops = '';
+    FIELD_BANDS.forEach((y) => { bands += '<rect data-el="band" x="40" y="' + y + '" width="430" height="64"/>'; });
+    FIELD_BANDS.forEach((y) => {
+      for (let c = 0; c < 7; c++) {
+        const x = (40 + 430 * (c + 0.5) / 7).toFixed(1);
+        plants += '<g transform="translate(' + x + ' ' + (y + 58) + ')"><g data-el="grow">' +
+          '<path class="pj-stem" d="M0 0V-40"/><path class="pj-leaf" d="M0 -22Q-12 -31 -16 -21Q-4 -18 0 -22Z"/>' +
+          '<path class="pj-leaf" d="M0 -31Q12 -40 16 -30Q4 -27 0 -31Z"/></g></g>';
+      }
+    });
+    for (let i = 0; i < 36; i++) drops += '<circle data-el="drop" r="2.4" cx="' + (48 + ((i * 97) % 414)) + '" cy="60"/>';
+    return '<svg class="pj-svg" viewBox="0 0 640 400" role="img" aria-label="Field model with sprinkler line, soil moisture gauge and crop growth">' +
+      '<defs><linearGradient id="pjGaugeG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#5c0000"/></linearGradient></defs>' +
+      '<text class="pj-svg-t" x="40" y="34">Sprinkler line</text>' +
+      '<rect class="pj-pipe" x="40" y="42" width="430" height="6"/>' +
+      '<g>' + bands + '</g><g>' + plants + '</g><g>' + drops + '</g>' +
+      '<text class="pj-svg-t" x="500" y="34">Soil</text>' +
+      '<rect class="pj-frame" x="510" y="60" width="26" height="280"/>' +
+      '<rect data-el="gauge" x="510" y="340" width="26" height="0" fill="url(#pjGaugeG)"/>' +
+      '<line data-el="thr" class="pj-thr" x1="500" x2="546" y1="340" y2="340"/>' +
+      '<text data-el="thrT" class="pj-svg-t" x="556" y="340">35%</text>' +
+      '<text data-el="gval" class="pj-svg-v" x="523" y="372" text-anchor="middle">42%</text>' +
+      '<text class="pj-svg-t" x="40" y="352">Moisture, last 24 h</text>' +
+      '<rect class="pj-frame" x="40" y="358" width="430" height="30"/>' +
+      '<polyline data-el="spark" class="pj-spark" points=""/>' +
+      '</svg>';
+  }
+
+  function tankSVG(s) {
+    return '<svg class="pj-svg" viewBox="0 0 640 400" role="img" aria-label="Water tank model with level, pump and outflow">' +
+      '<defs><linearGradient id="pjWaterG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#5c0000"/></linearGradient></defs>' +
+      '<text class="pj-svg-t" x="210" y="30">Tank, ' + esc(s.capacity) + ' L model</text>' +
+      '<rect class="pj-frame" x="210" y="40" width="220" height="270" rx="16"/>' +
+      '<path data-el="water" fill="url(#pjWaterG)" d=""/>' +
+      '<line data-el="lowL" class="pj-thr" x1="210" x2="430" y1="200" y2="200"/>' +
+      '<line data-el="highL" class="pj-thr" x1="210" x2="430" y1="100" y2="100"/>' +
+      '<text data-el="lowT" class="pj-svg-t" x="440" y="200">Start</text>' +
+      '<text data-el="highT" class="pj-svg-t" x="440" y="100">Stop</text>' +
+      '<text data-el="lvlT" class="pj-svg-big" x="320" y="200" text-anchor="middle">55%</text>' +
+      '<text data-el="litT" class="pj-svg-v" x="320" y="234" text-anchor="middle">550 L</text>' +
+      '<rect class="pj-frame" x="20" y="300" width="96" height="60"/>' +
+      '<text class="pj-svg-t" x="68" y="336" text-anchor="middle">Source</text>' +
+      '<path class="pj-pipe-s" d="M116 330H126"/>' +
+      '<path data-el="inflow" class="pj-flow" d="M176 330H250V310"/>' +
+      '<circle data-el="pumpC" class="pj-pump" cx="150" cy="330" r="24"/>' +
+      '<g data-el="blades" class="pj-blades"><line x1="150" y1="312" x2="150" y2="348"/><line x1="132" y1="330" x2="168" y2="330"/></g>' +
+      '<text data-el="pumpT" class="pj-svg-t" x="150" y="380" text-anchor="middle">Pump off</text>' +
+      '<path data-el="outflow" class="pj-flow" d="M430 282H500"/>' +
+      '<rect class="pj-frame" x="500" y="248" width="130" height="68"/>' +
+      '<text class="pj-svg-t" x="565" y="272" text-anchor="middle">Field use</text>' +
+      '<text data-el="useT" class="pj-svg-v" x="565" y="300" text-anchor="middle">6 L/min</text>' +
+      '</svg>';
+  }
+
+  function simHTML(d) {
+    const s = d.sim;
+    if (!s) return '';
+    const isField = s.kind === 'field';
+    const controls = isField
+      ? ctlSwitch('auto', 'Auto irrigation', s.auto, false) +
+        ctlSwitch('pump', 'Manual pump (when auto is off)', s.pump, s.auto) +
+        ctlRange('threshold', 'Irrigate below soil moisture', 20, 60, 1, s.threshold, '%') +
+        ctlRange('temp', 'Air temperature', 18, 42, 1, s.temp, '°C')
+      : ctlSwitch('auto', 'Auto pump (by level)', s.auto, false) +
+        ctlSwitch('remote', 'Remote pump (when auto is off)', s.remote, s.auto) +
+        ctlRange('low', 'Start pump below level', 10, 60, 1, s.low, '%') +
+        ctlRange('high', 'Stop pump above level', 60, 100, 1, s.high, '%') +
+        ctlRange('usage', 'Water use', 0, 20, 1, s.usage, ' L/min');
+    const readouts = isField
+      ? ro('moisture', 'Soil moisture') + ro('growth', 'Crop growth') + ro('stage', 'Crop stage') + ro('health', 'Crop health') +
+        ro('pump', 'Pump') + ro('used', 'Water used') + ro('clock', 'Farm clock')
+      : ro('level', 'Tank level') + ro('water', 'Water in tank') + ro('pump', 'Pump') + ro('mode', 'Mode') + ro('net', 'Net flow') + ro('status', 'Tank status');
+    return '<section class="pj-sim pj-sim-' + s.kind + '" aria-label="' + esc(s.label) + '">' +
+      '<div class="pj-sim-head"><p class="pj-sim-k">' + esc(s.label) + '</p>' +
+        '<span class="pj-sim-live"><i aria-hidden="true"></i><span class="pj-sim-live-t">Live</span></span></div>' +
+      '<div class="pj-sim-grid">' +
+        '<figure class="pj-stage">' + (isField ? fieldSVG() : tankSVG(s)) +
+          '<figcaption class="pj-cap">' + esc(s.caption) + '</figcaption></figure>' +
+        '<div class="pj-sim-side">' +
+          '<div class="pj-ctrls">' + controls + '</div>' +
+          '<dl class="pj-ro">' + readouts + '</dl>' +
+          (isField ? '' : '<p class="pj-head">Event log</p><ol class="pj-log" data-ro="log"></ol>') +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="pj-btn pj-sim-step" hidden>Next step</button>' +
+    '</section>';
   }
 
   function gateHTML(d, index) {
@@ -6725,6 +6952,7 @@
         '<p class="pj-desc">' + esc(d.desc) + '</p>' +
         bulletsHTML(d) +
         (d.report ? '<div class="pj-actions">' + reportHTML(d) + '</div>' : '') +
+        simHTML(d) +
       '</main>' +
       '<aside class="pj-panel pj-right">' +
         '<p class="pj-head"><b>//</b> Details</p>' + specs +
@@ -6742,9 +6970,255 @@
         '<p class="pj-desc">' + esc(d.desc) + '</p>' +
         bulletsHTML(d) +
         '<dl class="pj-facts">' + facts + '</dl>' +
+        simHTML(d) +
       '</div></div>';
   }
 
+  /* ---------- live model engines (plain SVG and JS, no libraries) ---------- */
+  const roMap = (box) => {
+    const m = {};
+    box.querySelectorAll('[data-ro]').forEach((el) => { m[el.getAttribute('data-ro')] = el; });
+    return m;
+  };
+  const setT = (el, v) => { if (el && el.textContent !== String(v)) el.textContent = String(v); };
+  const setAttr = (el, n, v) => { if (el && el.getAttribute(n) !== String(v)) el.setAttribute(n, String(v)); };
+  const setRO = (el, text, on) => { setT(el, text); if (el) el.classList.toggle('is-on', !!on); };
+
+  // Field: soil moisture, sprinkler irrigation and crop growth. Speed is in sim minutes per real second.
+  function makeField(box, s) {
+    const one = (k) => box.querySelector('[data-el="' + k + '"]');
+    const all = (k) => Array.from(box.querySelectorAll('[data-el="' + k + '"]'));
+    const E = { gauge: one('gauge'), thr: one('thr'), thrT: one('thrT'), gval: one('gval'), spark: one('spark') };
+    const bands = all('band'), plants = all('grow'), drops = all('drop');
+    const R = roMap(box);
+    const st = {
+      m: s.moisture0, g: s.growth0, min: 6 * 60, auto: !!s.auto, pump: !!s.pump,
+      thr: s.threshold, temp: s.temp, used: 0, hist: [s.moisture0], sinceHist: 0, histVer: 0, hv: -1
+    };
+
+    function stepField(dt) {
+      const h = (st.min / 60) % 24;
+      const sun = Math.max(0, Math.sin(Math.PI * (h - 6) / 12));
+      if (st.auto) { if (st.m < st.thr) st.pump = true; else if (st.m > st.thr + 12) st.pump = false; }
+      const evap = (0.008 + 0.0009 * (st.temp - 18)) * (0.25 + 0.75 * sun);
+      st.m = clamp(st.m + (st.pump ? 0.35 : 0) * dt - evap * dt, 0, 100);
+      if (st.pump) st.used += 4 * dt;
+      const rate = st.m >= 35 && st.m <= 75 ? 0.012 : st.m < 20 ? -0.03 : st.m > 85 ? -0.012 : 0.003;
+      st.g = clamp(st.g + rate * dt, 0, 100);
+      st.min += dt;
+      st.sinceHist += dt;
+      if (st.sinceHist >= 10) {
+        st.sinceHist = 0;
+        st.hist.push(st.m);
+        if (st.hist.length > 144) st.hist.shift();
+        st.histVer++;
+      }
+    }
+
+    function render(now) {
+      const t = now / 1000, m = st.m;
+      const bandCol = mix('#6b4a2b', '#1e1409', m / 80);
+      bands.forEach((el) => setAttr(el, 'fill', bandCol));
+      const sc = (0.35 + 0.65 * st.g / 100).toFixed(3);
+      const leafCol = mix('#b08a4a', '#3fa34d', (m - 15) / 25);
+      plants.forEach((el) => { setAttr(el, 'transform', 'scale(' + sc + ')'); setAttr(el, 'color', leafCol); });
+      drops.forEach((el, i) => {
+        setAttr(el, 'cy', (60 + ((t * 120 + i * 37) % 280)).toFixed(1));
+        setAttr(el, 'opacity', st.pump ? '0.9' : '0');
+      });
+      const h = m / 100 * 280;
+      setAttr(E.gauge, 'y', (340 - h).toFixed(1));
+      setAttr(E.gauge, 'height', h.toFixed(1));
+      const ty = 340 - st.thr / 100 * 280;
+      setAttr(E.thr, 'y1', ty.toFixed(1));
+      setAttr(E.thr, 'y2', ty.toFixed(1));
+      setAttr(E.thrT, 'y', (ty + 5).toFixed(1));
+      setT(E.thrT, Math.round(st.thr) + '%');
+      setT(E.gval, Math.round(m) + '%');
+      if (st.hv !== st.histVer) {
+        st.hv = st.histVer;
+        setAttr(E.spark, 'points', st.hist.map((v, i) => (40 + i * 430 / 143).toFixed(1) + ',' + (388 - v / 100 * 30).toFixed(1)).join(' '));
+      }
+      const stage = st.g < 25 ? 'Seedling' : st.g < 55 ? 'Growing' : st.g < 85 ? 'Flowering' : 'Mature';
+      const health = m < 20 ? 'Dry stress' : m > 85 ? 'Waterlogged' : 'Healthy';
+      setT(R.moisture, Math.round(m) + '%');
+      setT(R.growth, Math.round(st.g) + '%');
+      setT(R.stage, stage);
+      setT(R.health, health);
+      setRO(R.pump, st.pump ? 'On' : 'Off', st.pump);
+      setT(R.used, Math.round(st.used) + ' L');
+      const mins = Math.floor(st.min % 1440), day = Math.floor(st.min / 1440) + 1;
+      setT(R.clock, 'Day ' + day + ' · ' + pad2(Math.floor(mins / 60)) + ':' + pad2(mins % 60));
+    }
+
+    function set(k, v) {
+      if (k === 'auto') st.auto = !!v;
+      else if (k === 'pump') { if (!st.auto) st.pump = !!v; }
+      else if (k === 'threshold') st.thr = v;
+      else if (k === 'temp') st.temp = v;
+    }
+
+    return {
+      speed: s.speed, stepMin: s.stepMin, render, set,
+      advance(mins) { let left = mins; while (left > 1e-9) { const d = Math.min(1, left); left -= d; stepField(d); } },
+      ui: () => ({ v: { auto: st.auto, pump: st.pump, threshold: st.thr, temp: st.temp }, lock: { pump: st.auto } })
+    };
+  }
+
+  // Tank: level sensor, pump by thresholds (auto) or by the remote switch, outflow to the field.
+  function makeTank(box, s) {
+    const one = (k) => box.querySelector('[data-el="' + k + '"]');
+    const E = {};
+    ['water', 'lowL', 'highL', 'lowT', 'highT', 'lvlT', 'litT', 'pumpC', 'blades', 'pumpT', 'inflow', 'outflow', 'useT'].forEach((k) => { E[k] = one(k); });
+    const R = roMap(box);
+    const cap = s.capacity;
+    const st = {
+      water: cap * s.level0 / 100, flow: s.flow, auto: !!s.auto, remote: !!s.remote,
+      low: s.low, high: s.high, usage: s.usage, pump: false, log: [], logVer: 0, lv: -1
+    };
+    st.pump = st.auto ? (st.water / cap * 100) <= st.low : st.remote;
+    const pct = () => st.water / cap * 100;
+    const yOf = (v) => 310 - v * 2.7;
+
+    function note(msg) {
+      st.log.unshift(msg);
+      if (st.log.length > 3) st.log.length = 3;
+      st.logVer++;
+    }
+
+    function stepTank(dt) {
+      const p = pct();
+      let want = st.pump;
+      if (st.auto) { if (p <= st.low) want = true; else if (p >= st.high) want = false; }
+      else want = st.remote;
+      if (want !== st.pump) { st.pump = want; note((want ? 'Pump on' : 'Pump off') + ' at ' + Math.round(p) + '%'); }
+      st.water = clamp(st.water + ((st.pump ? st.flow : 0) - st.usage) * dt, 0, cap);
+    }
+
+    function render(now) {
+      const t = now / 1000, p = pct();
+      const top = clamp(yOf(p), 44, 310);
+      let d = 'M212 ' + top.toFixed(1);
+      const amp = st.pump ? 4 : 1.5;
+      for (let i = 0; i < 8; i++) {
+        const xa = 212 + i * 27;
+        d += ' Q' + (xa + 13.5) + ' ' + (top + Math.sin(t * 3 + i * 0.9) * amp * 2).toFixed(1) + ' ' + (xa + 27) + ' ' + top.toFixed(1);
+      }
+      d += ' V310 H212 Z';
+      setAttr(E.water, 'd', d);
+      setAttr(E.lowL, 'y1', yOf(st.low).toFixed(1)); setAttr(E.lowL, 'y2', yOf(st.low).toFixed(1));
+      setAttr(E.highL, 'y1', yOf(st.high).toFixed(1)); setAttr(E.highL, 'y2', yOf(st.high).toFixed(1));
+      setAttr(E.lowT, 'y', (yOf(st.low) + 5).toFixed(1));
+      setAttr(E.highT, 'y', (yOf(st.high) + 5).toFixed(1));
+      setT(E.lowT, 'Start ' + st.low + '%');
+      setT(E.highT, 'Stop ' + st.high + '%');
+      setT(E.lvlT, Math.round(p) + '%');
+      setT(E.litT, Math.round(st.water) + ' L');
+      setAttr(E.pumpC, 'stroke', st.pump ? '#ff3b3b' : '#6a6a6a');
+      setAttr(E.pumpC, 'fill', st.pump ? '#2a0000' : '#0b0b0b');
+      setAttr(E.blades, 'transform', 'rotate(' + (st.pump ? (t * 300) % 360 : 0).toFixed(1) + ' 150 330)');
+      setT(E.pumpT, st.pump ? 'Pump on' : 'Pump off');
+      const dash = (-((t * 80) % 22)).toFixed(1);
+      setAttr(E.inflow, 'stroke-dashoffset', dash);
+      setAttr(E.inflow, 'stroke-opacity', st.pump ? '1' : '0.15');
+      setAttr(E.outflow, 'stroke-dashoffset', dash);
+      setAttr(E.outflow, 'stroke-opacity', st.usage > 0 ? '1' : '0.15');
+      setT(E.useT, Math.round(st.usage) + ' L/min');
+      setT(R.level, Math.round(p) + '%');
+      setT(R.water, Math.round(st.water) + ' L');
+      setRO(R.pump, st.pump ? 'On' : 'Off', st.pump);
+      setT(R.mode, st.auto ? 'Auto' : 'Remote');
+      const net = (st.pump ? st.flow : 0) - st.usage;
+      setT(R.net, (net >= 0 ? '+' : '') + Math.round(net) + ' L/min');
+      const status = p >= 99.5 ? 'Full' : p <= 0.5 ? 'Empty' : st.pump ? 'Filling' : st.usage > 0 ? 'Draining' : 'Steady';
+      setT(R.status, status);
+      if (R.log && st.logVer !== st.lv) {
+        st.lv = st.logVer;
+        R.log.innerHTML = st.log.length ? st.log.map((x) => '<li>' + esc(x) + '</li>').join('') : '<li>Waiting for the first change</li>';
+      }
+    }
+
+    function set(k, v) {
+      if (k === 'auto') st.auto = !!v;
+      else if (k === 'remote') st.remote = !!v;
+      else if (k === 'low') { st.low = v; if (st.high < st.low + 10) st.high = Math.min(100, st.low + 10); }
+      else if (k === 'high') { st.high = v; if (st.low > st.high - 10) st.low = Math.max(0, st.high - 10); }
+      else if (k === 'usage') st.usage = v;
+    }
+
+    return {
+      speed: s.speed, stepMin: s.stepMin, render, set,
+      advance(mins) { let left = mins; while (left > 1e-9) { const d = Math.min(1, left); left -= d; stepTank(d); } },
+      ui: () => ({ v: { auto: st.auto, remote: st.remote, low: st.low, high: st.high, usage: st.usage }, lock: { remote: st.auto } })
+    };
+  }
+
+  // Keep every control in the panel in step with the model (ranges, switches, outputs).
+  function syncControls(box, u) {
+    box.querySelectorAll('[data-ctl]').forEach((el) => {
+      const k = el.getAttribute('data-ctl'), v = u.v[k];
+      if (el.tagName === 'INPUT') {
+        if (el.value !== String(v)) el.value = String(v);
+        const out = box.querySelector('[data-out="' + k + '"]');
+        if (out) setT(out, v + el.getAttribute('data-unit'));
+      } else {
+        setAttr(el, 'aria-checked', v ? 'true' : 'false');
+        el.disabled = !!u.lock[k];
+      }
+    });
+  }
+
+  function frame(ts) {
+    raf = 0;
+    if (!active) return;
+    const dt = lastTs ? clamp((ts - lastTs) / 1000, 0, 0.1) : 0;
+    lastTs = ts;
+    active.advance(dt * active.speed);
+    active.render(ts);
+    raf = requestAnimationFrame(frame);
+  }
+  function startLoop() {
+    if (!active || raf || reduceNow()) return;
+    lastTs = 0;
+    raf = requestAnimationFrame(frame);
+  }
+  function stopLoop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    lastTs = 0;
+  }
+
+  function mountSim(d) {
+    stopLoop();
+    active = null;
+    const s = d.sim, box = page.querySelector('.pj-sim');
+    if (!s || !box) return;
+    const eng = s.kind === 'tank' ? makeTank(box, s) : makeField(box, s);
+    const reduce = reduceNow();
+    box.querySelector('.pj-sim-live-t').textContent = reduce ? 'Step mode' : 'Live';
+    box.querySelector('.pj-sim-step').hidden = !reduce;
+    box.addEventListener('click', (e) => {
+      const sw = e.target.closest('button[data-ctl]');
+      if (sw) eng.set(sw.getAttribute('data-ctl'), sw.getAttribute('aria-checked') !== 'true');
+      else if (e.target.closest('.pj-sim-step')) eng.advance(s.stepMin);
+      else return;
+      eng.render(performance.now());
+      syncControls(box, eng.ui());
+    });
+    box.addEventListener('input', (e) => {
+      const r = e.target.closest('input[data-ctl]');
+      if (!r) return;
+      eng.set(r.getAttribute('data-ctl'), Number(r.value));
+      eng.render(performance.now());
+      syncControls(box, eng.ui());
+    });
+    eng.render(performance.now());
+    syncControls(box, eng.ui());
+    active = eng;
+    startLoop();
+  }
+
+  /* ---------- page shell ---------- */
   function build() {
     page = document.createElement('div');
     page.id = 'pjPage';
@@ -6779,15 +7253,26 @@
       if (el !== page && el.tagName !== 'SCRIPT' && !el.inert) { el.inert = true; inerted.push(el); }
     });
     root.classList.add('cx-open');
-    if (window.soundFX && window.soundFX.btnClick) window.soundFX.btnClick();
     const show = () => page.classList.add('is-open');
     if (reduceNow()) show(); else requestAnimationFrame(() => requestAnimationFrame(show));
+    mountSim(d);
     const closeBtn = page.querySelector('.pj-close');
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
+  // Focus goes back to the trigger; if that is hidden behind a flipped card, use the card's "Open" button.
+  function focusReturn(t) {
+    if (!t || !document.contains(t)) return;
+    if (!t.closest('[inert]')) { t.focus({ preventScroll: true }); return; }
+    const card = t.closest('.project-card');
+    const fb = card && card.querySelector('.pc-open');
+    if (fb) fb.focus({ preventScroll: true });
+  }
+
   function close() {
     if (!page || page.hidden || page.inert) return;
+    stopLoop();
+    active = null;
     page.inert = true;
     page.classList.remove('is-open');
     clearTimeout(closeTimer);
@@ -6799,7 +7284,7 @@
       page.inert = false;
       const t = lastTrigger;
       lastTrigger = null;
-      if (t && document.contains(t)) t.focus({ preventScroll: true });
+      focusReturn(t);
     };
     if (reduceNow()) done(); else closeTimer = setTimeout(done, CLOSE_MS);
   }
@@ -6816,14 +7301,57 @@
     else if (!e.shiftKey && (cur === last || outside)) { e.preventDefault(); first.focus(); }
   }
 
+  /* ---------- project cards: "More info" flips the card, then the page opens ---------- */
+  function setFlipped(card, on) {
+    const front = card.querySelector('.pc-front'), back = card.querySelector('.pc-back'), more = card.querySelector('.pc-more');
+    card.classList.toggle('is-flipped', on);
+    if (more) more.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (front) front.inert = on;
+    if (back) back.inert = !on;
+  }
+
+  function revealFromCard(card, index, more) {
+    if (flipping || !page) return;
+    document.querySelectorAll('.works-grid .project-card.is-flipped').forEach((c) => { if (c !== card) setFlipped(c, false); });
+    if (card.classList.contains('is-flipped')) { open(index, more); return; }
+    const flipper = card.querySelector('.pc-flipper');
+    setFlipped(card, true);
+    if (!flipper || reduceNow()) { open(index, more); return; }
+    flipping = true;
+    let finished = false, timer = 0;
+    const onEnd = (e) => { if (e.target === flipper && e.propertyName === 'transform') finish(); };
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      flipper.removeEventListener('transitionend', onEnd);
+      flipping = false;
+      open(index, more);
+    };
+    flipper.addEventListener('transitionend', onEnd);
+    timer = setTimeout(finish, FLIP_MS + 200);
+  }
+
   function init() {
     const cards = Array.from(document.querySelectorAll('.works-grid .project-card'));
     if (!cards.length) return;
     build();
     cards.forEach((card) => {
       const index = Number(card.getAttribute('data-project-index'));
-      const btn = card.querySelector('.pc-open');
-      card.addEventListener('click', () => open(index, btn || card));
+      setFlipped(card, false);
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.pc-back')) {
+          const openBtn = e.target.closest('.pc-open');
+          if (openBtn) { open(index, openBtn); return; }
+          if (e.target.closest('.pc-close')) {
+            setFlipped(card, false);
+            const more = card.querySelector('.pc-more');
+            if (more) more.focus({ preventScroll: true });
+          }
+          return;
+        }
+        if (e.target.closest('.pc-more')) revealFromCard(card, index, card.querySelector('.pc-more'));
+      });
     });
   }
   init();
