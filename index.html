@@ -2659,8 +2659,7 @@
       letter-spacing: 0.004em;
     }
     /* All four section headings share one size: the Toolkit heading's (.statement-big). */
-    .statement-big, .works-title, .lab-huge-title { font-size: clamp(46px, 8.4vw, 140px); }
-    .contact-title { font-size: clamp(76px, 17vw, 280px); }
+    .statement-big, .works-title, .lab-huge-title, .contact-title { font-size: clamp(46px, 8.4vw, 140px); }
     .statement-big .red, .works-title span.red, .contact-title span.red { color: var(--primary); }
     .t-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
     .t-wi { display: inline-block; transform: translateY(108%); transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--wi, 0) * 70ms); }
@@ -2798,8 +2797,7 @@
       .chapter-hud { left: 2px; font-size: 8px; }
       .chapter-hud .hud-line { height: 60px; }
       [data-chapter]::before { font-size: 34vw; top: 14px; opacity: 0.8; }
-      .statement-big, .works-title, .lab-huge-title { font-size: clamp(42px, 13vw, 90px); }
-      .contact-title { font-size: clamp(66px, 22vw, 160px); }
+      .statement-big, .works-title, .lab-huge-title, .contact-title { font-size: clamp(42px, 13vw, 90px); }
     }
 
     /* ================= FIELD LAB (projects) ================= */
@@ -4304,6 +4302,7 @@
         </div>
 
         <!-- Hero Title & Subtitle -->
+        <span class="section-star" style="display: block; margin-bottom: 0;">*</span>
         <div class="hero-title-wrap">
           <div class="hero-title-scale" id="heroTitleScale">
             <h1 class="hero-title" id="heroTitle" aria-label="Hey, I'm Yash.">
@@ -4588,7 +4587,8 @@
          ========================================================== -->
     <section class="digital-section">
       <div class="site-container">
-        
+
+        <span class="section-star" style="align-self: flex-start; margin-bottom: 0;">*</span>
         <div class="font-mono text-red" style="width: 100%; text-align: left; font-size: 14px; letter-spacing: 0.1em; margin-bottom: 8px;">
           CH.04 — DISCIPLINE OVERRIDE
         </div>
@@ -4625,7 +4625,8 @@
         
         <div class="works-header reveal-item">
           <div>
-            <div class="font-mono text-red" style="font-size: 14px; margin-bottom: 8px;">CH.05 — PROJECTS: ACADEMIC BUILDS &amp; PROTOTYPES</div>
+            <span class="section-star" style="margin-bottom: 0;">*</span>
+            <div class="font-mono text-red" style="font-size: 14px; margin-bottom: 8px;">CH.05 — ACADEMIC BUILDS &amp; PROTOTYPES</div>
             <h2 class="works-title" aria-label="Projects and prototypes.">PROJECTS &amp; <br /><span class="red">PROTOTYPES</span><span class="red">.</span></h2>
           </div>
         </div>
@@ -4752,6 +4753,7 @@
       <div class="site-container" style="width: 100%;">
         
         <div class="lab-header reveal-item">
+          <span class="section-star" style="margin-bottom: 0;">*</span>
           <div class="lab-tag-lead">CH.06 — THE EXPERIENCE, CERTIFICATION AND ACHIEVEMENTS</div>
           <h2 class="lab-huge-title cert-heading">
             CERTIFICATES<span class="text-red">.</span>
@@ -4882,12 +4884,13 @@
     <section class="contact-section" id="contact">
       <div class="site-container">
         
+        <span class="section-star" style="margin-bottom: 0;">*</span>
         <div class="font-mono text-red" style="font-size: 14px; letter-spacing: 0.08em; margin-bottom: 12px;">
           CH.07 — INITIATE CONTACT
         </div>
 
         <h2 class="contact-title reveal-item" aria-label="Contact">
-          YOUR MOVE<span class="red">.</span>
+          YOUR <br /><span class="red">MOVE</span><span class="red">.</span>
         </h2>
 
         <p class="contact-subtitle reveal-item">
@@ -8912,12 +8915,12 @@
     // ---------- chapters / HUD ----------
     const chapters = [
       { id: 'hero', name: 'ABOUT' },
-      { id: 'skills', name: 'TOOLKIT' },
-      { id: 'internships', name: 'WORKSHOP' },
+      { id: 'skills', name: 'SKILLS' },
+      { id: 'internships', name: 'TRAINING' },
       { sel: '.digital-section', name: 'OVERRIDE' },
-      { id: 'works', name: 'BUILDS' },
-      { sel: '.lab-section', name: 'ACHIEVEMENTS' },
-      { id: 'contact', name: 'YOUR MOVE' }
+      { id: 'works', name: 'PROJECTS' },
+      { sel: '.lab-section', name: 'CERTIFICATION' },
+      { id: 'contact', name: 'CONTACT' }
     ].map((c, i) => {
       const el = c.id ? document.getElementById(c.id) : $(c.sel);
       if (el && i > 0) el.setAttribute('data-chapter', String(i + 1).padStart(2, '0'));
