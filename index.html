@@ -3224,6 +3224,24 @@
       .intern-card.project-card.is-flipped .pc-front { opacity: 0; visibility: hidden; }
     }
 
+    /* ---------- project cards: red dither reveal of the project image, under the glass front ---------- */
+    .intern-card.project-card .pc-front { background: none; }
+    .intern-card.project-card .pc-front::before {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 45%, rgba(0, 0, 0, 0.35));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .intern-card.project-card .pc-face > .pc-art { position: absolute; inset: 0; z-index: 0; margin: 0; overflow: hidden; pointer-events: none; }
+    .intern-card.project-card .pc-dither { position: absolute; inset: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+    .intern-card.project-card .pc-art::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.5) 40%, rgba(0, 0, 0, 0.88) 100%);
+    }
+    .intern-card.project-card .pc-face > .cx-idx { z-index: 2; }
+    .intern-card.project-card .pc-open { background: var(--primary); border-color: var(--primary); color: #000; font-weight: 600; }
+    .intern-card.project-card .pc-open::after { color: #000; }
+    .intern-card.project-card .pc-open:hover, .intern-card.project-card .pc-open:focus-visible { background: #fff; border-color: #fff; color: #000; }
+
     /* ---------- project page: data-driven, two layouts (style "gate" or "cinematic") ---------- */
     .pj {
       --gw: 400px; --pj-red: #ff0000;
@@ -4588,6 +4606,7 @@
           <div class="intern-card project-card reveal-item" data-project-index="0">
             <div class="pc-flipper">
               <div class="pc-face pc-front">
+                <div class="pc-art" aria-hidden="true"><canvas class="pc-dither" data-art="./projects/future-agriculture-prototype.jpg"></canvas></div>
                 <span class="cx-idx" aria-hidden="true">01</span>
                 <h3 class="intern-title">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
                 <p class="pc-year">Completed 2025</p>
@@ -4611,6 +4630,7 @@
           <div class="intern-card project-card reveal-item" data-project-index="1">
             <div class="pc-flipper">
               <div class="pc-face pc-front">
+                <div class="pc-art" aria-hidden="true"><canvas class="pc-dither" data-art="./projects/remote-farm-prototype.jpg"></canvas></div>
                 <span class="cx-idx" aria-hidden="true">02</span>
                 <h3 class="intern-title">REMOTE FARM AUTOMATION &amp; WATER MONITORING</h3>
                 <p class="pc-year">Completed 2026</p>
@@ -7384,6 +7404,122 @@
     });
   }
   init();
+})();
+
+/* ===== PROJECT CARDS: red dither reveal of the project image (canvas, ordered 4x4 Bayer dither) ===== */
+(function () {
+  'use strict';
+  const cards = Array.from(document.querySelectorAll('.works-grid .project-card'));
+  if (!cards.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hasIO = 'IntersectionObserver' in window;
+  const CELL = 3;                     // CSS px per dither cell
+  const DUR = 1400;                   // ms for the full sweep
+  const REST_A = 0.42, LIT_A = 0.9;   // alpha of the dim rest pattern and of the revealed red tone
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+  // Build the grid for the current size: luminance per cell, dither threshold and reveal order.
+  function layout(st) {
+    const cw = st.canvas.clientWidth, ch = st.canvas.clientHeight;
+    if (!st.img || !cw || !ch) return;
+    const w = Math.max(8, Math.round(cw / CELL)), h = Math.max(8, Math.round(ch / CELL));
+    if (w !== st.w || h !== st.h) {
+      st.w = w; st.h = h;
+      st.canvas.width = w; st.canvas.height = h;
+      st.out = st.ctx.createImageData(w, h);
+      st.px = new Uint32Array(st.out.data.buffer);
+      const off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      const octx = off.getContext('2d', { willReadFrequently: true });
+      const iw = st.img.naturalWidth, ih = st.img.naturalHeight, s = Math.max(w / iw, h / ih);
+      octx.drawImage(st.img, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
+      const d = octx.getImageData(0, 0, w, h).data;
+      const n = w * h;
+      st.lum = new Float32Array(n); st.thr = new Float32Array(n); st.rev = new Float32Array(n);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = y * w + x, k = i * 4;
+          const L = (0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]) / 255;
+          st.lum[i] = Math.min(1, Math.max(0, (L - 0.5) * 1.15 + 0.5));
+          const b = (BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+          st.thr[i] = b;
+          st.rev[i] = 0.7 * b + 0.3 * (x / w);   // ordered dither order, with a left-to-right sweep
+        }
+      }
+    }
+    draw(st, st.p);
+    play(st);
+  }
+
+  // p = 0: dim red dither of the photo. p = 1: clear red-tinted photo. Cells switch over in threshold order.
+  function draw(st, p) {
+    if (!st.lum) return;
+    const { lum, thr, rev, px } = st, n = st.w * st.h;
+    for (let i = 0; i < n; i++) {
+      const a = p >= rev[i] ? lum[i] * LIT_A : (lum[i] > thr[i] ? REST_A : 0);
+      px[i] = ((((a * 255) | 0) << 24) | 255);
+    }
+    st.ctx.putImageData(st.out, 0, 0);
+  }
+
+  function tick(st, now) {
+    st.raf = 0;
+    if (!st.visible) { st.last = 0; return; }   // paused while the card is off screen
+    if (!st.last) st.last = now;
+    st.t = Math.min(1, st.t + (now - st.last) / DUR);
+    st.last = now;
+    st.p = easeOut(st.t);
+    draw(st, st.p);
+    if (st.t < 1) st.raf = requestAnimationFrame((n) => tick(st, n));
+    else st.last = 0;
+  }
+
+  function play(st) {
+    if (st.raf || st.t >= 1 || !st.visible || !st.revealed || !st.lum) return;
+    st.last = 0;
+    st.raf = requestAnimationFrame((n) => tick(st, n));
+  }
+
+  function reveal(st) {
+    if (st.revealed || reduce.matches) return;   // reduced motion keeps the static dither
+    st.revealed = true;
+    play(st);
+  }
+
+  const states = new Map();
+  cards.forEach((card) => {
+    const canvas = card.querySelector('.pc-dither');
+    if (!canvas) return;
+    const st = {
+      card, canvas, ctx: canvas.getContext('2d'), img: null, w: 0, h: 0,
+      lum: null, thr: null, rev: null, out: null, px: null,
+      t: 0, p: 0, raf: 0, last: 0, visible: !hasIO, revealed: false
+    };
+    states.set(card, st);
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => { st.img = img; layout(st); };
+    img.src = canvas.getAttribute('data-art');
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => layout(st)).observe(canvas);
+    const go = () => reveal(st);
+    card.addEventListener('pointerenter', go);
+    card.addEventListener('pointerdown', go);   // tap on touch screens
+    card.addEventListener('focusin', go);
+  });
+
+  if (hasIO) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const st = states.get(e.target);
+        if (!st) return;
+        st.visible = e.isIntersecting;
+        if (st.visible && e.intersectionRatio >= 0.3) reveal(st);   // reveal when it scrolls into view
+        if (st.visible) play(st);
+      });
+    }, { threshold: [0, 0.3] });
+    states.forEach((st) => io.observe(st.card));
+  }
 })();
 
 /* ===== CARDS v2 engine ===== */
