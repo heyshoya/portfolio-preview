@@ -3581,6 +3581,44 @@
     @keyframes cxTick { to { transform: translateX(-50%); } }
     .cx-status { margin: 12px 0 0; font-family: var(--font-family); font-size: 11px; letter-spacing: 0.18em; color: var(--text-muted); text-transform: uppercase; }
 
+    /* BLUEPRINT REVEAL: frame lines and corner ticks draw in once the panel has opened, then each detail line sweeps and fades in. Transform and opacity only. */
+    .cx-bp { position: absolute; inset: clamp(8px, 1.2vw, 14px); z-index: 4; pointer-events: none; }
+    .cx-bp i, .cx-bp b { position: absolute; display: block; }
+    .cx-bp .l1, .cx-bp .l3 { left: 0; width: 100%; height: 1px; background: var(--primary); box-shadow: 0 0 8px rgba(255, 0, 0, 0.6); }
+    .cx-bp .l2, .cx-bp .l4 { top: 0; width: 1px; height: 100%; background: var(--primary); box-shadow: 0 0 8px rgba(255, 0, 0, 0.6); }
+    .cx-bp .l1 { top: 0; transform-origin: 0 50%; transform: scaleX(0); }
+    .cx-bp .l3 { bottom: 0; transform-origin: 100% 50%; transform: scaleX(0); }
+    .cx-bp .l2 { right: 0; transform-origin: 50% 0; transform: scaleY(0); }
+    .cx-bp .l4 { left: 0; transform-origin: 50% 100%; transform: scaleY(0); }
+    .cx-bp b { width: 16px; height: 16px; border: 0 solid var(--primary); opacity: 0; transform: scale(0); }
+    .cx-bp .c1 { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
+    .cx-bp .c2 { right: -1px; top: -1px; border-width: 2px 2px 0 0; }
+    .cx-bp .c3 { left: -1px; bottom: -1px; border-width: 0 0 2px 2px; }
+    .cx-bp .c4 { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+    .cx.bpf .cx-bp .l1 { animation: bpDrawX 0.2s linear both; animation-delay: var(--bpd, 900ms); }
+    .cx.bpf .cx-bp .l2 { animation: bpDrawY 0.2s linear both; animation-delay: calc(var(--bpd, 900ms) + 150ms); }
+    .cx.bpf .cx-bp .l3 { animation: bpDrawX 0.2s linear both; animation-delay: calc(var(--bpd, 900ms) + 300ms); }
+    .cx.bpf .cx-bp .l4 { animation: bpDrawY 0.2s linear both; animation-delay: calc(var(--bpd, 900ms) + 450ms); }
+    .cx.bpf .cx-bp b { animation: bpTick 0.2s ease-out both; animation-delay: calc(var(--bpd, 900ms) + 600ms); }
+    .cx.bp .cx-tag, .cx.bp .cx-title, .cx.bp .cx-company, .cx.bp .cx-desc, .cx.bp .cx-bullets li, .cx.bp .cx-specs div {
+      position: relative; opacity: 1; transform: none; transition: none;
+      animation: bpTxt 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--bpd, 900ms) + 750ms + var(--bi, 0) * 40ms);
+    }
+    .cx.bp .cx-tag::after, .cx.bp .cx-title::after, .cx.bp .cx-company::after, .cx.bp .cx-desc::after, .cx.bp .cx-bullets li::after, .cx.bp .cx-specs div::after {
+      content: ""; position: absolute; inset: 0; background: var(--primary); pointer-events: none;
+      transform: scaleX(0); transform-origin: 0 50%;
+      animation: bpSweep 0.5s cubic-bezier(0.6, 0, 0.2, 1) both;
+      animation-delay: calc(var(--bpd, 900ms) + 750ms + var(--bi, 0) * 40ms);
+    }
+    .cx.bp .bp-fade { transition: none; animation: bpFade 0.6s ease both; animation-delay: calc(var(--bpd, 900ms) + 1100ms); }
+    @keyframes bpDrawX { to { transform: scaleX(1); } }
+    @keyframes bpDrawY { to { transform: scaleY(1); } }
+    @keyframes bpTick { to { opacity: 1; transform: scale(1); } }
+    @keyframes bpTxt { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes bpSweep { 0% { transform: scaleX(0); transform-origin: 0 50%; } 50% { transform: scaleX(1); transform-origin: 0 50%; } 50.01% { transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
+    @keyframes bpFade { from { opacity: 0; } to { opacity: 1; } }
+
     @media (max-width: 900px) {
       .cx-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "model" "body"; grid-template-rows: auto; }
       .cx-model { position: static; margin-bottom: 26px; }
@@ -3600,6 +3638,9 @@
     @media (prefers-reduced-motion: reduce) {
       .digital-giant-text.revealed span { animation: none !important; }
       .cx-r { transition: none; opacity: 1; transform: none; }
+      .cx-bp { display: none; }
+      .cx.bp *, .cx.bp *::after, .cx.bpf * { animation: none !important; }
+      .cx.bp *::after { display: none; }
       .cx-ticker div, .cx-switch.hint::after, .cx.live .cx-eyebrow i, .intern-card:hover .cx-sig i { animation: none; }
       .intern-card::before, .intern-card::after, .cx-idx { transition: none; }
     }
@@ -7801,7 +7842,7 @@
   /* ---------------------------------------------------------------
      card decor + overlay + liquid morph
   --------------------------------------------------------------- */
-  let cx = null, cxPanel = null, cxEdge = null, cxScroll = null, cxOpen = false, busy = false, cur = null, ghost = null, srcCard = null, lastFocus = null;
+  let cx = null, cxPanel = null, cxEdge = null, cxScroll = null, cxOpen = false, busy = false, cur = null, ghost = null, srcCard = null, lastFocus = null, bpOn = false;
 
   const ICON = {
     prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -7837,7 +7878,8 @@
       '<div class="cx-nav"><button type="button" class="cx-btn" data-a="prev" aria-label="Previous">' + ICON.prev + '<span class="t">Prev</span></button>' +
       '<button type="button" class="cx-btn" data-a="next" aria-label="Next"><span class="t">Next</span>' + ICON.next + '</button>' +
       '<button type="button" class="cx-btn" data-a="close" aria-label="Close">' + ICON.close + '<span class="t">Close</span></button></div></div>' +
-      '<div class="cx-scroll"><div class="cx-grid"><div class="cx-head"></div><div class="cx-body"></div><div class="cx-model"></div></div></div></div>';
+      '<div class="cx-scroll"><div class="cx-grid"><div class="cx-head"></div><div class="cx-body"></div><div class="cx-model"></div></div></div>' +
+      '<div class="cx-bp" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b></div></div>';
     document.body.appendChild(cx);
     cxPanel = cx.querySelector('.cx-panel'); cxEdge = cx.querySelector('.cx-edge'); cxScroll = cx.querySelector('.cx-scroll');
     cx.addEventListener('click', (e) => {
@@ -7873,16 +7915,16 @@
     cx.querySelector('.cx-count').textContent = pad2(i + 1) + ' / ' + pad2(g.cards.length);
     cx.querySelector('.cx-eye').textContent = d.badge + ' ' + g.eye;
     cx.querySelector('.cx-head').innerHTML =
-      '<div class="cx-tag cx-r" style="--k:0">' + esc(d.tag) + '</div>' +
-      '<h2 class="cx-title cx-r" style="--k:1">' + esc(d.title) + '</h2>' +
-      '<p class="cx-company cx-r" style="--k:2">' + esc(d.company) + '</p>';
+      '<div class="cx-tag cx-r" style="--k:0;--bi:0">' + esc(d.tag) + '</div>' +
+      '<h2 class="cx-title cx-r" style="--k:1;--bi:1">' + esc(d.title) + '</h2>' +
+      '<p class="cx-company cx-r" style="--k:2;--bi:2">' + esc(d.company) + '</p>';
     cx.querySelector('.cx-body').innerHTML =
-      '<p class="cx-desc cx-r" style="--k:4">' + esc(d.desc) + '</p>' +
-      '<ul class="cx-bullets cx-r" style="--k:5">' + d.bullets.map((b) => '<li>' + esc(b) + '</li>').join('') + '</ul>' +
-      '<dl class="cx-specs cx-r" style="--k:6">' + d.specs.map((q) => '<div><dt>' + esc(q.k) + '</dt><dd>' + esc(q.v) + '</dd></div>').join('') + '</dl>';
+      '<p class="cx-desc cx-r" style="--k:4;--bi:3">' + esc(d.desc) + '</p>' +
+      '<ul class="cx-bullets cx-r" style="--k:5">' + d.bullets.map((b, j) => '<li style="--bi:' + (4 + j) + '">' + esc(b) + '</li>').join('') + '</ul>' +
+      '<dl class="cx-specs cx-r" style="--k:6">' + d.specs.map((q, j) => '<div style="--bi:' + (4 + d.bullets.length + j) + '"><dt>' + esc(q.k) + '</dt><dd>' + esc(q.v) + '</dd></div>').join('') + '</dl>';
     const tk = s.ticker.map((t) => '<span>' + esc(t) + '</span>').join('');
     cx.querySelector('.cx-model').innerHTML =
-      '<div class="cx-r" style="--k:2"><div class="cx-stage"><canvas id="cxCv" role="img" aria-label="Interactive animated model: ' + esc(d.title) + '"></canvas>' +
+      '<div class="cx-r bp-fade" style="--k:2"><div class="cx-stage"><canvas id="cxCv" role="img" aria-label="Interactive animated model: ' + esc(d.title) + '"></canvas>' +
       '<div class="cx-cap">' + s.cap + '</div><div class="cx-hint">' + esc(s.hint) + '</div></div>' +
       '<div class="cx-row"><button type="button" class="cx-switch" id="cxSwitch" aria-pressed="false"><span class="track"><span class="knob"></span></span><span class="lbl-off">Energise</span><span class="lbl-on">Live</span></button>' +
       '<div class="cx-meters">' + [0, 1, 2].map(() => '<div class="cx-meter"><small></small><b>0<u></u></b></div>').join('') + '</div></div>' +
@@ -7937,10 +7979,11 @@
     fill(g, i);
     const rect = rectOf(card), cc = cutOf(card), full = { x: 0, y: 0, w: innerWidth, h: innerHeight };
     cxScroll.scrollTop = 0;
-    cx.classList.remove('in', 're', 'swap', 'vis', 'out');
+    cx.classList.remove('in', 're', 'swap', 'vis', 'out', 'bp', 'bpf');
     cxPanel.style.clipPath = ''; cxEdge.style.visibility = '';
     const rm = reduceNow();
-    if (!rm) ghost = makeGhost(card, rect);
+    bpOn = !rm;
+    if (!rm) { cx.style.setProperty('--bpd', (mobileQ.matches ? 820 : 1050) + 'ms'); cx.classList.add('bp', 'bpf'); ghost = makeGhost(card, rect); }
     card.classList.add('is-active-source');
     root.classList.add('cx-open'); cx.classList.add('on'); cx.setAttribute('aria-hidden', 'false'); cxOpen = true;
     if (rm) { finishOpen(); cx.classList.add('vis', 'in'); return; }
@@ -7973,7 +8016,7 @@
     const rect = rectOf(card), cc = cutOf(card), full = { x: 0, y: 0, w: innerWidth, h: innerHeight };
     srcCard = card; card.classList.add('is-active-source');
     const rm = reduceNow();
-    cx.classList.remove('in', 're', 'live'); cx.classList.add('out');
+    cx.classList.remove('in', 're', 'live', 'bp', 'bpf'); cx.classList.add('out');
     if (rm) { finishClose(); return; }
     cx.classList.remove('vis');
     ghost = makeGhost(card, rect); ghost.style.opacity = '0';
@@ -7987,7 +8030,7 @@
   }
   function finishClose() {
     cxPanel.getAnimations().concat(cxEdge.getAnimations()).forEach((an) => an.cancel());
-    cx.classList.remove('on', 'vis', 'out', 'in', 're', 'live'); cx.setAttribute('aria-hidden', 'true');
+    cx.classList.remove('on', 'vis', 'out', 'in', 're', 'live', 'bp', 'bpf'); cx.setAttribute('aria-hidden', 'true');
     cxPanel.style.clipPath = ''; cxEdge.style.clipPath = '';
     root.classList.remove('cx-open'); cxOpen = false;
     const card = cur.g.cards[cur.i]; card.classList.remove('is-active-source'); srcCard = null;
@@ -8001,11 +8044,13 @@
     const n = cur.g.cards.length, ni = (cur.i + d + n) % n;
     busy = true; engStop();
     if (srcCard) { srcCard.classList.remove('is-active-source'); srcCard = null; }
+    cx.classList.remove('bp');
     cx.classList.add('swap');
     setTimeout(() => {
       if (!cxOpen) return;
       cur.i = ni; fill(cur.g, ni); cxScroll.scrollTop = 0; cxEdge.style.visibility = 'hidden';
       cx.classList.add('re'); cx.classList.remove('swap');
+      if (bpOn) cx.classList.add('bp');
       busy = false; engStart(cur.g.scenes[ni], cx.querySelector('.cx-stage')); begin();
     }, 200);
   }
