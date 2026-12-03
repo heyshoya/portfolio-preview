@@ -3190,10 +3190,14 @@
     }
     .intern-card.project-card .pc-more { margin-top: 22px; }
     .intern-card.project-card .pc-more::after,
-    .intern-card.project-card .pc-open::after { content: "\2192"; color: var(--primary); font-size: 16px; line-height: 1; transition: color 0.2s; }
+    .intern-card.project-card .pc-open::after { content: "\2192"; color: var(--primary); font-size: 16px; line-height: 1; transition: color 0.2s, transform 0.2s; }
     .intern-card.project-card .pc-btn:hover, .intern-card.project-card .pc-btn:focus-visible {
       background: rgba(255, 0, 0, 0.14); border-color: rgba(255, 0, 0, 0.7); color: #fff; outline: none;
     }
+    /* front "More info": dark translucent pill, light-grey border, white mono text, red arrow; on hover the border turns red and the arrow nudges right */
+    .intern-card.project-card .pc-more { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.3); }
+    .intern-card.project-card .pc-more:hover, .intern-card.project-card .pc-more:focus-visible { background: rgba(255, 255, 255, 0.08); border-color: var(--primary); color: #fff; }
+    .intern-card.project-card .pc-more:hover::after, .intern-card.project-card .pc-more:focus-visible::after { transform: translateX(3px); }
     .intern-card.project-card .pc-btn:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
     .intern-card.project-card .pc-back-title {
       font-family: var(--second-family); font-weight: 900; text-transform: uppercase;
@@ -3216,7 +3220,7 @@
       .intern-card.project-card .pc-back .intern-desc { font-size: 14px; line-height: 1.5; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .intern-card.project-card .pc-flipper, .intern-card.project-card .pc-btn, .intern-card.project-card::before { transition: none; }
+      .intern-card.project-card .pc-flipper, .intern-card.project-card .pc-btn, .intern-card.project-card .pc-more::after, .intern-card.project-card::before { transition: none; }
       .intern-card.project-card .pc-face { backface-visibility: visible; -webkit-backface-visibility: visible; transform: none; transition: opacity 0.4s ease, visibility 0.4s; }
       .intern-card.project-card.is-flipped .pc-flipper { transform: none; }
       .intern-card.project-card .pc-back { opacity: 0; visibility: hidden; }
@@ -3224,9 +3228,9 @@
       .intern-card.project-card.is-flipped .pc-front { opacity: 0; visibility: hidden; }
     }
 
-    /* ---------- project cards: red dither reveal of the project image, under the glass front ---------- */
-    .intern-card.project-card .pc-front { background: none; }
-    .intern-card.project-card .pc-front::before {
+    /* ---------- project cards: red dither reveal of the project image, on the back face, under the glass ---------- */
+    .intern-card.project-card .pc-face { background: none; }
+    .intern-card.project-card .pc-face::before {
       content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
       background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 45%, rgba(0, 0, 0, 0.35));
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -4606,13 +4610,13 @@
           <div class="intern-card project-card reveal-item" data-project-index="0">
             <div class="pc-flipper">
               <div class="pc-face pc-front">
-                <div class="pc-art" aria-hidden="true"><canvas class="pc-dither" data-art="./projects/future-agriculture-prototype.jpg"></canvas></div>
                 <span class="cx-idx" aria-hidden="true">01</span>
                 <h3 class="intern-title">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
                 <p class="pc-year">Completed 2025</p>
                 <button type="button" class="pc-btn pc-more" aria-expanded="false" aria-controls="pc-back-1">More info</button>
               </div>
               <div class="pc-face pc-back" id="pc-back-1">
+                <div class="pc-art" aria-hidden="true"><canvas class="pc-dither" data-art="./projects/future-agriculture-prototype.jpg"></canvas></div>
                 <h3 class="pc-back-title">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
                 <p class="intern-desc">
                   Sustainable agricultural system integrating organic manure preparation, relay-based animal deterrent systems,
@@ -4630,13 +4634,13 @@
           <div class="intern-card project-card reveal-item" data-project-index="1">
             <div class="pc-flipper">
               <div class="pc-face pc-front">
-                <div class="pc-art" aria-hidden="true"><canvas class="pc-dither" data-art="./projects/remote-farm-prototype.jpg"></canvas></div>
                 <span class="cx-idx" aria-hidden="true">02</span>
                 <h3 class="intern-title">REMOTE FARM AUTOMATION &amp; WATER MONITORING</h3>
                 <p class="pc-year">Completed 2026</p>
                 <button type="button" class="pc-btn pc-more" aria-expanded="false" aria-controls="pc-back-2">More info</button>
               </div>
               <div class="pc-face pc-back" id="pc-back-2">
+                <div class="pc-art" aria-hidden="true"><canvas class="pc-dither" data-art="./projects/remote-farm-prototype.jpg"></canvas></div>
                 <h3 class="pc-back-title">REMOTE FARM AUTOMATION &amp; WATER MONITORING</h3>
                 <p class="intern-desc">
                   Automated remote water supply management using soil condition &amp; water level sensors.
@@ -7406,7 +7410,7 @@
   init();
 })();
 
-/* ===== PROJECT CARDS: red dither reveal of the project image (canvas, ordered 4x4 Bayer dither) ===== */
+/* ===== PROJECT CARDS: red dither reveal of the project image on the back of each card (canvas, ordered 4x4 Bayer dither) ===== */
 (function () {
   'use strict';
   const cards = Array.from(document.querySelectorAll('.works-grid .project-card'));
@@ -7417,12 +7421,18 @@
   const DUR = 1400;                   // ms for the full sweep
   const REST_A = 0.42, LIT_A = 0.9;   // alpha of the dim rest pattern and of the revealed red tone
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const FLIP_FALLBACK_MS = 1000;      // in case the flip's transitionend never arrives
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+  // The canvas only works while the back of its card is showing: flipped, the turn finished, and the card on screen.
+  const live = (st) => st.visible && st.flipped && st.turned;
 
   // Build the grid for the current size: luminance per cell, dither threshold and reveal order.
   function layout(st) {
+    if (!live(st)) { st.stale = true; return; }          // rebuilt when the back is shown
     const cw = st.canvas.clientWidth, ch = st.canvas.clientHeight;
     if (!st.img || !cw || !ch) return;
+    st.stale = false;
     const w = Math.max(8, Math.round(cw / CELL)), h = Math.max(8, Math.round(ch / CELL));
     if (w !== st.w || h !== st.h) {
       st.w = w; st.h = h;
@@ -7463,9 +7473,14 @@
     st.ctx.putImageData(st.out, 0, 0);
   }
 
+  function stop(st) {
+    if (st.raf) { cancelAnimationFrame(st.raf); st.raf = 0; }
+    st.last = 0;
+  }
+
   function tick(st, now) {
     st.raf = 0;
-    if (!st.visible) { st.last = 0; return; }   // paused while the card is off screen
+    if (!live(st)) { st.last = 0; return; }
     if (!st.last) st.last = now;
     st.t = Math.min(1, st.t + (now - st.last) / DUR);
     st.last = now;
@@ -7476,25 +7491,46 @@
   }
 
   function play(st) {
-    if (st.raf || st.t >= 1 || !st.visible || !st.revealed || !st.lum) return;
+    if (st.raf || st.t >= 1 || !live(st) || !st.lum) return;
     st.last = 0;
     st.raf = requestAnimationFrame((n) => tick(st, n));
   }
 
-  function reveal(st) {
-    if (st.revealed || reduce.matches) return;   // reduced motion keeps the static dither
-    st.revealed = true;
+  // Show the current frame while the back is live; resume a sweep that was cut short.
+  function refresh(st) {
+    if (!live(st)) { stop(st); return; }
+    if (st.stale || !st.lum) { layout(st); return; }
+    draw(st, st.p);
     play(st);
+  }
+
+  // Start the sweep from the dim rest pattern. Reduced motion keeps the static dither (no sweep).
+  function sweep(st) {
+    stop(st);
+    st.p = 0;
+    st.t = reduce.matches ? 1 : 0;
+    refresh(st);
+  }
+
+  // The turn has finished (or there is no turn under reduced motion): the back is now shown.
+  function turned(st) {
+    if (st.turned || !st.flipped) return;
+    st.turned = true;
+    clearTimeout(st.timer);
+    sweep(st);
   }
 
   const states = new Map();
   cards.forEach((card) => {
     const canvas = card.querySelector('.pc-dither');
-    if (!canvas) return;
+    const back = card.querySelector('.pc-back');
+    const flipper = card.querySelector('.pc-flipper');
+    if (!canvas || !back || !flipper) return;
     const st = {
       card, canvas, ctx: canvas.getContext('2d'), img: null, w: 0, h: 0,
       lum: null, thr: null, rev: null, out: null, px: null,
-      t: 0, p: 0, raf: 0, last: 0, visible: !hasIO, revealed: false
+      t: 0, p: 0, raf: 0, last: 0, stale: true, timer: 0,
+      visible: !hasIO, flipped: false, turned: false
     };
     states.set(card, st);
     const img = new Image();
@@ -7502,22 +7538,37 @@
     img.onload = () => { st.img = img; layout(st); };
     img.src = canvas.getAttribute('data-art');
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => layout(st)).observe(canvas);
-    const go = () => reveal(st);
-    card.addEventListener('pointerenter', go);
-    card.addEventListener('pointerdown', go);   // tap on touch screens
-    card.addEventListener('focusin', go);
+
+    // Flip state comes from the card's class: flipped turns on, then the turn finishes and the back plays its reveal.
+    const onFlipClass = () => {
+      const on = card.classList.contains('is-flipped');
+      if (on === st.flipped) return;
+      st.flipped = on;
+      st.turned = false;
+      clearTimeout(st.timer);
+      if (!on) { stop(st); return; }
+      if (reduce.matches) { turned(st); return; }
+      st.timer = setTimeout(() => turned(st), FLIP_FALLBACK_MS);
+    };
+    new MutationObserver(onFlipClass).observe(card, { attributes: true, attributeFilter: ['class'] });
+    flipper.addEventListener('transitionend', (e) => {
+      if (e.target === flipper && e.propertyName === 'transform') turned(st);
+    });
+
+    // Hovering the back plays the reveal again (only once the back is showing).
+    back.addEventListener('pointerenter', () => { if (live(st) && !reduce.matches) sweep(st); });
   });
 
   if (hasIO) {
+    // Work stops when the card scrolls off screen and resumes when it comes back.
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         const st = states.get(e.target);
         if (!st) return;
         st.visible = e.isIntersecting;
-        if (st.visible && e.intersectionRatio >= 0.3) reveal(st);   // reveal when it scrolls into view
-        if (st.visible) play(st);
+        refresh(st);
       });
-    }, { threshold: [0, 0.3] });
+    }, { threshold: [0] });
     states.forEach((st) => io.observe(st.card));
   }
 })();
