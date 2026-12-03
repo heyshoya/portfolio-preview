@@ -2945,7 +2945,7 @@
     }
 /* ===== CARDS v2 ===== */
     /* =====================================================================
-       CARDS v2 : blueprint tickets, liquid clip-path morph, live models
+       CARDS v2 : blueprint tickets, blueprint reveal, live models
        ===================================================================== */
     @font-face {
       font-family: "OswaldEngr";
@@ -3485,23 +3485,22 @@
       .pj, .pj *, .pj *::before { transition: none !important; animation: none !important; }
     }
 
-    /* ---------- overlay: liquid morph panel ---------- */
+    /* ---------- overlay: plain fade in and out, then the blueprint reveal ---------- */
     html.cx-open { overflow: hidden !important; scrollbar-gutter: stable; }
     .cx { position: fixed; inset: 0; z-index: 100000; display: none; }
     .cx.on { display: block; }
-    .cx-veil { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.74); opacity: 0; transition: opacity 0.5s; }
+    .cx-veil { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.74); opacity: 0; transition: opacity 0.4s ease; }
     .cx.vis .cx-veil { opacity: 1; }
-    .cx-edge { position: absolute; inset: 0; background: linear-gradient(120deg, #b00000, #ff1f1f 50%, #7a0000); filter: drop-shadow(0 0 18px rgba(255,0,0,0.55)); }
     .cx-panel {
       position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+      opacity: 0; transition: opacity 0.35s ease;
       background:
         radial-gradient(90% 60% at 80% 10%, rgba(255, 0, 0, 0.1), transparent 70%),
         linear-gradient(rgba(255, 0, 0, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
         linear-gradient(90deg, rgba(255, 0, 0, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
         #050505;
     }
-    .cx-ghost { position: fixed !important; margin: 0 !important; transform: none !important; transition: none !important; pointer-events: none !important; z-index: 100001; opacity: 1; visibility: visible !important; clip-path: none !important; filter: none !important; }
-    .cx-ghost .card-scan { display: none; }
+    .cx.vis .cx-panel { opacity: 1; }
 
     .cx-bar { flex: none; display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 clamp(14px, 3vw, 36px); border-bottom: 1px solid var(--border-red); background: rgba(0, 0, 0, 0.5); }
     .cx-count { font-family: var(--font-family); font-size: 12px; letter-spacing: 0.2em; color: var(--text-muted); }
@@ -7656,7 +7655,7 @@
 
 /* ===== CARDS v2 engine ===== */
 /* =====================================================================
-   CARDS v2 : creative cards, liquid clip-path morph, live explainer models
+   CARDS v2 : creative cards, blueprint reveal, live explainer models
    ===================================================================== */
 (function () {
   'use strict';
@@ -7839,9 +7838,9 @@
   }
 
   /* ---------------------------------------------------------------
-     card decor + overlay + liquid morph
+     card decor + overlay + blueprint reveal
   --------------------------------------------------------------- */
-  let cx = null, cxPanel = null, cxEdge = null, cxScroll = null, cxOpen = false, busy = false, cur = null, ghost = null, srcCard = null, lastFocus = null, bpOn = false;
+  let cx = null, cxPanel = null, cxScroll = null, cxOpen = false, busy = false, cur = null, srcCard = null, lastFocus = null, bpOn = false, openTimer = 0, closeTimer = 0;
 
   const ICON = {
     prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -7872,7 +7871,7 @@
   function build() {
     if (cx) return;
     cx = document.createElement('div'); cx.className = 'cx'; cx.id = 'cx'; cx.setAttribute('role', 'dialog'); cx.setAttribute('aria-modal', 'true'); cx.setAttribute('aria-hidden', 'true');
-    cx.innerHTML = '<div class="cx-veil"></div><div class="cx-edge"></div><div class="cx-panel">' +
+    cx.innerHTML = '<div class="cx-veil"></div><div class="cx-panel">' +
       '<div class="cx-bar"><span class="cx-count"></span><span class="cx-eyebrow"><i></i><span class="cx-eye"></span></span>' +
       '<div class="cx-nav"><button type="button" class="cx-btn" data-a="prev" aria-label="Previous">' + ICON.prev + '<span class="t">Prev</span></button>' +
       '<button type="button" class="cx-btn" data-a="next" aria-label="Next"><span class="t">Next</span>' + ICON.next + '</button>' +
@@ -7880,7 +7879,7 @@
       '<div class="cx-scroll"><div class="cx-grid"><div class="cx-head"></div><div class="cx-body"></div><div class="cx-model"></div></div></div>' +
       '<div class="cx-bp" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b></div></div>';
     document.body.appendChild(cx);
-    cxPanel = cx.querySelector('.cx-panel'); cxEdge = cx.querySelector('.cx-edge'); cxScroll = cx.querySelector('.cx-scroll');
+    cxPanel = cx.querySelector('.cx-panel'); cxScroll = cx.querySelector('.cx-scroll');
     cx.addEventListener('click', (e) => {
       const b = e.target.closest('[data-a]');
       if (b) { const a = b.getAttribute('data-a'); if (a === 'close') close(); else go(a === 'next' ? 1 : -1); return; }
@@ -7933,36 +7932,6 @@
     cx.classList.remove('live');
   }
 
-  /* ----- clip-path morph geometry ----- */
-  const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
-  const cutOf = (card) => ({ cut: parseFloat(getComputedStyle(card).getPropertyValue('--cut')) || 0, kind: card.classList.contains('project-card') ? 'b' : 'a' });
-  function pts12(r, cut, kind) {
-    const x = r.x, y = r.y, w = r.w, h = r.h, a = kind === 'a' ? cut : 0, b = kind === 'b' ? cut : 0;
-    return [[x, y + a], [x + a, y], [x + w / 2, y], [x + w - b, y], [x + w, y + b], [x + w, y + h / 2],
-      [x + w, y + h - a], [x + w - a, y + h], [x + w / 2, y + h], [x + b, y + h], [x, y + h - b], [x, y + h / 2]];
-  }
-  const easeQ = (q) => (q < 0.5 ? 8 * q * q * q * q : 1 - Math.pow(-2 * q + 2, 4) / 2);
-  const easeC = (q) => (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2);
-  function frames(from, to, cut, kind, ahead, ez) {
-    const N = 20, vw = innerWidth, vh = innerHeight, out = [];
-    for (let k = 0; k <= N; k++) {
-      const p = k / N, q = ahead ? cl(p + 0.1 * Math.sin(Math.PI * p)) : p, e = ez(q);
-      const r = { x: lerp(from.x, to.x, e), y: lerp(from.y, to.y, e), w: lerp(from.w, to.w, e), h: lerp(from.h, to.h, e) };
-      const amp = Math.min(vw, vh) * 0.05 * Math.sin(Math.PI * p) * (ahead ? 0.55 : 1);
-      const ps = pts12(r, cut * (1 - e), kind).map((pt, j) => (pt[0] + amp * Math.sin(j * 1.9 + p * 8)).toFixed(1) + 'px ' + (pt[1] + amp * Math.cos(j * 2.4 + p * 7)).toFixed(1) + 'px');
-      out.push({ clipPath: 'polygon(' + ps.join(',') + ')' });
-    }
-    return out;
-  }
-
-  function makeGhost(card, r) {
-    const g = card.cloneNode(true);
-    g.removeAttribute('id'); g.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-    ['reveal-item', 'revealed', 'settled', 'is-active-source', 'is-expanded', 'is-flipped'].forEach((k) => g.classList.remove(k));
-    g.classList.add('cx-ghost'); g.setAttribute('aria-hidden', 'true'); g.removeAttribute('tabindex'); g.removeAttribute('role');
-    g.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px;';
-    document.body.appendChild(g); return g;
-  }
   function ensureVisible(card) {
     const r = card.getBoundingClientRect();
     if (r.top < 70 || r.bottom > innerHeight - 20) {
@@ -7976,31 +7945,22 @@
     busy = true; build();
     cur = { g, i }; srcCard = card; lastFocus = document.activeElement;
     fill(g, i);
-    const rect = rectOf(card), cc = cutOf(card), full = { x: 0, y: 0, w: innerWidth, h: innerHeight };
     cxScroll.scrollTop = 0;
     cx.classList.remove('in', 're', 'swap', 'vis', 'out', 'bp', 'bpf');
-    cxPanel.style.clipPath = ''; cxEdge.style.visibility = '';
     const rm = reduceNow();
     bpOn = !rm;
-    if (!rm) { cx.style.setProperty('--bpd', (mobileQ.matches ? 820 : 1050) + 'ms'); cx.classList.add('bp', 'bpf'); ghost = makeGhost(card, rect); }
+    if (!rm) { cx.style.setProperty('--bpd', (mobileQ.matches ? 820 : 1050) + 'ms'); cx.classList.add('bp', 'bpf'); }
     card.classList.add('is-active-source');
     root.classList.add('cx-open'); cx.classList.add('on'); cx.setAttribute('aria-hidden', 'false'); cxOpen = true;
-    if (rm) { finishOpen(); cx.classList.add('vis', 'in'); return; }
+    if (rm) { cx.classList.add('vis', 'in'); finishOpen(); return; }
     const D = mobileQ.matches ? 820 : 1050;
-    const f1 = frames(rect, full, cc.cut, cc.kind, false, easeQ), f2 = frames(rect, full, cc.cut, cc.kind, true, easeQ);
-    cxPanel.style.clipPath = f1[0].clipPath; cxEdge.style.clipPath = f2[0].clipPath;
-    cx.classList.add('vis');
-    cxEdge.animate(f2, { duration: D, easing: 'linear', fill: 'forwards' });
-    const a = cxPanel.animate(f1, { duration: D, easing: 'linear', fill: 'forwards' });
-    const gh = ghost;
-    if (gh) gh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * 0.38, easing: 'ease-out', fill: 'forwards' }).onfinish = () => { gh.remove(); if (ghost === gh) ghost = null; };
+    clearTimeout(openTimer); clearTimeout(closeTimer);
+    requestAnimationFrame(() => { if (cxOpen) cx.classList.add('vis'); });
     setTimeout(() => { if (cxOpen) cx.classList.add('in'); }, D * 0.3);
-    a.onfinish = finishOpen;
+    openTimer = setTimeout(finishOpen, D);
   }
   function finishOpen() {
-    cxPanel.getAnimations().concat(cxEdge.getAnimations()).forEach((an) => an.cancel());
-    cxPanel.style.clipPath = 'none'; cxEdge.style.clipPath = 'none'; cxEdge.style.visibility = 'hidden';
-    if (ghost) { ghost.remove(); ghost = null; }
+    clearTimeout(openTimer);
     busy = false; cx.classList.add('in', 're');
     engStart(cur.g.scenes[cur.i], cx.querySelector('.cx-stage')); begin();
     const cb = cx.querySelector('[data-a="close"]'); if (cb) cb.focus({ preventScroll: true });
@@ -8012,28 +7972,20 @@
     const g = cur.g, card = g.cards[cur.i];
     if (srcCard && srcCard !== card) srcCard.classList.remove('is-active-source');
     ensureVisible(card);
-    const rect = rectOf(card), cc = cutOf(card), full = { x: 0, y: 0, w: innerWidth, h: innerHeight };
     srcCard = card; card.classList.add('is-active-source');
     const rm = reduceNow();
+    clearTimeout(openTimer);
     cx.classList.remove('in', 're', 'live', 'bp', 'bpf'); cx.classList.add('out');
     if (rm) { finishClose(); return; }
     cx.classList.remove('vis');
-    ghost = makeGhost(card, rect); ghost.style.opacity = '0';
     const D = mobileQ.matches ? 700 : 820;
-    const f1 = frames(rect, full, cc.cut, cc.kind, false, easeC).reverse(), f2 = frames(rect, full, cc.cut, cc.kind, true, easeC).reverse();
-    cxEdge.style.visibility = ''; cxEdge.style.clipPath = f2[0].clipPath; cxPanel.style.clipPath = f1[0].clipPath;
-    cxEdge.animate(f2, { duration: D, easing: 'linear', fill: 'forwards' });
-    const a = cxPanel.animate(f1, { duration: D, easing: 'linear', fill: 'forwards' });
-    const gh = ghost; gh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D * 0.4, delay: D * 0.6, easing: 'ease-in', fill: 'both' });
-    a.onfinish = finishClose;
+    closeTimer = setTimeout(finishClose, D * 0.5);
   }
   function finishClose() {
-    cxPanel.getAnimations().concat(cxEdge.getAnimations()).forEach((an) => an.cancel());
+    clearTimeout(closeTimer); clearTimeout(openTimer);
     cx.classList.remove('on', 'vis', 'out', 'in', 're', 'live', 'bp', 'bpf'); cx.setAttribute('aria-hidden', 'true');
-    cxPanel.style.clipPath = ''; cxEdge.style.clipPath = '';
     root.classList.remove('cx-open'); cxOpen = false;
     const card = cur.g.cards[cur.i]; card.classList.remove('is-active-source'); srcCard = null;
-    if (ghost) { ghost.remove(); ghost = null; }
     busy = false;
     try { card.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
@@ -8047,7 +7999,7 @@
     cx.classList.add('swap');
     setTimeout(() => {
       if (!cxOpen) return;
-      cur.i = ni; fill(cur.g, ni); cxScroll.scrollTop = 0; cxEdge.style.visibility = 'hidden';
+      cur.i = ni; fill(cur.g, ni); cxScroll.scrollTop = 0;
       cx.classList.add('re'); cx.classList.remove('swap');
       if (bpOn) cx.classList.add('bp');
       busy = false; engStart(cur.g.scenes[ni], cx.querySelector('.cx-stage')); begin();
