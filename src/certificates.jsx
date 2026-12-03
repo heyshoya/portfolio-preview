@@ -411,7 +411,7 @@ function initDesk(root) {
     sNum.textContent = `NO. ${pad2(i + 1)} / ${pad2(N)}`;
     sTitle.textContent = c.title;
     sDesc.textContent = c.description;
-    sMeta.textContent = `${c.date}  //  ${c.tag}`;
+    sMeta.textContent = `${c.date} ${c.tag}`;
     sheet.classList.add("is-open");
     openIdx = i;
     openedAt = performance.now();
