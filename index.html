@@ -5823,65 +5823,67 @@
       }
     }
 
-    let isResettingToTop = false;
+    // Reset hooks: each one-shot animation registers a function here; they run once the page is back at the top.
+    const scrollResetHooks = [];
+    window.registerScrollReset = function (fn) { scrollResetHooks.push(fn); };
 
+    let topScrollRaf = 0;
+
+    // Back-to-top button: a short smooth scroll to the top, then every scroll-in animation is reset.
+    // Reset happens at the top, where everything below the hero is off screen, so nothing visibly flashes.
     function scrollToTopAndReset() {
       if (window.soundFX) window.soundFX.btnClick();
-      isResettingToTop = true;
+      if (topScrollRaf) { cancelAnimationFrame(topScrollRaf); topScrollRaf = 0; }
 
-      // 1. Immediately disconnect observers so nothing gets observed or re-triggered during scroll-up
-      if (generalObserver) generalObserver.disconnect();
-      if (maskObserver) maskObserver.disconnect();
+      const startY = window.scrollY || document.documentElement.scrollTop;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || startY <= 1) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        finishResetAtTop();
+        return;
+      }
 
-      // 2. Smoothly scroll to the very top
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'smooth'
-      });
+      // about 0.55 to 0.8 s; 'instant' per frame so the page's own smooth-scroll setting does not fight the tween
+      const dur = Math.min(800, Math.max(550, 550 + startY * 0.02));
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;   // ease in-out cubic
+        if (k < 1) {
+          window.scrollTo({ top: startY * (1 - e), left: 0, behavior: 'instant' });
+          topScrollRaf = requestAnimationFrame(step);
+        } else {
+          topScrollRaf = 0;
+          finishResetAtTop();
+        }
+      };
+      topScrollRaf = requestAnimationFrame(step);
+    }
 
-      // 3. Reverse transitions: immediately remove 'revealed' from EVERY reveal element on the whole page
+    function finishResetAtTop() {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
+      // Every reveal state goes back to hidden. Hero items are visible at the top, so they hide here and replay below.
       document.querySelectorAll('.reveal-item, .reveal-media').forEach(el => {
         el.classList.remove('revealed');
       });
 
-      // 4. Reset progress bar
+      // Hero ID card: its reveal runs on the 'on' class, so drop it and let the hero intro add it again
+      const idScene = document.getElementById('idScene');
+      if (idScene) idScene.classList.remove('on');
+
       const progressBar = document.getElementById('scrollProgressBar');
       if (progressBar) progressBar.style.width = '0%';
 
-      // 5. Detect arrival at top and re-arm the animations cleanly
-      const startTime = performance.now();
-      const checkTop = setInterval(() => {
-        const y = window.scrollY || document.documentElement.scrollTop;
-        const elapsed = performance.now() - startTime;
-        if (y <= 12 || elapsed > 900) {
-          clearInterval(checkTop);
-          if (isResettingToTop) {
-            isResettingToTop = false;
-            finishResetAtTop();
-          }
-        }
-      }, 35);
-    }
+      // Section hooks: celebration burst, section titles, typed text
+      scrollResetHooks.forEach(fn => fn());
 
-    function finishResetAtTop() {
-      window.scrollTo(0, 0);
+      // Apply the removed states before anything re-enters, so the replay starts from the hidden state
+      void document.body.offsetWidth;
 
-      // Ensure below-the-fold elements stay unrevealed
-      const belowTheFoldItems = document.querySelectorAll(
-        '.reveal-item:not(#hero .reveal-item), .reveal-media:not(#hero .reveal-media)'
-      );
-      belowTheFoldItems.forEach(el => {
-        el.classList.remove('revealed');
-      });
-
-      // Re-trigger hero entrance fresh
+      // Re-arm the scroll observers, then replay the hero (the hero replay is the only thing visible at the top)
+      reobserveScrollAnimations();
       revealHeroElements();
-
-      // Re-attach observers after hero completes so scrolling down triggers every section anew
-      setTimeout(() => {
-        reobserveScrollAnimations();
-      }, 300);
     }
 
     function initScrollAnimations() {
@@ -8888,6 +8890,15 @@
       });
     }, { threshold: 0.35 });
     titleEls.forEach((el) => titleIO.observe(el));
+    // back to top: the titles and their rules draw in again when they come back into view
+    window.registerScrollReset(() => {
+      titleEls.forEach((el) => {
+        el.classList.remove('t-in', 't-done');
+        if (el._rule) el._rule.classList.remove('t-in');
+        titleIO.unobserve(el);
+        titleIO.observe(el);
+      });
+    });
 
     // gooey reveal
     const goo = $('#gooBlur');
@@ -9047,10 +9058,16 @@
     $$('.intern-card:not(.project-card)').forEach((card, i) => {
       const scan = document.createElement('i'); scan.className = 'card-scan'; scan.setAttribute('aria-hidden', 'true');
       card.appendChild(scan);
-      new MutationObserver((m, o) => {
+      let settleT = 0;
+      new MutationObserver(() => {
         if (card.classList.contains('revealed')) {
-          o.disconnect();
-          setTimeout(() => card.classList.add('settled'), 1900);
+          if (!settleT && !card.classList.contains('settled')) {
+            settleT = setTimeout(() => { settleT = 0; card.classList.add('settled'); }, 1900);
+          }
+        } else {
+          clearTimeout(settleT); settleT = 0;
+          // only touch the class when it is there: a no-op remove still fires this observer again
+          if (card.classList.contains('settled')) card.classList.remove('settled');
         }
       }).observe(card, { attributes: true, attributeFilter: ['class'] });
     });
@@ -9060,10 +9077,12 @@
     const objP = $('.digital-manifesto-overlay p');
     if (objP && !reduce) {
       const full = objP.textContent.trim();
-      objP.style.minHeight = objP.offsetHeight + 'px';
+      const minH = objP.offsetHeight + 'px';
+      objP.style.minHeight = minH;
       objP.dataset.full = full;
       objP.textContent = '';
-      let typed = false;
+      const typeBox = $('.digital-manifesto-overlay');
+      let typed = false, typeRaf = 0;
       const typeIO = new IntersectionObserver((en) => {
         en.forEach((e) => {
           if (!e.isIntersecting || typed) return;
@@ -9072,11 +9091,19 @@
           (function step(now) {
             const k = clamp((now - t0) / dur);
             objP.textContent = full.slice(0, Math.round(full.length * k));
-            if (k < 1) requestAnimationFrame(step); else objP.style.minHeight = '';
+            if (k < 1) typeRaf = requestAnimationFrame(step); else { typeRaf = 0; objP.style.minHeight = ''; }
           })(t0);
         });
       }, { threshold: 0.7 });
-      typeIO.observe($('.digital-manifesto-overlay'));
+      typeIO.observe(typeBox);
+      // back to top: type it out again when it comes back into view
+      window.registerScrollReset(() => {
+        if (typeRaf) { cancelAnimationFrame(typeRaf); typeRaf = 0; }
+        typed = false;
+        objP.style.minHeight = minH;
+        objP.textContent = '';
+        typeIO.observe(typeBox);
+      });
     }
 
 
@@ -9509,6 +9536,17 @@
 
       window.addEventListener('resize', function () {
         if (fired) size();
+      });
+
+      // back to top: clear the burst and let the next view fire the volley again
+      window.registerScrollReset(function () {
+        fired = false;
+        timers.forEach(function (t) { clearTimeout(t); });
+        timers = [];
+        particles.length = 0;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (ctx) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore(); }
+        section.classList.remove('is-in');
       });
     })();
   </script>
