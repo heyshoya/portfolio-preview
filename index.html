@@ -5482,7 +5482,7 @@
       if (pf.E > 0.9 && Math.random() < dt * 0.35 && pf.towers.length > 2) { const i = 1 + Math.floor(Math.random() * (pf.towers.length - 2)), a = pf.towers[i], b = pf.towers[i + 1]; if (a.x > 0 && b.x < pf.W) pfArc(a.x, pf.gBot - a.h, b.x, pf.gBot - b.h); }
       // auto-energise once the footer has been on screen for a moment
       pf.seen += Math.min(1, (now - (pf.rl || now)) / 1000); pf.rl = now;
-      if (!pf.touched && !pf.live && pf.seen > 1.3) pfSetLive(true, true);
+      if (!pf.touched && !pf.live && pf.seen > 0.75) pfSetLive(true, true);
       pfDraw(dt);
       pfKick();
     }
