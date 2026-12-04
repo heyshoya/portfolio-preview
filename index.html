@@ -1965,204 +1965,6 @@
       display: inline-block;
     }
 
-    /* 2. Intro Gate Screen */
-    .intro-gate-card {
-      position: relative;
-      z-index: 25;
-      background: rgba(8, 8, 8, 0.96);
-      border: 1px solid var(--border-red);
-      padding: 44px 36px;
-      max-width: 580px;
-      width: 90%;
-      text-align: center;
-      box-shadow: 0 0 60px rgba(255, 0, 0, 0.12), inset 0 0 30px rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(12px);
-      animation: cardFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes cardFadeIn {
-      from { opacity: 0; transform: scale(0.96) translateY(12px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .intro-status-tag {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 14px;
-      border: 1px solid var(--border-red);
-      padding: 4px 10px;
-      background: rgba(255, 0, 0, 0.05);
-    }
-
-    .intro-title {
-      font-family: var(--second-family);
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      line-height: 1.05;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
-
-    .intro-subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 28px;
-      max-width: 440px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .intro-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @media (min-width: 520px) {
-      .intro-actions {
-        flex-direction: row;
-        gap: 14px;
-      }
-    }
-
-    .intro-btn {
-      font-family: var(--font-family);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      padding: 14px 22px;
-      cursor: pointer;
-      border-radius: var(--radius-btn);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      user-select: none;
-    }
-
-    .intro-btn.primary {
-      background: var(--primary);
-      color: #000000;
-      border: 1px solid var(--primary);
-      box-shadow: 0 0 16px rgba(255, 0, 0, 0.4);
-    }
-
-    .intro-btn.primary:hover {
-      background: #FFFFFF;
-      border-color: #FFFFFF;
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
-      transform: translateY(-2px);
-    }
-
-    .intro-btn.ghost {
-      background: transparent;
-      color: rgba(255, 255, 255, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .intro-btn.ghost:hover {
-      border-color: var(--primary);
-      color: #FFFFFF;
-      background: rgba(255, 0, 0, 0.08);
-    }
-
-    /* Skip Confirmation Reply */
-    .sarcastic-reply {
-      margin-top: 18px;
-      min-height: 24px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.85);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      background: transparent;
-      border: none;
-      opacity: 0;
-      transform: translateY(4px);
-      pointer-events: none;
-      text-align: center;
-    }
-
-    .sarcastic-reply.visible {
-      opacity: 1;
-      transform: translateY(0);
-      background: transparent;
-      border: none;
-    }
-
-    .intro-btn.confirm-skip {
-      background: rgba(255, 0, 0, 0.2) !important;
-      border: 1px solid var(--primary) !important;
-      color: #FFFFFF !important;
-    }
-    .intro-btn.confirm-skip:hover {
-      background: var(--primary) !important;
-      color: #000000 !important;
-    }
-
-    /* Small Skip Button during Video Preview */
-    .video-skip-btn {
-      position: absolute;
-      top: 24px;
-      right: 24px;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1px solid var(--primary);
-      color: #FFFFFF;
-      font-family: var(--font-family);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      padding: 7px 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: var(--radius-btn);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: all var(--tr-fast);
-      text-transform: uppercase;
-      pointer-events: auto;
-    }
-    .video-skip-btn:hover {
-      background: var(--primary);
-      color: #000000;
-      transform: translateY(-1px);
-    }
-    .video-skip-btn .skip-icon {
-      font-size: 13px;
-      color: var(--primary);
-      font-weight: 700;
-      transition: color var(--tr-fast);
-    }
-    .video-skip-btn:hover .skip-icon {
-      color: #000000;
-    }
-    @media (max-width: 768px) {
-      .video-skip-btn {
-        top: 16px;
-        right: 16px;
-        padding: 6px 11px;
-        font-size: 11px;
-      }
-    }
-
     /* Go To Top Buttons */
     .go-to-top-btn {
       padding: 6px 14px !important;
@@ -2206,47 +2008,6 @@
       background: var(--primary);
       color: #000000;
       transform: translateY(-2px);
-    }
-
-    /* 3. Cinematic Video Layer */
-    .intro-video-layer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background: #000000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-      overscroll-behavior: none;
-    }
-
-    .intro-video-layer.active {
-      display: flex !important;
-      align-items: center;
-      justify-content: center;
-      opacity: 1;
-    }
-
-    .intro-video-element {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100dvh;
-      object-fit: contain; /* Prevents zooming/cropping; entire video fits perfectly */
-      object-position: center center !important; /* Perfect vertical & horizontal centering */
-      margin: auto;
-      pointer-events: none;
-      user-select: none;
-      display: block;
-      background: #000000;
     }
 
     /* ==========================================================
@@ -4188,46 +3949,6 @@
       </div>
     </div>
 
-    <!-- 2. INTRO GATE SCREEN -->
-    <div id="introGate" class="intro-layer">
-      <div class="intro-gate-card" id="introGateCard">
-        <div class="intro-status-tag">INITIALIZATION COMPLETE</div>
-        <h1 class="intro-title">PROJECT <span class="text-red">PORTFOLIO</span></h1>
-        <p class="intro-subtitle">Transmission ready. Best experienced with sound.</p>
-        
-        <div class="intro-actions">
-          <button id="introStartBtn" class="intro-btn primary" type="button">
-            <span>CONTINUE TO INTRO [WITH SOUND]</span>
-            <span class="btn-arrow">→</span>
-          </button>
-          <button id="introSkipBtn" class="intro-btn ghost" type="button">
-            <span>SKIP INTRO</span>
-          </button>
-        </div>
-
-        <div id="sarcasticReply" class="sarcastic-reply" aria-live="assertive"></div>
-      </div>
-    </div>
-
-    <!-- 3. INTRO MP4 CINEMATIC PLAYER (No timeline, no controls) -->
-    <div id="introVideoWrap" class="intro-layer intro-video-layer">
-      <video id="introVideoPlayer" 
-             class="intro-video-element" 
-             playsinline 
-             webkit-playsinline 
-             x5-playsinline
-             preload="auto" 
-             disablepictureinpicture 
-             controlslist="nodownload nofullscreen noremoteplayback" 
-             oncontextmenu="return false;">
-        <source id="introVideoSrc" src="./intromp4.mp4" type="video/mp4" />
-      </video>
-      <!-- Small Skip Button during Video Preview -->
-      <button id="videoSkipBtn" class="video-skip-btn" type="button" aria-label="Skip ongoing intro video">
-        <span>SKIP INTRO</span>
-        <span class="skip-icon">✕</span>
-      </button>
-    </div>
   </div>
 
   <!-- Hardware-Accelerated Transition Canvas: 60FPS Red 'X' Grid -->
@@ -4298,14 +4019,14 @@
       </div>
 
       <div class="nav-actions">
-        <!-- Audio Control: automatically active on entry with boxed border styling -->
+        <!-- Audio Control: starts off; the visitor turns the music on with this button -->
         <button id="soundToggle" class="btn-boxed sound-toggle-btn" title="Click to toggle sound">
-          sound: <span id="soundLabel">[on]</span>
+          sound: <span id="soundLabel">[off]</span>
           <div class="sound-bars" id="soundBars">
-            <span class="sound-bar playing"></span>
-            <span class="sound-bar playing"></span>
-            <span class="sound-bar playing"></span>
-            <span class="sound-bar playing"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
           </div>
         </button>
         <!-- Mobile only: three dashes that show the section links strip -->
@@ -5080,14 +4801,6 @@
     const introPortal = document.getElementById('introPortal');
     const loadingScreen = document.getElementById('loadingScreen');
     const loaderNumber = document.getElementById('loaderNumber');
-    const introGate = document.getElementById('introGate');
-    const introGateCard = document.getElementById('introGateCard');
-    const introStartBtn = document.getElementById('introStartBtn');
-    const introSkipBtn = document.getElementById('introSkipBtn');
-    const sarcasticReply = document.getElementById('sarcasticReply');
-    const introVideoWrap = document.getElementById('introVideoWrap');
-    const introVideoPlayer = document.getElementById('introVideoPlayer');
-    const introVideoSrc = document.getElementById('introVideoSrc');
 
     // Strict page scroll lock during loading & intro
     function blockScrollEvents(e) {
@@ -5114,93 +4827,24 @@
     const isDesktop = window.matchMedia('(min-width: 769px) and (orientation: landscape)').matches || 
                       (window.innerWidth > 768 && window.innerWidth > window.innerHeight);
 
-    // Dynamic video selection: Mobile (portrait 9:16) vs Desktop (landscape 16:9)
-    const targetVideoSrc = isDesktop ? './intromp4-desktop.mp4' : './intromp4.mp4';
-
-    // Video buffering & Counter synchronization
-    // The counter CANNOT reach 100 before the video is completely loaded into memory!
+    // Loader progress: the counter climbs while the page loads and reaches 100 once the whole page has loaded.
     let displayPercent = 1;
     let targetPercent = 5;
-    let videoFullyReady = false;
-    let introBlobUrl = null;
+    let pageFullyReady = false;
 
-    async function loadIntroMedia() {
-      try {
-        const response = await fetch(targetVideoSrc);
-        if (!response.ok || !response.body) throw new Error('Fetch stream fallback');
-
-        const contentLength = response.headers.get('content-length');
-        const totalBytes = contentLength ? parseInt(contentLength, 10) : 0;
-        let loadedBytes = 0;
-
-        const reader = response.body.getReader();
-        const chunks = [];
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          chunks.push(value);
-          loadedBytes += value.length;
-
-          if (totalBytes > 0) {
-            const pct = Math.floor((loadedBytes / totalBytes) * 100);
-            targetPercent = Math.min(99, Math.max(targetPercent, pct));
-          } else {
-            targetPercent = Math.min(92, targetPercent + 2);
-          }
-        }
-
-        // Entire video file is now 100% in local memory as a Blob!
-        const blob = new Blob(chunks, { type: 'video/mp4' });
-        introBlobUrl = URL.createObjectURL(blob);
-        introVideoPlayer.src = introBlobUrl;
-        introVideoPlayer.load();
-
-        introVideoPlayer.addEventListener('canplaythrough', () => {
-          videoFullyReady = true;
-          targetPercent = 100;
-        }, { once: true });
-
-        if (introVideoPlayer.readyState >= 3) {
-          videoFullyReady = true;
-          targetPercent = 100;
-        }
-      } catch (e) {
-        console.warn('Memory blob preload fallback to native buffer:', e);
-        fallbackVideoBuffering();
-      }
+    function markPageReady() {
+      if (pageFullyReady) return;
+      pageFullyReady = true;
+      targetPercent = 100;
     }
+    if (document.readyState === 'complete') markPageReady();
+    else window.addEventListener('load', markPageReady, { once: true });
 
-    function fallbackVideoBuffering() {
-      if (introVideoSrc) introVideoSrc.src = targetVideoSrc;
-      introVideoPlayer.load();
-
-      function updateFromBuffer() {
-        if (introVideoPlayer.readyState >= 4) {
-          videoFullyReady = true;
-          targetPercent = 100;
-          return;
-        }
-        if (introVideoPlayer.buffered.length > 0 && introVideoPlayer.duration > 0) {
-          const end = introVideoPlayer.buffered.end(introVideoPlayer.buffered.length - 1);
-          const pct = Math.floor((end / introVideoPlayer.duration) * 100);
-          targetPercent = Math.min(98, Math.max(targetPercent, pct));
-        }
-        if (!videoFullyReady) {
-          requestAnimationFrame(updateFromBuffer);
-        }
-      }
-
-      introVideoPlayer.addEventListener('canplaythrough', () => {
-        videoFullyReady = true;
-        targetPercent = 100;
-      }, { once: true });
-
-      introVideoPlayer.addEventListener('progress', updateFromBuffer);
-      updateFromBuffer();
-    }
-
-    loadIntroMedia();
+    // Slow climb while waiting, so the counter never stalls at the start
+    const loadCreepInterval = setInterval(() => {
+      if (pageFullyReady) { clearInterval(loadCreepInterval); return; }
+      if (targetPercent < 90) targetPercent += 1;
+    }, 50);
 
     // ==========================================================
     // UNIFIED CYBER SOUND EFFECTS ENGINE (WEB AUDIO API)
@@ -5448,27 +5092,26 @@
         }
       }
       
-      // ONLY complete to 100 when video has fully buffered into memory
-      if (displayPercent >= 100 && videoFullyReady) {
+      // Complete to 100 only once the whole page has loaded
+      if (displayPercent >= 100 && pageFullyReady) {
         clearInterval(counterInterval);
         loaderNumber.textContent = '100';
         if (window.soundFX) window.soundFX.countComplete();
-        setTimeout(transitionToGate, 220);
+        setTimeout(openLanding, 220);
       }
     }, 18);
 
-    function transitionToGate() {
-      if (loadingScreen && introGate) {
-        loadingScreen.classList.remove('active');
-        introGate.classList.add('active');
-        prewarmRedXTransition();
-        initGlobalSoundTriggers();
-      }
+    // Loader finished: the landing page opens directly (no gate, no intro video)
+    function openLanding() {
+      if (loadingScreen) loadingScreen.classList.remove('active');
+      prewarmRedXTransition();
+      initGlobalSoundTriggers();
+      completeIntro();
     }
 
     // Attach audio triggers to buttons, links, and cards
     function initGlobalSoundTriggers() {
-      document.querySelectorAll('button, .btn-ghost, .intro-btn, .lab-tag-pill, .contact-btn, a').forEach(el => {
+      document.querySelectorAll('button, .btn-ghost, .lab-tag-pill, .contact-btn, a').forEach(el => {
         if (!el.__hasSoundAttached) {
           el.__hasSoundAttached = true;
           el.addEventListener('pointerenter', () => {
@@ -5487,80 +5130,6 @@
             if (window.soundFX) window.soundFX.cardHover();
           });
         }
-      });
-    }
-
-    // Intro Skip Flow
-    let skipPrompted = false;
-
-    function skipIntroDirectly() {
-      if (introVideoPlayer) {
-        introVideoPlayer.pause();
-      }
-      completeIntro();
-    }
-
-    if (introSkipBtn) {
-      introSkipBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (window.soundFX) window.soundFX.btnClick();
-
-        if (!skipPrompted) {
-          skipPrompted = true;
-          sarcasticReply.textContent = "Watch intro for the best experience. Still want to skip?";
-          sarcasticReply.classList.add('visible');
-          introSkipBtn.classList.remove('ghost');
-          introSkipBtn.classList.add('confirm-skip');
-          introSkipBtn.innerHTML = '<span>YES, SKIP INTRO</span><span class="btn-arrow">→</span>';
-        } else {
-          skipIntroDirectly();
-        }
-      });
-    }
-
-    const videoSkipBtn = document.getElementById('videoSkipBtn');
-    if (videoSkipBtn) {
-      videoSkipBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (window.soundFX) window.soundFX.btnClick();
-        skipIntroDirectly();
-      });
-    }
-
-    // Start Intro Video on button click with sound
-    if (introStartBtn) {
-      introStartBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const ctx = getSfxContext();
-        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-        introGate.classList.remove('active');
-        introVideoWrap.classList.add('active');
-
-        introVideoPlayer.currentTime = 0;
-        introVideoPlayer.muted = false;
-        introVideoPlayer.volume = 1.0;
-
-        const playPromise = introVideoPlayer.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(err => {
-            console.warn('Video play caught:', err);
-            introVideoPlayer.muted = true;
-            introVideoPlayer.play().then(() => {
-              introVideoPlayer.muted = false;
-            }).catch(e => {
-              completeIntro();
-            });
-          });
-        }
-        // Start rendering main page media and pre-warm transition while intro video plays
-        if (heroLoopVideo) {
-          heroLoopVideo.play().catch(e => console.log('Hero video background play waiting:', e));
-        }
-        if (audio) {
-          audio.load();
-        }
-        prewarmRedXTransition();
       });
     }
 
@@ -5730,28 +5299,6 @@
       animId = requestAnimationFrame(render);
     }
 
-    // Trigger transition slightly before video completely ends (during end black pause frame)
-    let transitionStarted = false;
-    function checkTimeForTransition() {
-      if (transitionStarted || !introVideoPlayer.duration) return;
-      const remaining = introVideoPlayer.duration - introVideoPlayer.currentTime;
-      // Trigger when ~0.65s remain (during the black pause), or if beyond 1.5s
-      if (remaining <= 0.65 || introVideoPlayer.currentTime >= (introVideoPlayer.duration - 0.65)) {
-        transitionStarted = true;
-        completeIntro();
-      }
-    }
-
-    if (introVideoPlayer) {
-      introVideoPlayer.addEventListener('timeupdate', checkTimeForTransition);
-      introVideoPlayer.addEventListener('ended', () => {
-        if (!transitionStarted) {
-          transitionStarted = true;
-          completeIntro();
-        }
-      });
-    }
-
     let introCompleted = false;
     function completeIntro() {
       if (introCompleted) return;
@@ -5759,19 +5306,8 @@
 
       // Trigger Red '✕' Grid Transition before opening main landing page
       triggerRedXTransition(() => {
-        // Start continuous landing page audio immediately
-        startMainAudio();
+        // Music stays off until the visitor taps the sound button
 
-        // Clean up and dismantle intro video and resources to free GPU & memory
-        if (introVideoPlayer) {
-          introVideoPlayer.pause();
-          introVideoPlayer.removeAttribute('src');
-          introVideoPlayer.load();
-        }
-        if (introBlobUrl) {
-          URL.revokeObjectURL(introBlobUrl);
-          introBlobUrl = null;
-        }
         if (introPortal && introPortal.parentNode) {
           introPortal.remove();
         }
@@ -6016,38 +5552,6 @@
     const soundBars = document.querySelectorAll('.sound-bar');
 
     let audioIsPlaying = false;
-
-    function startMainAudio() {
-      sfxEnabled = true;
-      const ctx = getSfxContext();
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-      if (sfxMasterGain && ctx) sfxMasterGain.gain.setValueAtTime(0.9, ctx.currentTime);
-
-      if (!audioIsPlaying && audio) {
-        audio.muted = false;
-        audio.volume = 0.78;
-        const p = audio.play();
-        if (p !== undefined) {
-          p.then(() => {
-            audioIsPlaying = true;
-            soundLabel.textContent = '[on]';
-            soundBars.forEach(b => b.classList.add('playing'));
-            logTerminal('[AUDIO] Autoplay active: portbgm');
-          }).catch(err => {
-            console.warn('Continuous audio play waiting for gesture:', err);
-          });
-        }
-      }
-    }
-
-    // Fallback unlock for landing page click/scroll if ever needed
-    ['click', 'touchstart', 'keydown'].forEach(evt => {
-      window.addEventListener(evt, () => {
-        if (introCompleted && !audioIsPlaying) {
-          startMainAudio();
-        }
-      }, { passive: true, once: true });
-    });
 
     // Manual Toggle in header
     if (soundToggle) {
