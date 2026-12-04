@@ -172,21 +172,7 @@
       background: var(--primary);
     }
 
-    /* Background CRT Scanlines & Noise */
-    .crt-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 999;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
-                  linear-gradient(90deg, rgba(255, 0, 0, 0.015), rgba(0, 255, 0, 0.01), rgba(0, 255, 0, 0.015));
-      background-size: 100% 3px, 6px 100%;
-      opacity: 0.75;
-    }
-
+    /* Background vignette */
     .crt-vignette {
       position: fixed;
       top: 0;
@@ -1911,16 +1897,6 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-    }
-
-    .intro-crt-lines {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
-      background-size: 100% 4px;
-      opacity: 0.85;
     }
 
     .intro-layer {
@@ -3653,7 +3629,6 @@
 .id-fill {
   background:
     radial-gradient(ellipse 34% 30% at var(--gx, 75%) var(--gy, 22%), rgba(255, 30, 30, 0.34), rgba(255, 0, 0, 0) 72%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 22px),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 22px),
     linear-gradient(158deg, #2a0909 0%, #0e0b0b 58%, #1a0505 100%);
 }
@@ -3969,8 +3944,6 @@
        0. INTRO & LOADING SYSTEM PORTAL
        ========================================================== -->
   <div id="introPortal" class="intro-portal">
-    <div class="intro-crt-lines"></div>
-
     <!-- 1. LOADING SCREEN: Showing ONLY numbers from 1 to 100 -->
     <div id="loadingScreen" class="intro-layer active">
       <div class="loader-number-wrap">
@@ -3990,7 +3963,6 @@
   </audio>
 
   <!-- CRT Visual Filters -->
-  <div class="crt-overlay"></div>
   <div class="crt-vignette"></div>
 
   <!-- Custom Crosshair Cursor -->

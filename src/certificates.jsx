@@ -229,9 +229,6 @@ function initDesk(root) {
   sheet.append(panel);
   board.append(sheet);
 
-  // Scanlines sit over everything but do not catch pointers
-  board.append(el("div", "cdesk-scan"));
-
   root.append(toolbar, board);
 
   // ---- state and layout -------------------------------------------------
