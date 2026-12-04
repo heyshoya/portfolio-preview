@@ -3328,7 +3328,7 @@
     const scale = makeBurst(trigger);
     pjBurstAnim = pjBurst.animate(
       [{ transform: 'scale(1)' }, { transform: 'scale(' + scale + ')' }],
-      { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      { duration: 1200, easing: 'cubic-bezier(0.45, 0, 0.2, 1)', fill: 'forwards' }
     );
     pjBurstAnim.finished.then(() => {
       if (state !== 'opening') return;
