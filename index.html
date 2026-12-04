@@ -3509,6 +3509,35 @@
   .digital-giant-text:hover span { -webkit-text-stroke: 1.8px #ffffff; }
 }
 
+/* ===== ENGINEERING uses the POWER look: same font (Anton), same red lit colour, same switch-on flicker (pfFlicker) and hum (pfHum) as the POWER footer word. Unlit = POWER's dark outline. ===== */
+.digital-giant-text {
+  font-family: var(--display, "Anton"), Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: min(16.6vw, 240px);
+  line-height: .9;
+  letter-spacing: .01em;
+  gap: 0;
+  scale: none;
+}
+.digital-giant-text span,
+.digital-giant-text:hover span {
+  color: #3b0707;
+  -webkit-text-stroke: 1px rgba(255,0,0,.55);
+  text-shadow: none;
+  filter: none;
+}
+.digital-giant-text.revealed span {
+  color: #ff2a2a;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0 18px rgba(255,0,0,.65), 0 0 60px rgba(255,0,0,.35);
+  filter: none;
+  animation: pfFlicker 1.1s steps(1) 1, pfHum 3.4s ease-in-out 1.2s infinite;
+}
+@media (max-width: 768px) {
+  .digital-giant-text { font-size: min(16vw, 240px); margin-top: 34px; margin-bottom: 38px; scale: none; }
+}
+
 /* ===== FIX5: chapter numerals = gentle parallax inside their own section (no follow), parked in empty corners ===== */
 [data-chapter]::before, .digital-section[data-chapter]::before {
   z-index: 3;
@@ -8820,6 +8849,10 @@
 
     // engineering: letters ignite one after another, objective types itself
     $$('.digital-giant-text span').forEach((l, i) => l.style.setProperty('--i', i));
+    // ENGINEERING flickers on like POWER: the same mains-buzz sound, once per switch-on (the first letter's flicker start), replays included
+    $$('.digital-giant-text').forEach((word) => word.addEventListener('animationstart', (e) => {
+      if (e.animationName === 'pfFlicker' && e.target === word.firstElementChild && window.soundFX) window.soundFX.powerOn();
+    }));
     const objP = $('.digital-manifesto-overlay p');
     if (objP && !reduce) {
       const full = objP.textContent.trim();
