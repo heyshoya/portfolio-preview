@@ -128,8 +128,8 @@
 
       <div class="nav-actions">
         <!-- Audio Control: starts off; the visitor turns the music on with this button -->
-        <button id="soundToggle" class="btn-boxed sound-toggle-btn" title="Click to toggle sound">
-          sound: <span id="soundLabel">[off]</span>
+        <button id="soundToggle" class="btn-boxed sound-toggle-btn" title="Click to toggle music" aria-label="Music">
+          music: <span id="soundLabel">[off]</span>
           <div class="sound-bars" id="soundBars">
             <span class="sound-bar"></span>
             <span class="sound-bar"></span>
@@ -956,22 +956,24 @@
 
     // ==========================================================
     // UI SOUND EFFECTS (Web Audio API, synthesized in the page, no files)
-    // Soft ticks, air whooshes and a low red-burst sweep. Each one is very short and quiet, far below the music.
-    // Sound off = silent, and no audio nodes are created while it is off.
-    // The AudioContext is created only after the visitor's first real press, tap or key, so the browser never warns.
+    // Soft ticks, air whooshes, a red-burst sweep, a power-on buzz, a celebration and a medal throw.
+    // Each one is very short and quiet, far below the music.
+    // The effects are always on. They never follow the music button and cannot be switched off.
+    // The browser only allows audio after a real press, tap or key, so the effects unlock on the first one.
+    // The AudioContext is created only after that first gesture, so the browser never warns.
     // ==========================================================
     const SOUND_KEY = 'shoya-sound';
-    let soundPref = 'on';          // 'on' or 'off': the visitor's choice, remembered between visits
+    let soundPref = 'on';          // MUSIC ONLY: 'on' or 'off', remembered between visits. The effects never read this.
     try { if (localStorage.getItem(SOUND_KEY) === 'off') soundPref = 'off'; } catch (_) {}
 
-    function soundOn() { return soundPref !== 'off'; }
+    function soundOn() { return soundPref !== 'off'; }   // music only
 
     function setSoundPref(v) {
       soundPref = v;
       try { localStorage.setItem(SOUND_KEY, v); } catch (_) {}
     }
 
-    const SFX_LEVEL = 0.55;        // effects bus level; each effect peaks around 0.01 to 0.05 (the music sits at 0.5)
+    const SFX_LEVEL = 0.55;        // effects bus level; each effect peaks around 0.01 to 0.05 (the music sits at 0.35)
     const sfxFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const SFX_GESTURES = ['pointerdown', 'keydown', 'touchstart', 'click'];
     let gestureSeen = false;
@@ -981,12 +983,13 @@
     function onSfxGesture() {
       gestureSeen = true;
       SFX_GESTURES.forEach(t => window.removeEventListener(t, onSfxGesture, true));
+      sfxContext();   // unlock on the first real press, tap or key
     }
     SFX_GESTURES.forEach(t => window.addEventListener(t, onSfxGesture, { capture: true, passive: true }));
 
-    // The effects context: created and resumed only after a real gesture, and only while sound is on
+    // The effects context: created and resumed only after a real gesture. Not tied to the music button.
     function sfxContext() {
-      if (!gestureSeen || !soundOn()) return null;
+      if (!gestureSeen) return null;
       try {
         if (!sfxCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
@@ -1001,14 +1004,6 @@
       } catch (_) {
         return null;
       }
-    }
-
-    // Mute or unmute the effects bus at once, so a tail that is still ringing stops too
-    function syncSfxBus() {
-      if (!sfxCtx || !sfxBus) return;
-      const now = sfxCtx.currentTime;
-      sfxBus.gain.cancelScheduledValues(now);
-      sfxBus.gain.setTargetAtTime(soundOn() ? SFX_LEVEL : 0, now, 0.02);
     }
 
     // Rate limit: the same effect fires at most once per gap (ms)
@@ -1100,10 +1095,13 @@
       osc.stop(t + o.dur + 0.03);
     }
 
-    // Runs an effect now (or after a short delay), and only while sound is on
+    // Runs an effect now (or after a short delay). Capped, so a burst of events never piles up.
+    let sfxBusy = 0;
     function sfxPlay(fn, delay) {
       const ctx = sfxContext();
-      if (!ctx) return;
+      if (!ctx || sfxBusy >= 12) return;
+      sfxBusy++;
+      setTimeout(() => { sfxBusy--; }, 1600 + (delay || 0) * 1000);
       try { fn(ctx, ctx.currentTime + (delay || 0)); } catch (_) {}
     }
 
@@ -1127,6 +1125,71 @@
       projectClose(delay) { sfxPlay((c, t) => sfxSweep(c, t, { f0: 820, f1: 150, dur: 0.6, peak: 0.035, lp0: 2400, lp1: 500 }), delay); },
       // soft pop on the back-to-top arrow
       topPop() { sfxPlay((c, t) => sfxTone(c, t, { f0: 320, f1: 640, dur: 0.07, peak: 0.05, attack: 0.003, lp: 2600 })); },
+      // POWER footer lights up: a mains buzz rising in, with a soft crackle on each flicker of the word
+      powerOn() {
+        sfxPlay((c, t) => {
+          sfxTone(c, t, { type: 'sawtooth', f0: 100, f1: 130, dur: 0.75, peak: 0.008, attack: 0.08, lp: 650 });
+          // crackles on the frames where the CSS flicker switches the word on (8%, 22%, 42%, 55% of 1.1 s)
+          [0.088, 0.22, 0.418, 0.605].forEach((dt, i) => {
+            sfxWhoosh(c, t + dt, { f0: 3200 - i * 300, f1: 1800, dur: 0.05, peak: 0.018 - i * 0.002, q: 1.2 });
+          });
+        });
+      },
+      // awards: a soft rising arpeggio with a shimmer, when the confetti volley fires
+      celebrate() {
+        if (!sfxDue('celebrate', 900)) return;
+        sfxPlay((c, t) => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            sfxTone(c, t + i * 0.07, { f0: f, dur: 0.32, peak: 0.024, attack: 0.008, lp: 4200 });
+          });
+          sfxWhoosh(c, t + 0.05, { f0: 2200, f1: 4200, dur: 0.6, peak: 0.011, q: 1.5 });
+        });
+      },
+      // a small light pop for each later confetti puff
+      confettiPop() {
+        if (!sfxDue('confetti', 150)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { type: 'triangle', f0: 1400, f1: 2100, dur: 0.04, peak: 0.009, attack: 0.002, lp: 4000 }));
+      },
+      // medal thrown: a fast air whoosh, then a soft low thud where it lands (the impact burst)
+      medalThrow(power) {
+        if (!sfxDue('throw', 400)) return;
+        const p = Math.max(0, Math.min(1, power || 0));
+        sfxPlay((c, t) => {
+          sfxWhoosh(c, t, { f0: 2600, f1: 280, dur: 0.42, peak: 0.02 + 0.015 * p, q: 0.9 });
+          sfxTone(c, t + 0.4, { f0: 150, f1: 58, dur: 0.24, peak: 0.028 + 0.018 * p, attack: 0.003, lp: 520 });
+        });
+      },
+      // section reveal: very subtle, rate limited
+      reveal() {
+        if (!sfxDue('reveal', 380)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { f0: 620, f1: 760, dur: 0.12, peak: 0.005, attack: 0.02, lp: 2000 }));
+      },
+      // mobile header strip (three dashes) open and close
+      menuOpen() { sfxPlay((c, t) => sfxWhoosh(c, t, { f0: 500, f1: 1600, dur: 0.22, peak: 0.02, q: 0.7 })); },
+      menuClose() { sfxPlay((c, t) => sfxWhoosh(c, t, { f0: 1400, f1: 420, dur: 0.2, peak: 0.018, q: 0.7 })); },
+      // music button: two soft ticks, rising when the music comes on, falling when it goes off
+      toggleOn() {
+        sfxPlay((c, t) => {
+          sfxTone(c, t, { f0: 880, dur: 0.03, peak: 0.02, attack: 0.002, lp: 3500 });
+          sfxTone(c, t + 0.05, { f0: 1320, dur: 0.035, peak: 0.022, attack: 0.002, lp: 3500 });
+        });
+      },
+      toggleOff() {
+        sfxPlay((c, t) => {
+          sfxTone(c, t, { f0: 1320, dur: 0.03, peak: 0.02, attack: 0.002, lp: 3500 });
+          sfxTone(c, t + 0.05, { f0: 880, dur: 0.035, peak: 0.022, attack: 0.002, lp: 3500 });
+        });
+      },
+      // typing: a tiny tick, rate limited
+      typeTick() {
+        if (!sfxDue('type', 70)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { type: 'triangle', f0: 2200, f1: 1800, dur: 0.012, peak: 0.005, attack: 0.002, lp: 3500 }));
+      },
+      // counter steps (the loader number)
+      countTick() {
+        if (!sfxDue('count', 150)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { f0: 1000, dur: 0.015, peak: 0.005, attack: 0.002, lp: 3000 }));
+      },
       // loader finished: a soft two-note chime
       countComplete() {
         sfxPlay((c, t) => {
@@ -1146,6 +1209,7 @@
       if (displayPercent < targetPercent) {
         displayPercent++;
         loaderNumber.textContent = displayPercent;
+        if (window.soundFX) window.soundFX.countTick();
       }
       
       // Complete to 100 only once the whole page has loaded
@@ -1435,6 +1499,7 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('revealed');
+            if (window.soundFX) window.soundFX.reveal();
             obs.unobserve(entry.target);
           }
         });
@@ -1613,7 +1678,7 @@
     initScrollAnimations();
 
     // ==========================================================
-    // 4. BACKGROUND MUSIC (landing page, volume 0.5)
+    // 4. BACKGROUND MUSIC (landing page, volume 0.35)
     // Starts by itself when the landing page opens, if the browser allows sound without a tap.
     // If the browser blocks it, the music starts on the visitor's first press, tap, key or click (once, with a fade-in).
     // A visitor who turned the sound off is never started again by the page.
@@ -1623,7 +1688,7 @@
     const soundToggle = document.getElementById('soundToggle');
     const soundLabel = document.getElementById('soundLabel');
     const soundBars = document.querySelectorAll('.sound-bar');
-    const MUSIC_VOLUME = 0.5;
+    const MUSIC_VOLUME = 0.35;
     let musicFade = 0;
     let firstTouchArmed = false;
     let fadeArmed = false;   // the fade-in starts once, when the music really begins playing
@@ -1726,21 +1791,22 @@
       });
     }
 
-    // Header sound button: turns the music and the effects on or off, and remembers the choice
+    // Header music button: turns the background music on or off and remembers the choice.
+    // The UI effects are separate and always on, so this button never changes them.
     if (soundToggle) {
       soundToggle.addEventListener('click', (e) => {
         e.preventDefault();
         disarmFirstTouch();
         if (!audio.paused) {
           setSoundPref('off');
-          syncSfxBus();
           stopMusic();
-          logTerminal('[AUDIO] Sound off');
+          if (window.soundFX) window.soundFX.toggleOff();
+          logTerminal('[AUDIO] Music off');
         } else {
           setSoundPref('on');
-          syncSfxBus();
           startMusic();
-          logTerminal('[AUDIO] Sound on');
+          if (window.soundFX) window.soundFX.toggleOn();
+          logTerminal('[AUDIO] Music on');
         }
       });
     }
@@ -4058,6 +4124,7 @@
       };
       function setMenuOpen(open) {
         cancelHide();
+        if (open !== isOpen() && window.soundFX) (open ? window.soundFX.menuOpen : window.soundFX.menuClose)();
         menuHeader.classList.toggle('nav-open', open);
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -4877,7 +4944,9 @@
           const t0 = performance.now(), dur = Math.min(4200, full.length * 22);
           (function step(now) {
             const k = clamp((now - t0) / dur);
-            objP.textContent = full.slice(0, Math.round(full.length * k));
+            const nextLen = Math.round(full.length * k);
+            if (nextLen !== objP.textContent.length && window.soundFX) window.soundFX.typeTick();
+            objP.textContent = full.slice(0, nextLen);
             if (k < 1) typeRaf = requestAnimationFrame(step); else { typeRaf = 0; objP.style.minHeight = ''; }
           })(t0);
         });
@@ -4962,6 +5031,7 @@
       if (!auto) pf.touched = true;
       if (on) {
         pf.flash = 1;
+        if (window.soundFX) window.soundFX.powerOn();   // the POWER word flickers on (CSS pfFlicker), same moment
         const ts = pf.towers;
         for (let i = 0; i < ts.length - 1; i++) if (ts[i].x > -50 && ts[i].x < pf.W + 50) setTimeout(() => { if (pf.live) pfArc(ts[i].x, pf.gBot - ts[i].h, ts[i + 1].x, pf.gBot - ts[i + 1].h); }, i * 120);
       }
@@ -5232,6 +5302,7 @@
 
       function volley() {
         size();
+        if (window.soundFX) window.soundFX.celebrate();
         var m = fromSvg(0, 300);
         var k = w < 768 ? 0.6 : 1;
         var bursts = [
@@ -5246,6 +5317,7 @@
         bursts.forEach(function (b) {
           timers.push(setTimeout(function () {
             spawn(b.x, b.y, Math.round(b.n * k), b.speed);
+            if (b.at > 0 && window.soundFX) window.soundFX.confettiPop();
           }, b.at));
         });
       }
@@ -5505,6 +5577,7 @@
       }
       sp = Math.sqrt(v.x * v.x + v.y * v.y);
       if (sp > V_MAX) { v.x *= V_MAX / sp; v.y *= V_MAX / sp; }
+      if (sp > 400 && window.soundFX) window.soundFX.medalThrow(sp / 1600);   // the throw whoosh and the landing thud
       if (sp > 700) {
         // hard release: the confetti listens for this and puffs a little from the medal
         section.dispatchEvent(new CustomEvent('prize-release', { detail: {
